@@ -38,7 +38,7 @@ is already in the app would disappear, because stored answers point at it.
 ## Privacy
 
 - A player is a random id in a cookie. There is no name, email or account, and the app does not store IP addresses.
-- Questions that may hint at health or ethnicity are only asked after consent, and the server refuses to store them without it.
+- Questions that may hint at health, ethnicity or religion are only asked after consent, and the server refuses to store them without it.
 - Players can delete everything from the start screen.
 
 ## Where things are

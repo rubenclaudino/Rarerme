@@ -291,7 +291,7 @@ export function Game() {
             {screen === 'consent' && (
               <>
                 <h1 ref={heading} tabIndex={-1}>Some questions are personal</h1>
-                <p className="note">Things like your hair, eyesight or injuries can hint at your ethnicity or health. May we store those answers too? They are only used to count how rare you are, never shown with your name, and you can delete them at any time.</p>
+                <p className="note">Things like your hair, injuries or diet can hint at your ethnicity, health or religion. May we store those answers too? They are only used to count how rare you are, never shown with your name, and you can delete them at any time.</p>
                 <button className="dark push" onClick={() => consent(true)} disabled={busy}>Yes, include them</button>
                 <button className="light" onClick={() => consent(false)} disabled={busy}>No, leave those out</button>
               </>

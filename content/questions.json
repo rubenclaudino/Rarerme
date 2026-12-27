@@ -1740,5 +1740,685 @@
    "note": "US adults, Gallup, 2026.",
    "url": "https://news.gallup.com/poll/713534/americans-drinking-remains-record-low.aspx"
   }
+ },
+ {
+  "id": "q129",
+  "text": "Do you bite your nails?",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Bites their nails"
+   },
+   {
+    "id": "i_used_to",
+    "label": "I used to",
+    "me": "Used to bite their nails"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Never bites their nails"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q130",
+  "text": "Do you wear a watch?",
+  "personal": null,
+  "options": [
+   {
+    "id": "smartwatch",
+    "label": "Smartwatch",
+    "me": "Wears a smartwatch"
+   },
+   {
+    "id": "classic_watch",
+    "label": "Classic watch",
+    "me": "Wears a classic watch"
+   },
+   {
+    "id": "both",
+    "label": "Both",
+    "me": "Wears both kinds of watch"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Wears no watch"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q132",
+  "text": "Do you play video games?",
+  "personal": null,
+  "options": [
+   {
+    "id": "every_day",
+    "label": "Every day",
+    "me": "Plays video games every day"
+   },
+   {
+    "id": "weekly",
+    "label": "Weekly",
+    "me": "Plays video games weekly"
+   },
+   {
+    "id": "now_and_then",
+    "label": "Now and then",
+    "me": "Plays video games now and then"
+   },
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never plays video games"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q133",
+  "text": "Do you play a musical instrument?",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Plays an instrument"
+   },
+   {
+    "id": "i_used_to",
+    "label": "I used to",
+    "me": "Used to play an instrument"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Plays no instrument"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q069",
+  "text": "How is your phone set right now?",
+  "personal": null,
+  "options": [
+   {
+    "id": "sound_on",
+    "label": "Sound on",
+    "me": "Phone on loud"
+   },
+   {
+    "id": "vibrate",
+    "label": "Vibrate",
+    "me": "Phone on vibrate"
+   },
+   {
+    "id": "silent",
+    "label": "Silent",
+    "me": "Phone on silent"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q066",
+  "text": "How many unread emails do you have?",
+  "personal": null,
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "me": "No unread emails"
+   },
+   {
+    "id": "1_to_99",
+    "label": "1 to 99",
+    "me": "Under 100 unread emails"
+   },
+   {
+    "id": "100_to_999",
+    "label": "100 to 999",
+    "me": "Hundreds of unread emails"
+   },
+   {
+    "id": "1_000_or_more",
+    "label": "1,000 or more",
+    "me": "Over 1,000 unread emails"
+   },
+   {
+    "id": "i_don_t_want_to_know",
+    "label": "I don't want to know",
+    "me": "Would rather not know"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q080",
+  "text": "Where does your to-do list live?",
+  "personal": null,
+  "options": [
+   {
+    "id": "on_paper",
+    "label": "On paper",
+    "me": "To-do list on paper"
+   },
+   {
+    "id": "in_an_app",
+    "label": "In an app",
+    "me": "To-do list in an app"
+   },
+   {
+    "id": "in_my_head",
+    "label": "In my head",
+    "me": "To-do list in their head"
+   },
+   {
+    "id": "on_sticky_notes",
+    "label": "On sticky notes",
+    "me": "To-do list on sticky notes"
+   },
+   {
+    "id": "what_to_do_list",
+    "label": "What to-do list?",
+    "me": "Has no to-do list"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q070",
+  "text": "What is your favourite way to reply?",
+  "personal": null,
+  "options": [
+   {
+    "id": "text",
+    "label": "Text",
+    "me": "Replies by text"
+   },
+   {
+    "id": "voice_note",
+    "label": "Voice note",
+    "me": "Replies with a voice note"
+   },
+   {
+    "id": "phone_call",
+    "label": "Phone call",
+    "me": "Replies with a call"
+   },
+   {
+    "id": "emoji_only",
+    "label": "Emoji only",
+    "me": "Replies with an emoji"
+   },
+   {
+    "id": "i_forget_to_reply",
+    "label": "I forget to reply",
+    "me": "Forgets to reply"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q071",
+  "text": "When do you arrive?",
+  "personal": null,
+  "options": [
+   {
+    "id": "very_early",
+    "label": "Very early",
+    "me": "Arrives very early"
+   },
+   {
+    "id": "a_little_early",
+    "label": "A little early",
+    "me": "Arrives a little early"
+   },
+   {
+    "id": "exactly_on_time",
+    "label": "Exactly on time",
+    "me": "Arrives exactly on time"
+   },
+   {
+    "id": "a_little_late",
+    "label": "A little late",
+    "me": "Arrives a little late"
+   },
+   {
+    "id": "very_late",
+    "label": "Very late",
+    "me": "Arrives very late"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q072",
+  "text": "Are you an introvert or an extrovert?",
+  "personal": null,
+  "options": [
+   {
+    "id": "completely_introverted",
+    "label": "Completely introverted",
+    "me": "Completely introverted",
+    "survey": 9
+   },
+   {
+    "id": "more_introverted",
+    "label": "More introverted",
+    "me": "More introverted",
+    "survey": 29
+   },
+   {
+    "id": "equal_mix",
+    "label": "Equal mix",
+    "me": "An equal mix",
+    "survey": 31
+   },
+   {
+    "id": "more_extroverted",
+    "label": "More extroverted",
+    "me": "More extroverted",
+    "survey": 15
+   },
+   {
+    "id": "completely_extroverted",
+    "label": "Completely extroverted",
+    "me": "Completely extroverted",
+    "survey": 7
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2023",
+   "note": "US adult citizens, YouGov, 2023.",
+   "url": "https://yougov.com/en-us/articles/45537-extroverts-have-advantages-introverts-poll"
+  }
+ },
+ {
+  "id": "q073",
+  "text": "Do you talk to yourself out loud?",
+  "personal": null,
+  "options": [
+   {
+    "id": "often",
+    "label": "Often",
+    "me": "Often talks to themselves"
+   },
+   {
+    "id": "sometimes",
+    "label": "Sometimes",
+    "me": "Sometimes talks to themselves"
+   },
+   {
+    "id": "only_when_stuck",
+    "label": "Only when stuck",
+    "me": "Talks to themselves when stuck"
+   },
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never talks to themselves"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q079",
+  "text": "Where do you sing?",
+  "personal": null,
+  "options": [
+   {
+    "id": "in_the_shower",
+    "label": "In the shower",
+    "me": "Sings in the shower"
+   },
+   {
+    "id": "in_the_car",
+    "label": "In the car",
+    "me": "Sings in the car"
+   },
+   {
+    "id": "everywhere",
+    "label": "Everywhere",
+    "me": "Sings everywhere"
+   },
+   {
+    "id": "only_when_alone",
+    "label": "Only when alone",
+    "me": "Sings only when alone"
+   },
+   {
+    "id": "nowhere",
+    "label": "Nowhere",
+    "me": "Sings nowhere"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q136",
+  "text": "What scares you most?",
+  "personal": null,
+  "options": [
+   {
+    "id": "heights",
+    "label": "Heights",
+    "me": "Scared of heights"
+   },
+   {
+    "id": "spiders",
+    "label": "Spiders",
+    "me": "Scared of spiders"
+   },
+   {
+    "id": "snakes",
+    "label": "Snakes",
+    "me": "Scared of snakes"
+   },
+   {
+    "id": "tight_spaces",
+    "label": "Tight spaces",
+    "me": "Scared of tight spaces"
+   },
+   {
+    "id": "public_speaking",
+    "label": "Public speaking",
+    "me": "Scared of public speaking"
+   },
+   {
+    "id": "the_dark",
+    "label": "The dark",
+    "me": "Scared of the dark"
+   },
+   {
+    "id": "none_of_these",
+    "label": "None of these",
+    "me": "Not scared of any of these"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q107",
+  "text": "Sugar or salt?",
+  "personal": null,
+  "options": [
+   {
+    "id": "sugar",
+    "label": "Sugar",
+    "me": "Team sugar"
+   },
+   {
+    "id": "salt",
+    "label": "Salt",
+    "me": "Team salt"
+   },
+   {
+    "id": "both_equally",
+    "label": "Both equally",
+    "me": "Loves sugar and salt equally"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q026",
+  "text": "What is your favourite carb?",
+  "personal": null,
+  "options": [
+   {
+    "id": "rice",
+    "label": "Rice",
+    "me": "Loves rice most"
+   },
+   {
+    "id": "pasta",
+    "label": "Pasta",
+    "me": "Loves pasta most"
+   },
+   {
+    "id": "potatoes",
+    "label": "Potatoes",
+    "me": "Loves potatoes most"
+   },
+   {
+    "id": "bread",
+    "label": "Bread",
+    "me": "Loves bread most"
+   },
+   {
+    "id": "noodles",
+    "label": "Noodles",
+    "me": "Loves noodles most"
+   },
+   {
+    "id": "corn_or_tortillas",
+    "label": "Corn or tortillas",
+    "me": "Loves corn or tortillas most"
+   },
+   {
+    "id": "other",
+    "label": "Other",
+    "me": "Loves another carb most"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q027",
+  "text": "Do you prefer light or dark clothes?",
+  "personal": null,
+  "options": [
+   {
+    "id": "light",
+    "label": "Light",
+    "me": "Prefers light clothes"
+   },
+   {
+    "id": "dark",
+    "label": "Dark",
+    "me": "Prefers dark clothes"
+   },
+   {
+    "id": "bright_colours",
+    "label": "Bright colours",
+    "me": "Prefers bright clothes"
+   },
+   {
+    "id": "depends_on_the_day",
+    "label": "Depends on the day",
+    "me": "Light or dark, depending on the day"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q028",
+  "text": "What is your favourite colour?",
+  "personal": null,
+  "options": [
+   {
+    "id": "blue",
+    "label": "Blue",
+    "me": "Loves blue",
+    "survey": 34
+   },
+   {
+    "id": "green",
+    "label": "Green",
+    "me": "Loves green",
+    "survey": 12
+   },
+   {
+    "id": "red",
+    "label": "Red",
+    "me": "Loves red",
+    "survey": 13
+   },
+   {
+    "id": "purple",
+    "label": "Purple",
+    "me": "Loves purple"
+   },
+   {
+    "id": "pink",
+    "label": "Pink",
+    "me": "Loves pink"
+   },
+   {
+    "id": "yellow",
+    "label": "Yellow",
+    "me": "Loves yellow"
+   },
+   {
+    "id": "orange",
+    "label": "Orange",
+    "me": "Loves orange"
+   },
+   {
+    "id": "black",
+    "label": "Black",
+    "me": "Loves black"
+   },
+   {
+    "id": "white",
+    "label": "White",
+    "me": "Loves white"
+   },
+   {
+    "id": "other",
+    "label": "Other",
+    "me": "Loves another colour"
+   }
+  ],
+  "survey": {
+   "place": "People in the US, 2014",
+   "note": "People in the US, YouGov, 2014.",
+   "url": "https://yougov.com/en-us/articles/10735-americas-favorite-color"
+  }
+ },
+ {
+  "id": "q029",
+  "text": "Coffee or tea?",
+  "personal": null,
+  "options": [
+   {
+    "id": "coffee",
+    "label": "Coffee",
+    "me": "Team coffee",
+    "survey": 46
+   },
+   {
+    "id": "tea",
+    "label": "Tea",
+    "me": "Team tea",
+    "survey": 24
+   },
+   {
+    "id": "both_equally",
+    "label": "Both equally",
+    "me": "Loves coffee and tea equally"
+   },
+   {
+    "id": "neither",
+    "label": "Neither",
+    "me": "Drinks neither coffee nor tea",
+    "survey": 10
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2014",
+   "note": "US adults, YouGov, 2014.",
+   "url": "https://yougov.com/en-us/articles/10550-poll-results-coffee-and-tea"
+  }
+ },
+ {
+  "id": "q030",
+  "text": "Which best describes how you eat?",
+  "personal": "may hint at religion",
+  "options": [
+   {
+    "id": "i_eat_everything",
+    "label": "I eat everything",
+    "me": "Eats everything",
+    "survey": 73
+   },
+   {
+    "id": "mostly_plants_sometimes_meat",
+    "label": "Mostly plants, sometimes meat",
+    "me": "Eats mostly plants",
+    "survey": 14
+   },
+   {
+    "id": "fish_but_no_meat",
+    "label": "Fish but no meat",
+    "me": "Eats fish but no meat",
+    "survey": 3
+   },
+   {
+    "id": "vegetarian",
+    "label": "Vegetarian",
+    "me": "Vegetarian",
+    "survey": 5
+   },
+   {
+    "id": "vegan",
+    "label": "Vegan",
+    "me": "Vegan",
+    "survey": 3
+   },
+   {
+    "id": "none_of_these",
+    "label": "None of these",
+    "me": "Eats in another way"
+   }
+  ],
+  "survey": {
+   "place": "28 countries, 2018",
+   "note": "People in 28 countries, Ipsos, 2018.",
+   "url": "https://www.ipsos.com/sites/default/files/ct/news/documents/2018-09/an_exploration_into_diets_around_the_world.pdf"
+  }
+ },
+ {
+  "id": "q031",
+  "text": "Are you a dog person or a cat person?",
+  "personal": null,
+  "options": [
+   {
+    "id": "dog_person",
+    "label": "Dog person",
+    "me": "A dog person",
+    "survey": 44
+   },
+   {
+    "id": "cat_person",
+    "label": "Cat person",
+    "me": "A cat person",
+    "survey": 18
+   },
+   {
+    "id": "both_equally",
+    "label": "Both equally",
+    "me": "Loves dogs and cats equally",
+    "survey": 25
+   },
+   {
+    "id": "neither",
+    "label": "Neither",
+    "me": "Neither a dog nor a cat person",
+    "survey": 14
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2025",
+   "note": "US adult citizens, YouGov, 2025.",
+   "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/Dogs_and_Cats_poll_results.pdf"
+  }
  }
 ]

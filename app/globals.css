@@ -38,6 +38,7 @@ h1 { font-size: 34px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px
 .options.two { grid-template-columns: 1fr 1fr; }
 .options.two > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 .options.three { grid-template-columns: 1fr 1fr 1fr; }
+.options.three > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
 .options.three button { font-size: 17px; padding: 0 6px; }
 .options.long button { font-size: 17px; }
 .options.longest button { font-size: 16px; }

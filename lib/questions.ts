@@ -4,7 +4,7 @@ export type Option = { id: string; label: string; /** How the answer reads about
 export type Question = {
   id: string;
   text: string;
-  /** Why the answer may be sensitive (health, ethnicity), or null. These need the player's consent. */
+  /** Why the answer may be sensitive (health, ethnicity, religion), or null. These need the player's consent. */
   personal: string | null;
   options: Option[];
   /** A published figure. `place` says who it is about: never call a one-country survey the world. */
