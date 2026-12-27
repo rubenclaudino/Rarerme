@@ -2,6 +2,11 @@ import { readFile } from 'node:fs/promises';
 import pg from 'pg';
 
 if (!process.env.DATABASE_URL) {
+  // On the host, the first build can run before the database is connected.
+  if (process.argv.includes('--if-set')) {
+    console.warn('DATABASE_URL is not set, so no database was prepared.');
+    process.exit(0);
+  }
   console.error('Set DATABASE_URL first. Local development does not need this step.');
   process.exit(1);
 }

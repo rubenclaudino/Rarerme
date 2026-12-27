@@ -83,7 +83,11 @@ export function askCrowd(q: Question): Person[] {
 }
 
 /** How people who gave another answer react to yours, if they do. */
-const bystander = (s: Scene, k: number) => s.o[k].others ?? (k === 0 ? s.others : undefined) ?? '';
+const bystander = (s: Scene, k: number, n: number) => {
+  const move = s.o[k].others ?? (k === 0 ? s.others : undefined);
+  // On a scene-wide reaction everyone moves at once, such as when the sneeze lands.
+  return move ? { move, delay: s.o[k].others ? (n * 137) % 500 : 0 } : {};
+};
 
 export function showCrowd(q: Question, k: number, r: Reveal, t: Tally): Person[] {
   const s = SCENES[q.id];
@@ -95,7 +99,7 @@ export function showCrowd(q: Question, k: number, r: Reveal, t: Tally): Person[]
     return splitCrowd(s, k, toHundred(source, k));
   }
   return crowd((n) => {
-    if (n >= r.people) return { ...still(GROUND), colour: GOLD, move: bystander(s, k) };
+    if (n >= r.people) return { ...still(GROUND), colour: GOLD, ...bystander(s, k, n) };
     return member(s.o[k], n, r.people, !!s.sun);
   });
 }
@@ -113,7 +117,7 @@ function fewCrowd(s: Scene, k: number, people: number, t: Tally): Person[] {
   return crowd((n) => {
     if (n < people) return member(s.o[k], n, people, !!s.sun);
     if (n >= t.total) return { ...still(GROUND), colour: GOLD, opacity: 0.35 };
-    if (!s.split) return { ...still(GROUND), colour: GOLD, move: bystander(s, k) };
+    if (!s.split) return { ...still(GROUND), colour: GOLD, ...bystander(s, k, n) };
     const o = s.o[others[n - people]];
     return { ...act(o, n, GOLD, GROUND, 0, true), colour: GOLD, ...(o.bare ? { hat: 0 } : {}) };
   });

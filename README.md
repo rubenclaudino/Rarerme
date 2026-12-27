@@ -17,7 +17,7 @@ Other commands: `npm test`, `npm run typecheck`, `npm run build`.
 It needs a host for Next.js and any Postgres database.
 
 1. Set `DATABASE_URL` on the host.
-2. Run `DATABASE_URL=... npm run migrate` once, and again whenever `db/schema.sql` changes.
+2. Prepare the database with `npm run migrate`, and again whenever `db/schema.sql` changes. On Vercel every build does this.
 
 ## Add questions
 

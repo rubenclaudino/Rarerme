@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import { MIN_ANSWERS } from '@/lib/compare';
 import { RED, SCENES, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, rareSelf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
-import { QUESTIONS, optionIndex } from '@/lib/questions';
+import { QUESTIONS, optionIndex, type Question } from '@/lib/questions';
 import { reveal } from '@/lib/reveal';
 import { Sound } from '@/lib/sound';
 import { rarest, summary, type View } from '@/lib/summary';
@@ -20,6 +20,13 @@ const saved = {
   get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* not kept */ } },
 };
+
+/** More columns for more answers, and smaller text when the labels are long. */
+function optionLayout(q: Question) {
+  const cols = q.options.length > 8 ? 'three' : q.options.length > 3 ? 'two' : '';
+  const longest = Math.max(...q.options.map((o) => o.label.length));
+  return `${cols} ${longest > (cols ? 30 : 40) ? 'longest' : cols && longest > 13 ? 'long' : ''}`;
+}
 
 export function Game() {
   const [screen, setScreen] = useState<Screen>('start');
@@ -158,7 +165,7 @@ export function Game() {
       const r = await api.results();
       if (!r) throw new Error('No answers stored for this player');
       const all = summary(answers, r);
-      sound().prepareResults(all.map((x) => x.q.id));
+      sound().prepareResults([...all.slice(0, 5), ...rarest(all, 'surveys')].map((x) => x.q.id));
       setResults(r);
       if (r.rank != null) {
         setScreen('rank');
@@ -227,17 +234,18 @@ export function Game() {
     <main className="stage" data-screen={screen}>
       <Sprite />
       <header>
-        <span className="logo">RarerMe</span>
-        <div className="tools">
-          {inQuestion && <span className="count">{i + 1} of {list.length}</span>}
-          {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>Skip</button>}
-          {screen === 'show' && !last && answered >= MIN_ANSWERS && <button className="text" onClick={showResults} disabled={busy}>My result</button>}
+        <div className="brand">
+          <span className="logo">RarerMe</span>
           <button className="icon" onClick={mute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M3 8.5v5h3.5L11 17V5L6.5 8.5z" fill="currentColor" />
               <path d={muted ? 'M15 8.5l5 5M20 8.5l-5 5' : 'M14.5 8a4.2 4.2 0 0 1 0 6M17 5.5a7.8 7.8 0 0 1 0 11'} />
             </svg>
           </button>
+          {inQuestion && <span className="count">{i + 1} of {list.length}</span>}
+        </div>
+        <div className="tools">
+          {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>Skip</button>}
         </div>
       </header>
 
@@ -283,7 +291,7 @@ export function Game() {
             {screen === 'consent' && (
               <>
                 <h1 ref={heading} tabIndex={-1}>Some questions are personal</h1>
-                <p className="note">Things like hair, eyes and glasses can hint at your ethnicity or health. May we store those answers too? They are only used to count how rare you are, never shown with your name, and you can delete them at any time.</p>
+                <p className="note">Things like your hair, eyesight or injuries can hint at your ethnicity or health. May we store those answers too? They are only used to count how rare you are, never shown with your name, and you can delete them at any time.</p>
                 <button className="dark push" onClick={() => consent(true)} disabled={busy}>Yes, include them</button>
                 <button className="light" onClick={() => consent(false)} disabled={busy}>No, leave those out</button>
               </>
@@ -291,7 +299,7 @@ export function Game() {
             {screen === 'ask' && (
               <>
                 <h1 ref={heading} tabIndex={-1}>{q.text}</h1>
-                <div className={`options ${q.options.length > 8 ? 'three' : q.options.length > 3 ? 'two' : ''}`} style={{ '--h': q.options.length > 6 ? '46px' : '54px' } as React.CSSProperties}>
+                <div className={`options ${optionLayout(q)}`} style={{ '--h': q.options.length > 6 ? '46px' : '54px' } as React.CSSProperties}>
                   {q.options.map((o, j) => (
                     <button key={`${q.id}.${o.id}`} className={pressed === j ? 'light pressed' : 'light'} onClick={() => pick(j)} disabled={busy}>{o.label}</button>
                   ))}
@@ -306,7 +314,10 @@ export function Game() {
                   <span className="say">{r.line}</span>
                 </h1>
                 <p className="note">{r.note}</p>
-                <button className="dark push" onClick={() => advance()}>{last ? 'See my result' : 'Next question'}</button>
+                <div className="pair push">
+                  <button className="dark" onClick={() => advance()}>{last ? 'See my result' : 'Next question'}</button>
+                  {!last && answered >= MIN_ANSWERS && <button className="light" onClick={showResults} disabled={busy}>My result</button>}
+                </div>
               </>
             )}
             {screen === 'done' && (

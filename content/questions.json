@@ -557,6 +557,29 @@
   }
  },
  {
+  "id": "q101",
+  "text": "Have you ever had stitches?",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Has had stitches"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Never had stitches"
+   },
+   {
+    "id": "not_sure",
+    "label": "Not sure",
+    "me": "Not sure about stitches"
+   }
+  ],
+  "survey": null
+ },
+ {
   "id": "q102",
   "text": "Have you ever broken a bone?",
   "personal": "touches health",
@@ -579,6 +602,584 @@
    "note": "People in England, 2008.",
    "url": "https://www.pubmed.gov/18192607/"
   }
+ },
+ {
+  "id": "q104",
+  "text": "Have you ever had eye surgery?",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "yes_laser_for_my_eyesight",
+    "label": "Yes, laser for my eyesight",
+    "me": "Had laser eye surgery"
+   },
+   {
+    "id": "yes_another_kind",
+    "label": "Yes, another kind",
+    "me": "Had eye surgery"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Never had eye surgery"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q108",
+  "text": "Have you ever worn braces on your teeth?",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Used to wear braces"
+   },
+   {
+    "id": "wearing_them_now",
+    "label": "Wearing them now",
+    "me": "Wears braces now"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Never wore braces"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q109",
+  "text": "Have you had wisdom teeth taken out?",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "all_of_them",
+    "label": "All of them",
+    "me": "All wisdom teeth out"
+   },
+   {
+    "id": "some",
+    "label": "Some",
+    "me": "Some wisdom teeth out"
+   },
+   {
+    "id": "none",
+    "label": "None",
+    "me": "Kept their wisdom teeth"
+   },
+   {
+    "id": "they_never_came_through",
+    "label": "They never came through",
+    "me": "Never got wisdom teeth"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q110",
+  "text": "Have you ever stayed overnight in hospital as a patient?",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never stayed in hospital"
+   },
+   {
+    "id": "once",
+    "label": "Once",
+    "me": "One hospital stay"
+   },
+   {
+    "id": "more_than_once",
+    "label": "More than once",
+    "me": "Several hospital stays"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q112",
+  "text": "Have you ever fainted?",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never fainted"
+   },
+   {
+    "id": "once",
+    "label": "Once",
+    "me": "Fainted once"
+   },
+   {
+    "id": "more_than_once",
+    "label": "More than once",
+    "me": "Fainted more than once"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q111",
+  "text": "Are you allergic to anything?",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "food",
+    "label": "Food",
+    "me": "Food allergy"
+   },
+   {
+    "id": "pollen_or_dust",
+    "label": "Pollen or dust",
+    "me": "Allergic to pollen or dust"
+   },
+   {
+    "id": "animals",
+    "label": "Animals",
+    "me": "Allergic to animals"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "An unusual allergy"
+   },
+   {
+    "id": "more_than_one",
+    "label": "More than one",
+    "me": "More than one allergy"
+   },
+   {
+    "id": "nothing_i_know_of",
+    "label": "Nothing I know of",
+    "me": "No known allergies"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q113",
+  "text": "Have you ever donated blood?",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never donated blood"
+   },
+   {
+    "id": "once",
+    "label": "Once",
+    "me": "Donated blood once"
+   },
+   {
+    "id": "more_than_once",
+    "label": "More than once",
+    "me": "Donates blood"
+   },
+   {
+    "id": "i_m_not_allowed_to",
+    "label": "I'm not allowed to",
+    "me": "Not allowed to donate blood"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q114",
+  "text": "Have you ever flown on a plane?",
+  "personal": null,
+  "options": [
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never flown"
+   },
+   {
+    "id": "once_or_twice",
+    "label": "Once or twice",
+    "me": "Flown once or twice"
+   },
+   {
+    "id": "many_times",
+    "label": "Many times",
+    "me": "Flown many times"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q019",
+  "text": "Which month were you born in?",
+  "personal": "helps identify a person",
+  "options": [
+   {
+    "id": "january",
+    "label": "January",
+    "me": "Born in January"
+   },
+   {
+    "id": "february",
+    "label": "February",
+    "me": "Born in February"
+   },
+   {
+    "id": "march",
+    "label": "March",
+    "me": "Born in March"
+   },
+   {
+    "id": "april",
+    "label": "April",
+    "me": "Born in April"
+   },
+   {
+    "id": "may",
+    "label": "May",
+    "me": "Born in May"
+   },
+   {
+    "id": "june",
+    "label": "June",
+    "me": "Born in June"
+   },
+   {
+    "id": "july",
+    "label": "July",
+    "me": "Born in July"
+   },
+   {
+    "id": "august",
+    "label": "August",
+    "me": "Born in August"
+   },
+   {
+    "id": "september",
+    "label": "September",
+    "me": "Born in September"
+   },
+   {
+    "id": "october",
+    "label": "October",
+    "me": "Born in October"
+   },
+   {
+    "id": "november",
+    "label": "November",
+    "me": "Born in November"
+   },
+   {
+    "id": "december",
+    "label": "December",
+    "me": "Born in December"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q022",
+  "text": "How many letters are in your first name?",
+  "personal": null,
+  "options": [
+   {
+    "id": "1_to_3",
+    "label": "1 to 3",
+    "me": "A name of 3 letters or fewer"
+   },
+   {
+    "id": "4",
+    "label": "4",
+    "me": "A four-letter name"
+   },
+   {
+    "id": "5",
+    "label": "5",
+    "me": "A five-letter name"
+   },
+   {
+    "id": "6",
+    "label": "6",
+    "me": "A six-letter name"
+   },
+   {
+    "id": "7",
+    "label": "7",
+    "me": "A seven-letter name"
+   },
+   {
+    "id": "8_or_more",
+    "label": "8 or more",
+    "me": "A name of 8 letters or more"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q118",
+  "text": "Do you have a middle name?",
+  "personal": null,
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "me": "No middle name"
+   },
+   {
+    "id": "one",
+    "label": "One",
+    "me": "One middle name"
+   },
+   {
+    "id": "two_or_more",
+    "label": "Two or more",
+    "me": "Two or more middle names"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q021",
+  "text": "Where do you come among your siblings?",
+  "personal": null,
+  "options": [
+   {
+    "id": "only_child",
+    "label": "Only child",
+    "me": "An only child"
+   },
+   {
+    "id": "oldest",
+    "label": "Oldest",
+    "me": "The oldest sibling"
+   },
+   {
+    "id": "in_the_middle",
+    "label": "In the middle",
+    "me": "A middle sibling"
+   },
+   {
+    "id": "youngest",
+    "label": "Youngest",
+    "me": "The youngest sibling"
+   },
+   {
+    "id": "twin_or_multiple",
+    "label": "Twin or multiple",
+    "me": "A twin or multiple"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q119",
+  "text": "How many children do you have?",
+  "personal": "family life",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "me": "No children"
+   },
+   {
+    "id": "1",
+    "label": "1",
+    "me": "One child"
+   },
+   {
+    "id": "2",
+    "label": "2",
+    "me": "Two children"
+   },
+   {
+    "id": "3",
+    "label": "3",
+    "me": "Three children"
+   },
+   {
+    "id": "4_or_more",
+    "label": "4 or more",
+    "me": "Four or more children"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q120",
+  "text": "Where do you live?",
+  "personal": null,
+  "options": [
+   {
+    "id": "big_city",
+    "label": "Big city",
+    "me": "Lives in a big city"
+   },
+   {
+    "id": "town",
+    "label": "Town",
+    "me": "Lives in a town"
+   },
+   {
+    "id": "suburb",
+    "label": "Suburb",
+    "me": "Lives in a suburb"
+   },
+   {
+    "id": "village",
+    "label": "Village",
+    "me": "Lives in a village"
+   },
+   {
+    "id": "middle_of_nowhere",
+    "label": "Middle of nowhere",
+    "me": "Lives in the middle of nowhere"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q121",
+  "text": "What kind of home do you live in?",
+  "personal": null,
+  "options": [
+   {
+    "id": "house",
+    "label": "House",
+    "me": "Lives in a house"
+   },
+   {
+    "id": "flat",
+    "label": "Flat",
+    "me": "Lives in a flat"
+   },
+   {
+    "id": "shared_place",
+    "label": "Shared place",
+    "me": "Lives in a shared place"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Lives somewhere unusual"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q122",
+  "text": "Do you have a pet?",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Has a pet",
+    "survey": 56
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "No pets",
+    "survey": 44
+   }
+  ],
+  "survey": {
+   "place": "22 countries, 2016",
+   "note": "People in 22 countries, GfK, 2016.",
+   "url": "https://www.newswire.ca/news-releases/pet-owners-dominate-in-latin-america-russia-and-usa-580608611.html"
+  }
+ },
+ {
+  "id": "q123",
+  "text": "Can you drive?",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes_with_a_licence",
+    "label": "Yes, with a licence",
+    "me": "Can drive"
+   },
+   {
+    "id": "learning",
+    "label": "Learning",
+    "me": "Learning to drive"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Cannot drive"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q077",
+  "text": "In how many languages can you hold a conversation?",
+  "personal": null,
+  "options": [
+   {
+    "id": "1",
+    "label": "1",
+    "me": "Speaks one language"
+   },
+   {
+    "id": "2",
+    "label": "2",
+    "me": "Speaks two languages"
+   },
+   {
+    "id": "3",
+    "label": "3",
+    "me": "Speaks three languages"
+   },
+   {
+    "id": "4",
+    "label": "4",
+    "me": "Speaks four languages"
+   },
+   {
+    "id": "5_or_more",
+    "label": "5 or more",
+    "me": "Speaks five or more languages"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q078",
+  "text": "How many countries have you visited, including your own?",
+  "personal": null,
+  "options": [
+   {
+    "id": "1",
+    "label": "1",
+    "me": "Visited one country"
+   },
+   {
+    "id": "2_to_5",
+    "label": "2 to 5",
+    "me": "Visited 2 to 5 countries"
+   },
+   {
+    "id": "6_to_10",
+    "label": "6 to 10",
+    "me": "Visited 6 to 10 countries"
+   },
+   {
+    "id": "11_to_25",
+    "label": "11 to 25",
+    "me": "Visited 11 to 25 countries"
+   },
+   {
+    "id": "26_or_more",
+    "label": "26 or more",
+    "me": "Visited over 25 countries"
+   }
+  ],
+  "survey": null
  },
  {
   "id": "q105",

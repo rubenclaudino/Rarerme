@@ -52,3 +52,49 @@
 .aside{transform:translate(6px,-4px)}
 @keyframes rowin{from{opacity:0;transform:translateY(8px)}}
 .rowin{animation:rowin .3s ease-out both}
+/* questions 21 to 100: body */
+@keyframes march{0%,50%,100%{transform:none}25%{transform:translateY(-5px) rotate(-5deg)}75%{transform:translateY(-5px) rotate(5deg)}}
+@keyframes float{0%{transform:none}45%,60%{transform:translateY(-22px)}100%{transform:none}}
+@keyframes faint{0%{transform:none}20%{transform:rotate(-8deg)}35%{transform:rotate(8deg)}62%,85%{transform:rotate(78deg)}100%{transform:none}}
+@keyframes catch{0%,40%,100%{transform:none}60%,85%{transform:translateX(-5px) rotate(-6deg)}}
+@keyframes glide{0%{transform:translate(-120px,10px) rotate(-14deg)}60%{transform:translate(8px,-16px) rotate(8deg)}100%{transform:none}}
+@keyframes loopfly{0%{transform:translate(-150px,20px) rotate(-20deg)}35%{transform:translate(20px,-30px) rotate(10deg)}60%{transform:translate(34px,-6px) rotate(24deg)}100%{transform:none}}
+@keyframes peek{0%{transform:translateY(16px)}60%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes jolt{0%,12%{transform:rotate(12deg) translateY(4px)}20%{transform:translateY(-20px) scaleY(1.1)}38%,100%{transform:none}}
+@keyframes flop{0%,12%{transform:rotate(12deg) translateY(4px)}20%{transform:translateY(-18px)}38%,52%{transform:none}66%,100%{transform:rotate(12deg) translateY(4px)}}
+@keyframes runin{0%{transform:translateX(150px) rotate(-14deg)}70%{transform:translateX(12px) rotate(-14deg)}84%{transform:rotate(8deg)}100%{transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes gulp{0%,100%{transform:none}50%{transform:translateY(9px)}}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes headbang{0%,100%{transform:none}50%{transform:rotate(14deg) scaleY(.86)}}
+@keyframes cower{0%{transform:none}25%,80%{transform:scale(1.06,.72)}100%{transform:none}}
+.march{animation:march .7s ease-in-out 2 backwards}.float{animation:float 1.5s ease-in-out backwards}.faint{animation:faint 1.9s ease-in-out backwards}.catch{animation:catch 1.9s ease-in-out backwards}
+.glide{animation:glide 1.3s ease-out backwards}.loopfly{animation:loopfly 1.8s ease-in-out backwards}.peek{animation:peek .6s cubic-bezier(.3,1.5,.5,1) 2 backwards}
+.jolt{animation:jolt 1.4s ease-out backwards}.flop{animation:flop 1.8s ease-in-out both}.runin{animation:runin 1.2s cubic-bezier(.3,.6,.5,1) backwards}
+.bob{animation:bob .9s ease-in-out 2 backwards}.gulp{animation:gulp .8s ease-in-out 2 backwards}.sway{animation:sway .9s ease-in-out 2 backwards}.headbang{animation:headbang .3s ease-in-out 5 backwards}.cower{animation:cower 1.5s ease-in-out backwards}
+/* questions 21 to 100: drawings */
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:none}}
+@keyframes drawx{from{transform:scaleX(0)}}
+@keyframes steer{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes spinround{to{transform:rotate(360deg)}}
+@keyframes flip{0%,100%{transform:none}50%{transform:translateY(-15px) rotate(180deg)}}
+@keyframes dooropen{0%,20%{transform:scaleX(1)}60%,85%{transform:scaleX(.25)}100%{transform:scaleX(1)}}
+@keyframes upaway{0%{transform:translateY(12px);opacity:0}30%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes tip{0%,100%{transform:none}40%,70%{transform:rotate(-38deg)}}
+@keyframes focus{0%{transform:scale(1.7);opacity:.15}100%{transform:none;opacity:1}}
+@keyframes buzz{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes pulse{0%,100%{transform:none}30%{transform:scale(1.3)}}
+.pop,.steer,.spinround,.flip,.tip,.focus,.buzz,.pulse{transform-box:fill-box;transform-origin:50% 50%}
+.pop{animation:pop .5s ease-out backwards}.pop2{animation:pop .5s ease-out .35s backwards;transform-box:fill-box;transform-origin:50% 50%}.pop3{animation:pop .5s ease-out .7s backwards;transform-box:fill-box;transform-origin:50% 50%}
+.drawx{animation:drawx .9s ease-out .15s backwards;transform-box:fill-box;transform-origin:0 50%}.steer{animation:steer .7s ease-in-out 2 backwards}.spinround{animation:spinround .8s linear 2 backwards}
+.flip{animation:flip .8s ease-in-out 2 backwards}.dooropen{animation:dooropen 1.6s ease-in-out backwards;transform-box:fill-box;transform-origin:0 50%}.upaway{animation:upaway .9s ease-out .2s backwards}
+.tip{animation:tip 1.3s ease-in-out backwards}.focus{animation:focus 1.1s ease-out backwards}.buzz{animation:buzz .08s linear 16 backwards}.pulse{animation:pulse .6s ease-in-out 3 backwards}
+/* questions 21 to 100: one large picture over the whole crowd */
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(0)}}
+@keyframes fadein{from{opacity:0}}
+.drift{animation:drift 2s ease-out backwards}.fadein{animation:fadein .6s ease-out backwards}
+@keyframes herofaint{0%{transform:none}20%{transform:rotate(-8deg)}35%{transform:rotate(6deg)}62%,85%{transform:rotate(34deg) translateY(16px)}100%{transform:none}}
+@keyframes herofly{0%{transform:translate(-60px,20px) rotate(-14deg)}50%{transform:translate(0,-12px) rotate(8deg)}100%{transform:none}}
+.hero .faint{animation-name:herofaint}.hero .glide,.hero .loopfly{animation-name:herofly}
+.loop .march,.loop .bob,.loop .sway,.loop .steer,.loop .spinround,.loop .flip,.loop .pulse,.loop .gulp,.loop .headbang{animation-iteration-count:6}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

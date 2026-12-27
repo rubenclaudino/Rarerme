@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "migrate": "node scripts/migrate.mjs",
+    "vercel-build": "node scripts/migrate.mjs --if-set && next build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
