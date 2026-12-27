@@ -1,12 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { thousands, type Lang } from '@/lib/i18n';
 
 export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Counts up to the first number in `text`, such as "11%" or "3 of 12". Screen readers get the final text at once. */
-export function BigNumber({ text, ms = 900, className = '' }: { text: string; ms?: number; className?: string }) {
-  const m = /^(1 in )?([\d,.]+)(.*)$/.exec(text);
-  const to = m && !m[2].includes('.') ? Number(m[2].replace(/,/g, '')) : null;
+export function BigNumber({ text, lang, ms = 900, className = '' }: { text: string; lang: Lang; ms?: number; className?: string }) {
+  const m = /^(1 (?:in|em) )?([\d,.]+)(.*)$/.exec(text);
+  const [group, decimal] = lang === 'pt' ? ['.', ','] : [',', '.'];
+  const to = m && !m[2].includes(decimal) ? Number(m[2].replaceAll(group, '')) : null;
   const [n, setN] = useState(0);
   useEffect(() => {
     if (to == null) return;
@@ -21,7 +23,7 @@ export function BigNumber({ text, ms = 900, className = '' }: { text: string; ms
     tick();
     return () => cancelAnimationFrame(frame);
   }, [to, ms]);
-  const shown = !m || to == null ? text : `${m[1] ?? ''}${n.toLocaleString('en')}${m[3]}`;
+  const shown = !m || to == null ? text : `${m[1] ?? ''}${thousands(n, lang)}${m[3]}`;
   const size = text.length <= 4 ? '' : text.length <= 7 ? ' mid' : ' small';
   return (
     <span className={`big${size} ${className}`}>

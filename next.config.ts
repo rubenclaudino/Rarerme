@@ -5,6 +5,8 @@ const config: NextConfig = {
   experimental: { agentUpgrade: false },
   // The local database is a development-only package that must not be bundled.
   serverExternalPackages: ['@electric-sql/pglite', 'pg'],
+  // The address of the first test links.
+  redirects: async () => [{ source: '/enter', destination: '/', permanent: false }],
   async headers() {
     return [
       { source: '/sounds/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },

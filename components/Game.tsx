@@ -2,8 +2,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import { MIN_ANSWERS } from '@/lib/compare';
+import { LANGUAGES, TEXT, type Lang } from '@/lib/i18n';
 import { RED, SCENES, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, rareSelf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
-import { QUESTIONS, optionIndex, type Question } from '@/lib/questions';
+import { QUESTIONS, optionIndex, translate, type Question } from '@/lib/questions';
 import { reveal } from '@/lib/reveal';
 import { Sound } from '@/lib/sound';
 import { rarest, summary, type View } from '@/lib/summary';
@@ -13,7 +14,7 @@ import { Crowd, Hero, RareSelf, Sprite } from './People';
 import { AnswersPanel, MatchPanel, RankPanel, SharePanel, WaitPanel } from './ResultPanels';
 
 type Screen = 'start' | 'consent' | 'ask' | 'show' | 'done' | 'rank' | 'match' | 'wait' | 'answers' | 'share';
-const SKIPPED = 'rarerme-skipped', MUTED = 'rarerme-muted';
+const SKIPPED = 'rarerme-skipped', MUTED = 'rarerme-muted', LANGUAGE = 'rarerme-language';
 
 /** Storage can be blocked by the browser. The game works without it. */
 const saved = {
@@ -30,6 +31,7 @@ function optionLayout(q: Question) {
 
 export function Game() {
   const [screen, setScreen] = useState<Screen>('start');
+  const [lang, setLang] = useState<Lang>('en');
   const [ready, setReady] = useState(false);
   const [answers, setAnswers] = useState<Answers>({});
   const [personalOk, setPersonalOk] = useState<boolean | null>(null);
@@ -45,14 +47,15 @@ export function Game() {
   const [muted, setMuted] = useState(false);
   const [pressed, setPressed] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<'' | 'unreachable' | 'failed'>('');
   const [confirm, setConfirm] = useState(false);
   const soundRef = useRef<Sound>(null);
   const sound = () => (soundRef.current ??= new Sound());
   const heading = useRef<HTMLHeadingElement>(null);
 
   const list = useMemo(() => (personalOk === false ? QUESTIONS.filter((q) => !q.personal) : QUESTIONS), [personalOk]);
-  const q = list[Math.min(i, list.length - 1)];
+  const text = TEXT[lang];
+  const q = translate(list[Math.min(i, list.length - 1)], lang);
   const answered = list.filter((x) => answers[x.id]).length;
   const open = (a: Answers, s: string[]) => list.findIndex((x) => !a[x.id] && !s.includes(x.id));
 
@@ -64,10 +67,13 @@ export function Game() {
       setPersonalOk(me.personalOk);
       setReady(true);
     } catch {
-      setError('Could not reach RarerMe.');
+      setError('unreachable');
     }
   }, []);
   useEffect(() => {
+    const chosen = saved.get(LANGUAGE);
+    const browser = navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en';
+    setLang(chosen === 'en' || chosen === 'pt' ? chosen : browser);
     const m = saved.get(MUTED) === '1';
     setMuted(m);
     sound().setMuted(m);
@@ -79,6 +85,10 @@ export function Game() {
       soundRef.current = null;
     };
   }, [load]);
+  useEffect(() => {
+    document.documentElement.lang = LANGUAGES.find((l) => l.id === lang)!.tag;
+    document.title = TEXT[lang].title;
+  }, [lang]);
   // Load the sounds for this question and the next one.
   useEffect(() => {
     const from = screen === 'start' ? Math.max(0, open(answers, skipped)) : i;
@@ -98,7 +108,7 @@ export function Game() {
       await work();
     } catch (e) {
       console.error(e);
-      setError('That did not go through. Please try again.');
+      setError('failed');
     }
     setBusy(false);
     setPressed(null);
@@ -135,7 +145,7 @@ export function Game() {
       setAnswers((a) => ({ ...a, [q.id]: q.options[k].id }));
       setTally(t);
       setScreen('show');
-      sound().show(q.id, k, reveal(q, k, t).pct);
+      sound().show(q.id, k, reveal(q, k, t, lang).pct);
     });
   function skip() {
     const next = answers[q.id] ? skipped : [...new Set([...skipped, q.id])];
@@ -150,7 +160,7 @@ export function Game() {
       if (ok) return ask(i, true);
       // The list is about to lose its personal questions, so find the same place in the shorter one.
       const rest = QUESTIONS.filter((x) => !x.personal);
-      const after = QUESTIONS.slice(QUESTIONS.indexOf(q));
+      const after = QUESTIONS.slice(QUESTIONS.findIndex((x) => x.id === q.id));
       const at = rest.findIndex((x) => after.includes(x) && (again || (!answers[x.id] && !skipped.includes(x.id))));
       if (at < 0) return setScreen(answered ? 'done' : 'start');
       setI(at);
@@ -158,7 +168,7 @@ export function Game() {
       setScreen('ask');
     });
 
-  const rows = useMemo(() => (results ? summary(answers, results) : []), [results, answers]);
+  const rows = useMemo(() => (results ? summary(answers, results, lang) : []), [results, answers, lang]);
   const shown = rarest(rows, view);
   const showResults = () =>
     attempt(async () => {
@@ -207,6 +217,10 @@ export function Game() {
       setI(0);
       setScreen('start');
     });
+  function choose(l: Lang) {
+    setLang(l);
+    saved.set(LANGUAGE, l);
+  }
   function mute() {
     setMuted(!muted);
     saved.set(MUTED, muted ? '' : '1');
@@ -214,16 +228,16 @@ export function Game() {
   }
 
   const k = tally ? optionIndex(q, answers[q.id]) : -1;
-  const r = tally && k >= 0 ? reveal(q, k, tally) : null;
+  const r = tally && k >= 0 ? reveal(q, k, tally, lang) : null;
   const people = useMemo(() => {
     if (screen === 'ask') return askCrowd(q);
-    if (screen === 'show' && r && tally) return showCrowd(q, k, r, tally);
+    if (screen === 'show' && r && tally) return showCrowd(q, k, tally);
     if (screen === 'rank' && results?.rank != null) return rankCrowd(results.rank);
     if (screen === 'match' && results) return matchCrowd(results, step);
     if (screen === 'wait' && results) return waitCrowd(results.players);
     if (screen === 'answers' && shown[row]) return answerCrowd(shown[row], view);
     return idleCrowd();
-  }, [screen, q, tally, results, step, view, row]);
+  }, [screen, q, tally, results, step, view, row, rows]);
   const self = useMemo(() => rareSelf(rows, answers, screen === 'share'), [rows, answers, screen]);
 
   const left = list.length - answered;
@@ -236,64 +250,69 @@ export function Game() {
       <header>
         <div className="brand">
           <span className="logo">RarerMe</span>
-          <button className="icon" onClick={mute} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
+          <button className="icon" onClick={mute} aria-label={muted ? text.soundOn : text.soundOff}>
             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M3 8.5v5h3.5L11 17V5L6.5 8.5z" fill="currentColor" />
               <path d={muted ? 'M15 8.5l5 5M20 8.5l-5 5' : 'M14.5 8a4.2 4.2 0 0 1 0 6M17 5.5a7.8 7.8 0 0 1 0 11'} />
             </svg>
           </button>
-          {inQuestion && <span className="count">{i + 1} of {list.length}</span>}
+          {inQuestion && <span className="count">{text.place(i + 1, list.length)}</span>}
         </div>
         <div className="tools">
-          {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>Skip</button>}
+          {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>{text.skip}</button>}
+          {screen === 'start' && (
+            <div className="languages" role="group" aria-label={text.language}>
+              {LANGUAGES.map((l) => <button key={l.id} lang={l.tag} aria-pressed={l.id === lang} onClick={() => choose(l.id)}>{l.name}</button>)}
+            </div>
+          )}
         </div>
       </header>
 
       {screen === 'share' ? (
-        <SharePanel rows={rows} results={results!} self={self}>
-          {left > 0 && <button className="dark" onClick={() => begin(false)}>Answer {left} more</button>}
-          <button className={left > 0 ? 'text' : 'dark'} onClick={() => setScreen('start')}>Back to the start</button>
+        <SharePanel lang={lang} rows={rows} results={results!} self={self}>
+          {left > 0 && <button className="dark" onClick={() => begin(false)}>{text.more(left)}</button>}
+          <button className={left > 0 ? 'text' : 'dark'} onClick={() => setScreen('start')}>{text.back}</button>
         </SharePanel>
       ) : (
         <>
           <section className="panel">
             {screen === 'start' && (
               <>
-                <h1 className="title">How rare are you?</h1>
+                <h1 className="title">{text.how}</h1>
                 {!ready ? (
-                  error ? <button className="dark" onClick={load}>Try again</button> : <p className="lead">One moment...</p>
+                  error ? <button className="dark" onClick={load}>{text.tryAgain}</button> : <p className="lead">{text.moment}</p>
                 ) : confirm ? (
                   <>
-                    <p className="lead">Delete all your answers? This cannot be undone.</p>
-                    <button className="dark" onClick={() => leave(false)} disabled={busy}>Delete my answers</button>
-                    <button className="light" onClick={() => setConfirm(false)}>Keep them</button>
+                    <p className="lead">{text.deleteAsk}</p>
+                    <button className="dark" onClick={() => leave(false)} disabled={busy}>{text.deleteYes}</button>
+                    <button className="light" onClick={() => setConfirm(false)}>{text.deleteNo}</button>
                   </>
                 ) : answered ? (
                   <>
-                    <p className="lead">Welcome back. You have answered {answered} of {list.length}.</p>
-                    {left > 0 && <button className="dark" onClick={() => begin(false)}>Carry on</button>}
-                    <button className={left > 0 ? 'light' : 'dark'} onClick={showResults} disabled={busy}>See my result</button>
+                    <p className="lead">{text.welcome(answered, list.length)}</p>
+                    {left > 0 && <button className="dark" onClick={() => begin(false)}>{text.carryOn}</button>}
+                    <button className={left > 0 ? 'light' : 'dark'} onClick={showResults} disabled={busy}>{text.seeResult}</button>
                     <div className="links">
-                      <button className="text" onClick={() => begin(true)}>Change answers</button>
-                      <button className="text" onClick={() => leave(true)} disabled={busy}>New player</button>
-                      <button className="text" onClick={() => setConfirm(true)}>Delete</button>
+                      <button className="text" onClick={() => begin(true)}>{text.change}</button>
+                      <button className="text" onClick={() => leave(true)} disabled={busy}>{text.newPlayer}</button>
+                      <button className="text" onClick={() => setConfirm(true)}>{text.delete}</button>
                     </div>
                   </>
                 ) : (
                   <>
-                    <p className="lead">Answer {list.length} quick questions and see how many people stand with you.</p>
-                    <button className="dark" onClick={() => begin(false)}>Find out</button>
-                    <p className="note">No account and no name. We store your answers to count them, with a cookie so you can come back or delete them.</p>
+                    <p className="lead">{text.intro(list.length)}</p>
+                    <button className="dark" onClick={() => begin(false)}>{text.findOut}</button>
+                    <p className="note">{text.privacy}</p>
                   </>
                 )}
               </>
             )}
             {screen === 'consent' && (
               <>
-                <h1 ref={heading} tabIndex={-1}>Some questions are personal</h1>
-                <p className="note">Things like your hair, injuries or diet can hint at your ethnicity, health or religion. May we store those answers too? They are only used to count how rare you are, never shown with your name, and you can delete them at any time.</p>
-                <button className="dark push" onClick={() => consent(true)} disabled={busy}>Yes, include them</button>
-                <button className="light" onClick={() => consent(false)} disabled={busy}>No, leave those out</button>
+                <h1 ref={heading} tabIndex={-1}>{text.personal}</h1>
+                <p className="note">{text.personalWhy}</p>
+                <button className="dark push" onClick={() => consent(true)} disabled={busy}>{text.personalYes}</button>
+                <button className="light" onClick={() => consent(false)} disabled={busy}>{text.personalNo}</button>
               </>
             )}
             {screen === 'ask' && (
@@ -310,35 +329,36 @@ export function Game() {
               <>
                 <Hero key={q.id} figure={act(SCENES[q.id].o[k], k, RED, '#ffffff', 150)} sun={!!SCENES[q.id].sun} ruler={!!SCENES[q.id].ruler} />
                 <h1 ref={heading} tabIndex={-1} className="result">
-                  <BigNumber key={q.id} text={r.big} />
+                  <BigNumber key={q.id} lang={lang} text={r.big} />
                   <span className="say">{r.line}</span>
                 </h1>
                 <p className="note">{r.note}</p>
                 <div className="pair push">
-                  <button className="dark" onClick={() => advance()}>{last ? 'See my result' : 'Next question'}</button>
-                  {!last && answered >= MIN_ANSWERS && <button className="light" onClick={showResults} disabled={busy}>My result</button>}
+                  <button className="dark" onClick={() => advance()}>{last ? text.seeResult : text.next}</button>
+                  {!last && answered >= MIN_ANSWERS && <button className="light" onClick={showResults} disabled={busy}>{text.myResult}</button>}
                 </div>
               </>
             )}
             {screen === 'done' && (
               <>
-                <h1 ref={heading} tabIndex={-1} className="title">{answered} answer{answered === 1 ? '' : 's'} done</h1>
-                <p className="lead">Now see where you stand.</p>
-                <button className="dark push" onClick={showResults} disabled={busy}>See how rare you are</button>
+                <h1 ref={heading} tabIndex={-1} className="title">{text.done(answered)}</h1>
+                <p className="lead">{text.whereYouStand}</p>
+                <button className="dark push" onClick={showResults} disabled={busy}>{text.seeRare}</button>
               </>
             )}
-            {screen === 'rank' && results && <RankPanel results={results} self={self} next={showMatches} />}
-            {screen === 'wait' && results && <WaitPanel results={results} answered={answered} next={() => showAnswers(rows.some((x) => x.survey != null) ? 'surveys' : 'players')} />}
-            {screen === 'match' && results && <MatchPanel results={results} answers={answers} step={step} next={() => showAnswers('players')} />}
+            {screen === 'rank' && results && <RankPanel lang={lang} results={results} self={self} next={showMatches} />}
+            {screen === 'wait' && results && <WaitPanel lang={lang} results={results} answered={answered} next={() => showAnswers('players')} />}
+            {screen === 'match' && results && <MatchPanel lang={lang} results={results} answers={answers} step={step} next={() => showAnswers('players')} />}
             {screen === 'answers' && (
               <AnswersPanel
+                lang={lang}
                 rows={rows} shown={shown} view={view} selected={row}
                 select={(j) => { setRow(j); sound().row(shown[j].q.id); }}
                 change={(v) => { sound().turn(); showAnswers(v); }}
                 next={() => { setScreen('share'); sound().self(); }}
               />
             )}
-            {error && <p className="error" role="alert">{error}</p>}
+            {error && <p className="error" role="alert">{text[error]}</p>}
           </section>
           <Crowd people={people} scene={`${screen}-${inQuestion ? q.id : ''}-${screen === 'answers' ? view + row : ''}`} loop={screen === 'ask'}
             over={screen === 'show' && k >= 0 ? SCENES[q.id].o[k].over : undefined} />

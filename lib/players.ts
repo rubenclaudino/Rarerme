@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Db } from './db';
-import { MIN_ANSWERS, MIN_PLAYERS, singleOut } from './compare';
+import { MIN_ANSWERS, singleOut } from './compare';
 import { PERSONAL, QUESTIONS, optionIndex, question } from './questions';
 import type { Answers, Me, Results, Tally } from './types';
 
@@ -109,7 +109,8 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
   );
   const sum = (k: string) => rows.reduce((n, r) => n + (r[k] as number), 0);
   const others = sum('n');
-  const ranked = others + 1 >= MIN_PLAYERS && ids.length >= MIN_ANSWERS;
+  const below = sum('below'), above = others - below - sum('same');
+  const ranked = below + above > 0 && ids.length >= MIN_ANSWERS;
   const [{ n: number }] = await db.query(
     'select count(*)::int as n from players p join players y on y.id = $1 where (p.created_at, p.id) <= (y.created_at, y.id)',
     [id],
@@ -117,7 +118,9 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
   return {
     players: others + 1,
     number: number as number,
-    rank: ranked ? Math.max(1, Math.min(99, Math.floor((100 * (sum('below') + sum('same') / 2)) / others))) : null,
+    rank: ranked ? Math.max(1, Math.min(99, Math.floor((100 * (below + sum('same') / 2)) / others))) : null,
+    below,
+    above,
     steps: singleOut(
       rows.map((r) => ({ same: new Set(r.same_as_you as number[] | null), players: r.n as number })),
       ids,

@@ -1,4 +1,4 @@
-# The private test version on Render's free plan. The free database is deleted after 30 days unless it is upgraded.
+# The test version on Render's free plan. The free database is deleted after 30 days unless it is upgraded.
 databases:
   - name: rarerme-db
     plan: free
@@ -20,5 +20,3 @@ services:
         fromDatabase:
           name: rarerme-db
           property: connectionString
-      - key: PLAY_PASSCODE
-        generateValue: true

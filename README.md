@@ -19,8 +19,6 @@ It needs a host for Next.js and any Postgres database.
 1. Set `DATABASE_URL` on the host.
 2. Prepare the database with `npm run migrate`, and again whenever `db/schema.sql` changes. On Vercel every build does this.
 
-To keep a test version private, set `PLAY_PASSCODE`. Players then need the passcode, or a link ending in `/?key=<passcode>`.
-
 `render.yaml` describes the test version on Render's free plan. It sleeps after 15 minutes without visitors, and its free
 database expires after 30 days.
 
@@ -33,12 +31,17 @@ node scripts/import-kit.mjs <kit folder> <questions json>
 This rebuilds `content/` and `public/sounds/` from the design kit. Do not edit those by hand. It stops if an answer that
 is already in the app would disappear, because stored answers point at it.
 
+## Languages
+
+English and Brazilian Portuguese. Interface text is in `lib/i18n.ts`, and the Portuguese questions are in `content/pt-BR.json`.
+The tests fail if a question or answer has no translation, so add those together with new questions.
+
 ## How the numbers work
 
-- Percentages are counted from stored answers, one per player per question. They appear once 100 players have answered a question.
-- Before that, the app shows a published survey if there is one, naming who it is about, or plain counts such as "3 of 12".
+- Percentages are counted from stored answers, one per player per question, from the first player on. The number of players is always shown beside them.
+- Published surveys appear only in the Surveys tab of the results, naming who they are about.
 - Made-up sample percentages from the design are never imported.
-- A rank needs 100 comparable players and 10 answers. Each answer scores log2(1/share). Matches are counted player by player.
+- A rank needs 10 answers and one other comparable player. Under 100 players it is a count, such as "3 of 4", and a percentage after that. Each answer scores log2(1/share). Matches are counted player by player.
 
 ## Privacy
 

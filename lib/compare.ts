@@ -1,5 +1,6 @@
 import type { Step } from './types';
 
+/** From here a rank reads as a percentage. With fewer players it is a count, such as "3 of 4". */
 export const MIN_PLAYERS = 100;
 export const MIN_ANSWERS = 10;
 

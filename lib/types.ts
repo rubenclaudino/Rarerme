@@ -9,8 +9,11 @@ export type Results = {
   players: number;
   /** You are the nth player to join. */
   number: number;
-  /** Share of players you are rarer than, 1 to 99. Null when there are too few players or answers. */
+  /** Share of players you are rarer than, 1 to 99. Null with too few answers, or with nobody more or less rare than you. */
   rank: number | null;
+  /** How many others you are rarer than, and how many are rarer than you. */
+  below: number;
+  above: number;
   /** The fewest of your answers that single you out, commonest first, with how many others are left after each. */
   steps: Step[];
   tallies: Record<string, Tally>;

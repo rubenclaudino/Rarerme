@@ -16,6 +16,9 @@ header { position: relative; z-index: 5; flex: none; height: 44px; display: flex
 .brand { display: flex; align-items: center; }
 .tools { display: flex; align-items: center; gap: 6px; }
 .count { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.languages { display: flex; border-radius: 20px; background: var(--gold); }
+.languages button { min-height: 40px; padding: 0 12px; border-radius: 20px; background: none; font-size: 15px; font-weight: 700; }
+.languages [aria-pressed='true'] { background: var(--ink); color: var(--cream); }
 .icon { width: 44px; height: 44px; background: none; display: grid; place-items: center; }
 
 .panel { position: relative; z-index: 4; flex: none; min-height: 338px; padding-top: 14px; display: flex; flex-direction: column; gap: 14px; }

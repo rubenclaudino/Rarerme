@@ -2,7 +2,6 @@ import scenesJson from '@/content/scenes.json';
 import drawings from '@/content/drawings.json';
 import { toHundred } from './compare';
 import { QUESTIONS, optionIndex, type Question } from './questions';
-import type { Reveal } from './reveal';
 import type { Row, View } from './summary';
 import type { Answers, Results, Tally } from './types';
 
@@ -89,19 +88,13 @@ const bystander = (s: Scene, k: number, n: number) => {
   return move ? { move, delay: s.o[k].others ? (n * 137) % 500 : 0 } : {};
 };
 
-export function showCrowd(q: Question, k: number, r: Reveal, t: Tally): Person[] {
+export function showCrowd(q: Question, k: number, t: Tally): Person[] {
   const s = SCENES[q.id];
-  if (r.kind === 'few') return fewCrowd(s, k, r.people, t);
-  // Groups need a figure for every answer, which some surveys do not have.
-  const surveyed = q.options.every((o) => o.survey != null);
-  if (s.split && (r.kind === 'players' || surveyed)) {
-    const survey = q.options.map((o) => Math.round(o.survey ?? 0));
-    const partial = survey.reduce((a, b) => a + b, 0) < 100 && survey[k] > 0;
-    return splitCrowd(s, k, r.kind === 'players' ? toHundred(t.counts, k) : partial ? survey : toHundred(survey, k));
-  }
+  if (s.split) return splitCrowd(s, k, toHundred(t.counts, k));
+  const people = Math.max(1, Math.round((100 * t.counts[k]) / t.total));
   return crowd((n) => {
-    if (n >= r.people) return { ...still(GROUND), colour: GOLD, ...bystander(s, k, n) };
-    return member(s.o[k], n, r.people, !!s.sun);
+    if (n >= people) return { ...still(GROUND), colour: GOLD, ...bystander(s, k, n) };
+    return member(s.o[k], n, people, !!s.sun);
   });
 }
 
@@ -112,19 +105,7 @@ function member(a: Act, n: number, people: number, together = false): Look {
   return { ...act(a, n, colour, WHITE, delay), colour, delay, z: n === 0 ? 3 : 2, ...(a.bare ? { hat: 0 } : {}) };
 }
 
-/** Under 100 players each person is one real player, and empty places are faded. */
-function fewCrowd(s: Scene, k: number, people: number, t: Tally): Person[] {
-  const others = t.counts.flatMap((c, i) => (i === k ? [] : Array<number>(c).fill(i)));
-  return crowd((n) => {
-    if (n < people) return member(s.o[k], n, people, !!s.sun);
-    if (n >= t.total) return { ...still(GROUND), colour: GOLD, opacity: 0.35 };
-    if (!s.split) return { ...still(GROUND), colour: GOLD, ...bystander(s, k, n) };
-    const o = s.o[others[n - people]];
-    return { ...act(o, n, GOLD, GROUND, 0, true), colour: GOLD, ...(o.bare ? { hat: 0 } : {}) };
-  });
-}
-
-/** People walk into one group per answer. Anyone a survey left out stands faded at the end. */
+/** People walk into one group per answer. The sizes add up to 100. */
 function splitCrowd(s: Scene, k: number, sizes: number[]): Person[] {
   const place: [group: number, slot: number][] = [];
   const waiting = Array.from({ length: 100 }, (_, i) => i).filter((i) => i !== YOU);
@@ -134,11 +115,9 @@ function splitCrowd(s: Scene, k: number, sizes: number[]): Person[] {
     if (g === k) group.splice(Math.floor(group.length / 2), 0, YOU);
     for (const i of group) place[i] = [g, slot++];
   });
-  for (const i of waiting) place[i] = [-1, slot++];
   return crowd((n, i) => {
     const [g, at] = place[i];
     const spot = { x: (at % 10) * 34.2 + 4, y: Math.floor(at / 10) * 40 + 9, scale: 0.78 };
-    if (g < 0) return { ...still(GROUND), ...spot, colour: GOLD, opacity: 0.35 };
     const mine = g === k, a = s.o[g];
     const colour = n === 0 ? RED : mine ? BLUE : GOLD;
     const delay = 600 + (at % 10) * 45;
@@ -181,13 +160,8 @@ export const waitCrowd = (players: number) =>
   });
 
 export function answerCrowd(row: Row, view: View): Person[] {
-  const few = view === 'players' && row.few;
-  const lit = view === 'surveys' ? Math.max(1, Math.round(row.survey!)) : few ? row.count : Math.max(1, Math.round(row.pct));
-  return crowd((n) =>
-    n < lit
-      ? member(SCENES[row.q.id].o[row.k], n, lit)
-      : { ...still(GROUND), colour: GOLD, opacity: few && n >= row.total ? 0.35 : 1 },
-  );
+  const lit = Math.max(1, Math.round(view === 'surveys' ? row.survey! : row.pct));
+  return crowd((n) => (n < lit ? member(SCENES[row.q.id].o[row.k], n, lit) : { ...still(GROUND), colour: GOLD }));
 }
 
 export type Self = { eye: string; size: number; behind: Prop[]; front: Prop[] };

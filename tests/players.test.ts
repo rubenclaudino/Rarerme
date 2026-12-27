@@ -62,11 +62,20 @@ test('deleting a player deletes the answers', async () => {
   expect(await getMe(db, player)).toBeNull();
 });
 
-test('no rank below 100 players, then the rare player ranks high and the typical one low', async () => {
+test('a rank needs one other player who is more or less rare than you', async () => {
+  const rare = await add([1, 1, 1, 1, ...common.slice(4)]);
+  expect(await getResults(db, rare)).toMatchObject({ players: 1, rank: null });
+  await add(common);
+  // With two players every difference is shared equally, so neither is rarer.
+  expect(await getResults(db, rare)).toMatchObject({ players: 2, rank: null, below: 0, above: 0 });
+  const typical = await add(common);
+  expect(await getResults(db, rare)).toMatchObject({ players: 3, rank: 99, below: 2, above: 0 });
+  expect(await getResults(db, typical)).toMatchObject({ players: 3, rank: 25, below: 0, above: 1 });
+});
+
+test('with many players the rare one ranks high and the typical one in the middle', async () => {
   for (let i = 0; i < 98; i++) await add(common);
   const rare = await add([1, 1, 1, 1, ...common.slice(4)]);
-  expect((await getResults(db, rare))!.rank).toBeNull();
-  expect((await getResults(db, rare))!.players).toBe(99);
   const typical = await add(common);
   expect(await getResults(db, rare)).toMatchObject({ players: 100, rank: 99 });
   // 98 players tie with you and count half, one is rarer.
