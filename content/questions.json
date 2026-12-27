@@ -1215,6 +1215,87 @@
   "survey": null
  },
  {
+  "id": "q124",
+  "text": "Do you play a sport?",
+  "personal": null,
+  "options": [
+   {
+    "id": "in_a_team",
+    "label": "In a team",
+    "me": "Plays a team sport"
+   },
+   {
+    "id": "on_my_own",
+    "label": "On my own",
+    "me": "Plays a solo sport"
+   },
+   {
+    "id": "both",
+    "label": "Both",
+    "me": "Plays team and solo sports"
+   },
+   {
+    "id": "i_only_watch",
+    "label": "I only watch",
+    "me": "Only watches sport"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "No sport at all"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q134",
+  "text": "Can you swim?",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Can swim",
+    "survey": 44
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Cannot swim",
+    "survey": 55
+   }
+  ],
+  "survey": {
+   "place": "142 countries, 2019",
+   "note": "People in 142 countries, World Risk Poll, 2019.",
+   "url": "https://news.gallup.com/opinion/gallup/352679/majority-worldwide-cannot-swim-women.aspx"
+  }
+ },
+ {
+  "id": "q135",
+  "text": "Can you ride a bike?",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Can ride a bike",
+    "survey": 63
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Cannot ride a bike",
+    "survey": 37
+   }
+  ],
+  "survey": {
+   "place": "28 countries, 2022",
+   "note": "People in 28 countries, Ipsos, 2022.",
+   "url": "https://www.ipsos.com/en-us/news-polls/global-advisor-cycling-across-the-world-2022"
+  }
+ },
+ {
   "id": "q106",
   "text": "Bath or shower?",
   "personal": null,
@@ -1236,5 +1317,428 @@
    }
   ],
   "survey": null
+ },
+ {
+  "id": "q061",
+  "text": "When do you usually shower?",
+  "personal": null,
+  "options": [
+   {
+    "id": "morning",
+    "label": "Morning",
+    "me": "Showers in the morning"
+   },
+   {
+    "id": "evening",
+    "label": "Evening",
+    "me": "Showers in the evening"
+   },
+   {
+    "id": "both",
+    "label": "Both",
+    "me": "Showers morning and evening"
+   },
+   {
+    "id": "no_fixed_time",
+    "label": "No fixed time",
+    "me": "Showers at any time"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q125",
+  "text": "How many hours do you sleep on a normal night?",
+  "personal": null,
+  "options": [
+   {
+    "id": "under_5",
+    "label": "Under 5",
+    "me": "Sleeps under 5 hours"
+   },
+   {
+    "id": "5",
+    "label": "5",
+    "me": "Sleeps 5 hours"
+   },
+   {
+    "id": "6",
+    "label": "6",
+    "me": "Sleeps 6 hours"
+   },
+   {
+    "id": "7",
+    "label": "7",
+    "me": "Sleeps 7 hours"
+   },
+   {
+    "id": "8",
+    "label": "8",
+    "me": "Sleeps 8 hours"
+   },
+   {
+    "id": "9_or_more",
+    "label": "9 or more",
+    "me": "Sleeps 9 hours or more"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q057",
+  "text": "How do you usually sleep?",
+  "personal": null,
+  "options": [
+   {
+    "id": "on_my_side",
+    "label": "On my side",
+    "me": "Sleeps on their side",
+    "survey": 59
+   },
+   {
+    "id": "on_my_stomach",
+    "label": "On my stomach",
+    "me": "Sleeps on their stomach",
+    "survey": 14
+   },
+   {
+    "id": "on_my_back",
+    "label": "On my back",
+    "me": "Sleeps on their back",
+    "survey": 12
+   },
+   {
+    "id": "i_move_all_night",
+    "label": "I move all night",
+    "me": "Moves all night"
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2019",
+   "note": "US adults, YouGov, 2019.",
+   "url": "https://yougov.com/en-us/articles/22649-sleep-habits-americans-survey-poll"
+  }
+ },
+ {
+  "id": "q056",
+  "text": "When are you at your best?",
+  "personal": null,
+  "options": [
+   {
+    "id": "early_morning",
+    "label": "Early morning",
+    "me": "Best in the early morning"
+   },
+   {
+    "id": "late_morning",
+    "label": "Late morning",
+    "me": "Best in the late morning"
+   },
+   {
+    "id": "afternoon",
+    "label": "Afternoon",
+    "me": "Best in the afternoon"
+   },
+   {
+    "id": "evening",
+    "label": "Evening",
+    "me": "Best in the evening"
+   },
+   {
+    "id": "after_midnight",
+    "label": "After midnight",
+    "me": "Best after midnight"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q059",
+  "text": "What do you do first after waking up?",
+  "personal": null,
+  "options": [
+   {
+    "id": "check_my_phone",
+    "label": "Check my phone",
+    "me": "Checks their phone first"
+   },
+   {
+    "id": "go_to_the_bathroom",
+    "label": "Go to the bathroom",
+    "me": "Goes to the bathroom first"
+   },
+   {
+    "id": "drink_water",
+    "label": "Drink water",
+    "me": "Drinks water first"
+   },
+   {
+    "id": "make_coffee_or_tea",
+    "label": "Make coffee or tea",
+    "me": "Makes coffee or tea first"
+   },
+   {
+    "id": "stay_in_bed",
+    "label": "Stay in bed",
+    "me": "Stays in bed first"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q060",
+  "text": "What happens when your alarm rings?",
+  "personal": null,
+  "options": [
+   {
+    "id": "i_get_up",
+    "label": "I get up",
+    "me": "Gets up with the alarm"
+   },
+   {
+    "id": "i_snooze_once",
+    "label": "I snooze once",
+    "me": "Snoozes once"
+   },
+   {
+    "id": "i_snooze_many_times",
+    "label": "I snooze many times",
+    "me": "Snoozes many times"
+   },
+   {
+    "id": "i_wake_before_it",
+    "label": "I wake before it",
+    "me": "Wakes before the alarm"
+   },
+   {
+    "id": "i_don_t_use_one",
+    "label": "I don't use one",
+    "me": "Uses no alarm"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q126",
+  "text": "Do you nap?",
+  "personal": null,
+  "options": [
+   {
+    "id": "most_days",
+    "label": "Most days",
+    "me": "Naps most days"
+   },
+   {
+    "id": "at_weekends",
+    "label": "At weekends",
+    "me": "Naps at weekends"
+   },
+   {
+    "id": "rarely",
+    "label": "Rarely",
+    "me": "Rarely naps"
+   },
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never naps"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q074",
+  "text": "Do you make your bed?",
+  "personal": null,
+  "options": [
+   {
+    "id": "every_day",
+    "label": "Every day",
+    "me": "Makes the bed every day"
+   },
+   {
+    "id": "some_days",
+    "label": "Some days",
+    "me": "Makes the bed some days"
+   },
+   {
+    "id": "only_for_guests",
+    "label": "Only for guests",
+    "me": "Makes the bed for guests only"
+   },
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never makes the bed"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q075",
+  "text": "Do you sleep in socks?",
+  "personal": null,
+  "options": [
+   {
+    "id": "always",
+    "label": "Always",
+    "me": "Always sleeps in socks"
+   },
+   {
+    "id": "only_when_it_s_cold",
+    "label": "Only when it's cold",
+    "me": "Wears bed socks when it is cold"
+   },
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never sleeps in socks"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q058",
+  "text": "Which way does your toilet roll hang?",
+  "personal": null,
+  "options": [
+   {
+    "id": "over_the_top",
+    "label": "Over the top",
+    "me": "Hangs the roll over the top",
+    "survey": 57
+   },
+   {
+    "id": "underneath",
+    "label": "Underneath",
+    "me": "Hangs the roll underneath",
+    "survey": 14
+   },
+   {
+    "id": "i_don_t_care",
+    "label": "I don't care",
+    "me": "Does not care how the roll hangs",
+    "survey": 24
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2022",
+   "note": "US adult citizens, YouGov, 2022.",
+   "url": "https://yougov.com/en-us/articles/45245-toilet-talk-polling-americans-potty-preferences"
+  }
+ },
+ {
+  "id": "q064",
+  "text": "What goes in the bowl first?",
+  "personal": null,
+  "options": [
+   {
+    "id": "cereal",
+    "label": "Cereal",
+    "me": "Cereal first",
+    "survey": 93
+   },
+   {
+    "id": "milk",
+    "label": "Milk",
+    "me": "Milk first",
+    "survey": 4
+   },
+   {
+    "id": "i_don_t_eat_cereal",
+    "label": "I don't eat cereal",
+    "me": "Does not eat cereal"
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2025",
+   "note": "US adult citizens, YouGov, 2025.",
+   "url": "https://yougov.com/en-us/articles/53202-accounting-for-taste-12-food-fights-that-split-americans"
+  }
+ },
+ {
+  "id": "q131",
+  "text": "How often do you cook?",
+  "personal": null,
+  "options": [
+   {
+    "id": "every_day",
+    "label": "Every day",
+    "me": "Cooks every day"
+   },
+   {
+    "id": "most_days",
+    "label": "Most days",
+    "me": "Cooks most days"
+   },
+   {
+    "id": "now_and_then",
+    "label": "Now and then",
+    "me": "Cooks now and then"
+   },
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never cooks"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q127",
+  "text": "Do you smoke or vape?",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "smoke",
+    "label": "Smoke",
+    "me": "Smokes"
+   },
+   {
+    "id": "vape",
+    "label": "Vape",
+    "me": "Vapes"
+   },
+   {
+    "id": "both",
+    "label": "Both",
+    "me": "Smokes and vapes"
+   },
+   {
+    "id": "i_quit",
+    "label": "I quit",
+    "me": "Quit smoking or vaping"
+   },
+   {
+    "id": "never_did",
+    "label": "Never did",
+    "me": "Never smoked or vaped"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q128",
+  "text": "Do you drink alcohol?",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Drinks alcohol",
+    "survey": 54
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Does not drink alcohol",
+    "survey": 46
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2026",
+   "note": "US adults, Gallup, 2026.",
+   "url": "https://news.gallup.com/poll/713534/americans-drinking-remains-record-low.aspx"
+  }
  }
 ]

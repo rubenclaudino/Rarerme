@@ -95,6 +95,15 @@
 .drift{animation:drift 2s ease-out backwards}.fadein{animation:fadein .6s ease-out backwards}
 @keyframes herofaint{0%{transform:none}20%{transform:rotate(-8deg)}35%{transform:rotate(6deg)}62%,85%{transform:rotate(34deg) translateY(16px)}100%{transform:none}}
 @keyframes herofly{0%{transform:translate(-60px,20px) rotate(-14deg)}50%{transform:translate(0,-12px) rotate(8deg)}100%{transform:none}}
-.hero .faint{animation-name:herofaint}.hero .glide,.hero .loopfly{animation-name:herofly}
+.hero .faint{animation-name:herofaint}.hero .ride,.hero .glide,.hero .loopfly{animation-name:herofly}
 .loop .march,.loop .bob,.loop .sway,.loop .steer,.loop .spinround,.loop .flip,.loop .pulse,.loop .gulp,.loop .headbang{animation-iteration-count:6}
+/* questions 43 to 60 */
+@keyframes ride{0%{transform:translateX(-130px) rotate(4deg)}70%{transform:translateX(10px) rotate(-2deg)}100%{transform:none}}
+@keyframes toss{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(-34%,-22%) rotate(58deg)}50%{transform:none}76%{transform:translate(34%,-22%) rotate(-58deg)}}
+@keyframes roll{from{transform:none}}
+@keyframes waterup{0%{transform:translateY(300px)}55%{transform:translateY(-8px)}100%{transform:none}}
+@keyframes ballpass{0%{transform:translate(20px,340px)}12%{transform:translate(80px,120px)}25%{transform:translate(150px,250px)}40%{transform:translate(260px,60px)}55%{transform:translate(310px,220px)}72%{transform:translate(200px,20px)}88%{transform:translate(120px,150px)}100%{transform:translate(185px,150px)}}
+.ride{animation:ride 1.4s ease-out backwards}.toss{animation:toss 1.9s ease-in-out backwards}.side{animation:roll .7s cubic-bezier(.3,1.3,.5,1) backwards;transform:translate(-52%,-36%) rotate(90deg)}
+.waterup{animation:waterup 1.3s ease-out backwards}.ballpass{animation:ballpass 1.8s ease-in-out both}
+.loop .toss,.loop .ride{animation-iteration-count:3}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

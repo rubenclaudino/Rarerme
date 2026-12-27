@@ -1,6 +1,6 @@
 :root { --ground: #ffc42e; --ink: #3b1604; --cream: #fff6dc; --gold: #eda50c; --red: #c81e1e; }
 * { box-sizing: border-box; }
-html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+html { overflow-x: clip; background: var(--ground); -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); font-family: 'Baloo 2', 'Trebuchet MS', sans-serif; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; -webkit-tap-highlight-color: transparent; }
 button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }

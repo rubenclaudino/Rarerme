@@ -95,8 +95,9 @@ export function showCrowd(q: Question, k: number, r: Reveal, t: Tally): Person[]
   // Groups need a figure for every answer, which some surveys do not have.
   const surveyed = q.options.every((o) => o.survey != null);
   if (s.split && (r.kind === 'players' || surveyed)) {
-    const source = r.kind === 'survey' ? q.options.map((o) => o.survey!) : t.counts;
-    return splitCrowd(s, k, toHundred(source, k));
+    const survey = q.options.map((o) => Math.round(o.survey ?? 0));
+    const partial = survey.reduce((a, b) => a + b, 0) < 100 && survey[k] > 0;
+    return splitCrowd(s, k, r.kind === 'players' ? toHundred(t.counts, k) : partial ? survey : toHundred(survey, k));
   }
   return crowd((n) => {
     if (n >= r.people) return { ...still(GROUND), colour: GOLD, ...bystander(s, k, n) };
@@ -123,7 +124,7 @@ function fewCrowd(s: Scene, k: number, people: number, t: Tally): Person[] {
   });
 }
 
-/** People walk into one group per answer. */
+/** People walk into one group per answer. Anyone a survey left out stands faded at the end. */
 function splitCrowd(s: Scene, k: number, sizes: number[]): Person[] {
   const place: [group: number, slot: number][] = [];
   const waiting = Array.from({ length: 100 }, (_, i) => i).filter((i) => i !== YOU);
@@ -133,15 +134,17 @@ function splitCrowd(s: Scene, k: number, sizes: number[]): Person[] {
     if (g === k) group.splice(Math.floor(group.length / 2), 0, YOU);
     for (const i of group) place[i] = [g, slot++];
   });
+  for (const i of waiting) place[i] = [-1, slot++];
   return crowd((n, i) => {
     const [g, at] = place[i];
+    const spot = { x: (at % 10) * 34.2 + 4, y: Math.floor(at / 10) * 40 + 9, scale: 0.78 };
+    if (g < 0) return { ...still(GROUND), ...spot, colour: GOLD, opacity: 0.35 };
     const mine = g === k, a = s.o[g];
     const colour = n === 0 ? RED : mine ? BLUE : GOLD;
     const delay = 600 + (at % 10) * 45;
     const figure = act(a, n, colour, mine ? WHITE : GROUND, delay, !mine);
     return {
-      ...figure, size: mine ? figure.size : 1, colour, delay, z: mine ? 2 : 1, scale: 0.78,
-      x: (at % 10) * 34.2 + 4, y: Math.floor(at / 10) * 40 + 9, ...(a.bare ? { hat: 0 } : {}),
+      ...figure, size: mine ? figure.size : 1, colour, delay, z: mine ? 2 : 1, ...spot, ...(a.bare ? { hat: 0 } : {}),
     };
   });
 }
