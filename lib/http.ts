@@ -1,0 +1,43 @@
+import { cookies } from 'next/headers';
+import { BadRequest } from './players';
+
+const COOKIE = 'rarerme_player';
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+
+/** The random id in the player's cookie. It is the only link between a browser and its answers. */
+export async function playerId(): Promise<string | null> {
+  const v = (await cookies()).get(COOKIE)?.value;
+  return v && UUID.test(v) ? v : null;
+}
+
+export async function rememberPlayer(id: string) {
+  (await cookies()).set(COOKIE, id, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: 60 * 60 * 24 * 365,
+  });
+}
+
+export async function forgetPlayer() {
+  (await cookies()).delete(COOKIE);
+}
+
+/** Requires JSON, which another site cannot send here without permission. */
+export async function body(req: Request): Promise<Record<string, unknown>> {
+  if (!req.headers.get('content-type')?.startsWith('application/json')) throw new BadRequest('Expected JSON');
+  const v: unknown = await req.json().catch(() => null);
+  if (!v || typeof v !== 'object') throw new BadRequest('Expected JSON');
+  return v as Record<string, unknown>;
+}
+
+export async function reply(work: () => Promise<unknown>): Promise<Response> {
+  try {
+    return Response.json(await work(), { headers: { 'Cache-Control': 'no-store' } });
+  } catch (e) {
+    if (e instanceof BadRequest) return Response.json({ error: e.message }, { status: 400 });
+    console.error(e);
+    return Response.json({ error: 'Something went wrong' }, { status: 500 });
+  }
+}

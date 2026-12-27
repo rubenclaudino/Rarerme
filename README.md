@@ -1,0 +1,53 @@
+# RarerMe
+
+Answer quick questions and see how rare you are, compared with everyone else who has played.
+
+## Run it
+
+```
+npm install
+npm run dev
+```
+
+No setup is needed: without `DATABASE_URL`, answers are kept in `.data/` on your machine. Delete that folder to start again.
+Other commands: `npm test`, `npm run typecheck`, `npm run build`.
+
+## Put it online
+
+It needs a host for Next.js and any Postgres database.
+
+1. Set `DATABASE_URL` on the host.
+2. Run `DATABASE_URL=... npm run migrate` once, and again whenever `db/schema.sql` changes.
+
+## Add questions
+
+```
+node scripts/import-kit.mjs <kit folder> <questions json>
+```
+
+This rebuilds `content/` and `public/sounds/` from the design kit. Do not edit those by hand. It stops if an answer that
+is already in the app would disappear, because stored answers point at it.
+
+## How the numbers work
+
+- Percentages are counted from stored answers, one per player per question. They appear once 100 players have answered a question.
+- Before that, the app shows a published survey if there is one, naming who it is about, or plain counts such as "3 of 12".
+- Made-up sample percentages from the design are never imported.
+- A rank needs 100 comparable players and 10 answers. Each answer scores log2(1/share). Matches are counted player by player.
+
+## Privacy
+
+- A player is a random id in a cookie. There is no name, email or account, and the app does not store IP addresses.
+- Questions that may hint at health or ethnicity are only asked after consent, and the server refuses to store them without it.
+- Players can delete everything from the start screen.
+
+## Where things are
+
+| Folder | What it holds |
+|---|---|
+| `lib/players.ts` | Storing answers, percentages and results |
+| `lib/crowd.ts`, `lib/sound.ts` | What the crowd does and what you hear, ported from the design |
+| `components/Game.tsx` | The flow from question to question |
+| `components/ResultPanels.tsx` | The results screens, still being reviewed |
+
+All sounds are CC0. The font is Baloo 2 (SIL Open Font License).
