@@ -2420,5 +2420,692 @@
    "note": "US adult citizens, YouGov, 2025.",
    "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/Dogs_and_Cats_poll_results.pdf"
   }
+ },
+ {
+  "id": "q032",
+  "text": "How do you feel about pineapple on pizza?",
+  "personal": null,
+  "options": [
+   {
+    "id": "like_or_love_it",
+    "label": "Like or love it",
+    "me": "Loves pineapple on pizza",
+    "survey": 48
+   },
+   {
+    "id": "dislike_or_hate_it",
+    "label": "Dislike or hate it",
+    "me": "Hates pineapple on pizza",
+    "survey": 44
+   },
+   {
+    "id": "not_sure",
+    "label": "Not sure",
+    "me": "Undecided about pineapple on pizza"
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2025",
+   "note": "US adult citizens, YouGov, 2025.",
+   "url": "https://yougov.com/en-us/articles/53202-accounting-for-taste-12-food-fights-that-split-americans"
+  }
+ },
+ {
+  "id": "q033",
+  "text": "What does your ideal breakfast look like?",
+  "personal": null,
+  "options": [
+   {
+    "id": "sweet",
+    "label": "Sweet",
+    "me": "Loves a sweet breakfast"
+   },
+   {
+    "id": "savoury",
+    "label": "Savoury",
+    "me": "Loves a savoury breakfast"
+   },
+   {
+    "id": "just_a_drink",
+    "label": "Just a drink",
+    "me": "Only has a drink for breakfast"
+   },
+   {
+    "id": "i_skip_it",
+    "label": "I skip it",
+    "me": "Skips breakfast"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q034",
+  "text": "How spicy do you like your food?",
+  "personal": null,
+  "options": [
+   {
+    "id": "not_at_all",
+    "label": "Not at all",
+    "me": "Likes no spice at all"
+   },
+   {
+    "id": "mild",
+    "label": "Mild",
+    "me": "Likes mild food"
+   },
+   {
+    "id": "medium",
+    "label": "Medium",
+    "me": "Likes medium spice"
+   },
+   {
+    "id": "hot",
+    "label": "Hot",
+    "me": "Likes hot food"
+   },
+   {
+    "id": "as_hot_as_it_gets",
+    "label": "As hot as it gets",
+    "me": "Likes it as hot as it gets"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q036",
+  "text": "Which chocolate do you reach for?",
+  "personal": null,
+  "options": [
+   {
+    "id": "milk",
+    "label": "Milk",
+    "me": "Reaches for milk chocolate"
+   },
+   {
+    "id": "dark",
+    "label": "Dark",
+    "me": "Reaches for dark chocolate"
+   },
+   {
+    "id": "white",
+    "label": "White",
+    "me": "Reaches for white chocolate"
+   },
+   {
+    "id": "none",
+    "label": "None",
+    "me": "Reaches for no chocolate"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q037",
+  "text": "How do you like your eggs?",
+  "personal": null,
+  "options": [
+   {
+    "id": "fried",
+    "label": "Fried",
+    "me": "Likes fried eggs"
+   },
+   {
+    "id": "scrambled",
+    "label": "Scrambled",
+    "me": "Likes scrambled eggs"
+   },
+   {
+    "id": "boiled",
+    "label": "Boiled",
+    "me": "Likes boiled eggs"
+   },
+   {
+    "id": "poached",
+    "label": "Poached",
+    "me": "Likes poached eggs"
+   },
+   {
+    "id": "omelette",
+    "label": "Omelette",
+    "me": "Likes an omelette"
+   },
+   {
+    "id": "no_eggs_for_me",
+    "label": "No eggs for me",
+    "me": "Eats no eggs"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q040",
+  "text": "What is your favourite season?",
+  "personal": null,
+  "options": [
+   {
+    "id": "spring",
+    "label": "Spring",
+    "me": "Loves spring most",
+    "survey": 27
+   },
+   {
+    "id": "summer",
+    "label": "Summer",
+    "me": "Loves summer most",
+    "survey": 26
+   },
+   {
+    "id": "autumn",
+    "label": "Autumn",
+    "me": "Loves autumn most",
+    "survey": 25
+   },
+   {
+    "id": "winter",
+    "label": "Winter",
+    "me": "Loves winter most",
+    "survey": 8
+   },
+   {
+    "id": "we_don_t_really_have_four",
+    "label": "We don't really have four",
+    "me": "Lives without four seasons"
+   }
+  ],
+  "survey": {
+   "place": "People in the US, 2014",
+   "note": "People in the US, YouGov, 2014.",
+   "url": "https://yougov.com/en-us/articles/9092-americans-spring-their-favorite-season"
+  }
+ },
+ {
+  "id": "q041",
+  "text": "Where would you spend a free week?",
+  "personal": null,
+  "options": [
+   {
+    "id": "beach",
+    "label": "Beach",
+    "me": "Would spend a week at the beach"
+   },
+   {
+    "id": "mountains",
+    "label": "Mountains",
+    "me": "Would spend a week in the mountains"
+   },
+   {
+    "id": "big_city",
+    "label": "Big city",
+    "me": "Would spend a week in a big city"
+   },
+   {
+    "id": "countryside",
+    "label": "Countryside",
+    "me": "Would spend a week in the countryside"
+   },
+   {
+    "id": "at_home",
+    "label": "At home",
+    "me": "Would spend a week at home"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q042",
+  "text": "What is your perfect outdoor temperature?",
+  "personal": null,
+  "options": [
+   {
+    "id": "below_10_c",
+    "label": "Below 10°C",
+    "me": "Happiest below 10°C"
+   },
+   {
+    "id": "10_to_17_c",
+    "label": "10 to 17°C",
+    "me": "Happiest at 10 to 17°C"
+   },
+   {
+    "id": "18_to_24_c",
+    "label": "18 to 24°C",
+    "me": "Happiest at 18 to 24°C"
+   },
+   {
+    "id": "25_to_30_c",
+    "label": "25 to 30°C",
+    "me": "Happiest at 25 to 30°C"
+   },
+   {
+    "id": "above_30_c",
+    "label": "Above 30°C",
+    "me": "Happiest above 30°C"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q043",
+  "text": "Sunrise or sunset?",
+  "personal": null,
+  "options": [
+   {
+    "id": "sunrise",
+    "label": "Sunrise",
+    "me": "Loves the sunrise"
+   },
+   {
+    "id": "sunset",
+    "label": "Sunset",
+    "me": "Loves the sunset"
+   },
+   {
+    "id": "neither_i_love_midday",
+    "label": "Neither, I love midday",
+    "me": "Loves midday"
+   },
+   {
+    "id": "no_preference",
+    "label": "No preference",
+    "me": "Loves sunrise and sunset alike"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q044",
+  "text": "What is your favourite number?",
+  "personal": null,
+  "options": [
+   {
+    "id": "3",
+    "label": "3",
+    "me": "Favourite number is 3",
+    "survey": 7.5
+   },
+   {
+    "id": "4",
+    "label": "4",
+    "me": "Favourite number is 4",
+    "survey": 5.6
+   },
+   {
+    "id": "5",
+    "label": "5",
+    "me": "Favourite number is 5",
+    "survey": 5.1
+   },
+   {
+    "id": "7",
+    "label": "7",
+    "me": "Favourite number is 7",
+    "survey": 9.7
+   },
+   {
+    "id": "8",
+    "label": "8",
+    "me": "Favourite number is 8",
+    "survey": 6.7
+   },
+   {
+    "id": "9",
+    "label": "9",
+    "me": "Favourite number is 9",
+    "survey": 4.8
+   },
+   {
+    "id": "13",
+    "label": "13",
+    "me": "Favourite number is 13",
+    "survey": 5
+   },
+   {
+    "id": "another_number",
+    "label": "Another number",
+    "me": "Has another favourite number",
+    "survey": 55.6
+   }
+  ],
+  "survey": {
+   "place": "People online, 2014",
+   "note": "30,025 people online, Alex Bellos, 2014.",
+   "url": "https://www.scientificamerican.com/article/most-popular-numbers-grapes-of-math/"
+  }
+ },
+ {
+  "id": "q045",
+  "text": "Which music do you play most?",
+  "personal": null,
+  "options": [
+   {
+    "id": "pop",
+    "label": "Pop",
+    "me": "Plays pop most"
+   },
+   {
+    "id": "rock_or_metal",
+    "label": "Rock or metal",
+    "me": "Plays rock or metal most"
+   },
+   {
+    "id": "hip_hop_or_r_b",
+    "label": "Hip-hop or R&B",
+    "me": "Plays hip-hop or R&B most"
+   },
+   {
+    "id": "electronic",
+    "label": "Electronic",
+    "me": "Plays electronic music most"
+   },
+   {
+    "id": "classical_or_jazz",
+    "label": "Classical or jazz",
+    "me": "Plays classical or jazz most"
+   },
+   {
+    "id": "folk_or_traditional",
+    "label": "Folk or traditional",
+    "me": "Plays folk or traditional most"
+   },
+   {
+    "id": "a_bit_of_everything",
+    "label": "A bit of everything",
+    "me": "Plays a bit of everything"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q046",
+  "text": "What do you notice first in a song?",
+  "personal": null,
+  "options": [
+   {
+    "id": "the_lyrics",
+    "label": "The lyrics",
+    "me": "Notices the lyrics first"
+   },
+   {
+    "id": "the_melody",
+    "label": "The melody",
+    "me": "Notices the melody first"
+   },
+   {
+    "id": "the_beat",
+    "label": "The beat",
+    "me": "Notices the beat first"
+   },
+   {
+    "id": "the_voice",
+    "label": "The voice",
+    "me": "Notices the voice first"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q047",
+  "text": "Which film would you pick tonight?",
+  "personal": null,
+  "options": [
+   {
+    "id": "comedy",
+    "label": "Comedy",
+    "me": "Would pick a comedy"
+   },
+   {
+    "id": "horror",
+    "label": "Horror",
+    "me": "Would pick a horror film"
+   },
+   {
+    "id": "romance",
+    "label": "Romance",
+    "me": "Would pick a romance"
+   },
+   {
+    "id": "action",
+    "label": "Action",
+    "me": "Would pick an action film"
+   },
+   {
+    "id": "sci_fi_or_fantasy",
+    "label": "Sci-fi or fantasy",
+    "me": "Would pick sci-fi or fantasy"
+   },
+   {
+    "id": "documentary",
+    "label": "Documentary",
+    "me": "Would pick a documentary"
+   },
+   {
+    "id": "drama",
+    "label": "Drama",
+    "me": "Would pick a drama"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q048",
+  "text": "How do you prefer to read a book?",
+  "personal": null,
+  "options": [
+   {
+    "id": "on_paper",
+    "label": "On paper",
+    "me": "Reads on paper"
+   },
+   {
+    "id": "on_a_screen",
+    "label": "On a screen",
+    "me": "Reads on a screen"
+   },
+   {
+    "id": "listening_to_it",
+    "label": "Listening to it",
+    "me": "Listens to books"
+   },
+   {
+    "id": "i_don_t_read_books",
+    "label": "I don't read books",
+    "me": "Does not read books"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q049",
+  "text": "Which phone do you use?",
+  "personal": null,
+  "options": [
+   {
+    "id": "android",
+    "label": "Android",
+    "me": "Uses an Android phone",
+    "survey": 69.2
+   },
+   {
+    "id": "iphone",
+    "label": "iPhone",
+    "me": "Uses an iPhone",
+    "survey": 30.8
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Uses another kind of phone"
+   },
+   {
+    "id": "no_smartphone",
+    "label": "No smartphone",
+    "me": "Has no smartphone"
+   }
+  ],
+  "survey": {
+   "place": "Web use worldwide, 2026",
+   "note": "Phones used on the web worldwide, StatCounter, September 2026.",
+   "url": "https://gs.statcounter.com/os-market-share/mobile/worldwide"
+  }
+ },
+ {
+  "id": "q051",
+  "text": "Which plane seat do you choose?",
+  "personal": null,
+  "options": [
+   {
+    "id": "window",
+    "label": "Window",
+    "me": "Chooses the window seat"
+   },
+   {
+    "id": "middle",
+    "label": "Middle",
+    "me": "Chooses the middle seat"
+   },
+   {
+    "id": "aisle",
+    "label": "Aisle",
+    "me": "Chooses the aisle seat"
+   },
+   {
+    "id": "i_never_choose",
+    "label": "I never choose",
+    "me": "Never chooses a seat"
+   },
+   {
+    "id": "i_don_t_fly",
+    "label": "I don't fly",
+    "me": "Does not fly"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q052",
+  "text": "What do you wear on your feet most days?",
+  "personal": null,
+  "options": [
+   {
+    "id": "trainers",
+    "label": "Trainers",
+    "me": "Wears trainers most days"
+   },
+   {
+    "id": "boots",
+    "label": "Boots",
+    "me": "Wears boots most days"
+   },
+   {
+    "id": "sandals",
+    "label": "Sandals",
+    "me": "Wears sandals most days"
+   },
+   {
+    "id": "smart_shoes",
+    "label": "Smart shoes",
+    "me": "Wears smart shoes most days"
+   },
+   {
+    "id": "nothing_if_i_can",
+    "label": "Nothing, if I can",
+    "me": "Goes barefoot when possible"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q053",
+  "text": "Gold or silver?",
+  "personal": null,
+  "options": [
+   {
+    "id": "gold",
+    "label": "Gold",
+    "me": "Prefers gold"
+   },
+   {
+    "id": "silver",
+    "label": "Silver",
+    "me": "Prefers silver"
+   },
+   {
+    "id": "mixed",
+    "label": "Mixed",
+    "me": "Mixes gold and silver"
+   },
+   {
+    "id": "i_wear_neither",
+    "label": "I wear neither",
+    "me": "Wears neither gold nor silver"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q054",
+  "text": "Still or sparkling water?",
+  "personal": null,
+  "options": [
+   {
+    "id": "still",
+    "label": "Still",
+    "me": "Drinks still water"
+   },
+   {
+    "id": "sparkling",
+    "label": "Sparkling",
+    "me": "Drinks sparkling water"
+   },
+   {
+    "id": "either",
+    "label": "Either",
+    "me": "Drinks still or sparkling water"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q055",
+  "text": "Which ice cream do you order?",
+  "personal": null,
+  "options": [
+   {
+    "id": "vanilla",
+    "label": "Vanilla",
+    "me": "Orders vanilla ice cream"
+   },
+   {
+    "id": "chocolate",
+    "label": "Chocolate",
+    "me": "Orders chocolate ice cream"
+   },
+   {
+    "id": "strawberry",
+    "label": "Strawberry",
+    "me": "Orders strawberry ice cream"
+   },
+   {
+    "id": "nutty",
+    "label": "Nutty",
+    "me": "Orders nutty ice cream"
+   },
+   {
+    "id": "fruity",
+    "label": "Fruity",
+    "me": "Orders fruity ice cream"
+   },
+   {
+    "id": "something_odd",
+    "label": "Something odd",
+    "me": "Orders something odd"
+   },
+   {
+    "id": "none",
+    "label": "None",
+    "me": "Orders no ice cream"
+   }
+  ],
+  "survey": null
  }
 ]

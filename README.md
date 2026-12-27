@@ -19,6 +19,11 @@ It needs a host for Next.js and any Postgres database.
 1. Set `DATABASE_URL` on the host.
 2. Prepare the database with `npm run migrate`, and again whenever `db/schema.sql` changes. On Vercel every build does this.
 
+To keep a test version private, set `PLAY_PASSCODE`. Players then need the passcode, or a link ending in `/enter?key=<passcode>`.
+
+`render.yaml` describes the test version on Render's free plan. It sleeps after 15 minutes without visitors, and its free
+database expires after 30 days.
+
 ## Add questions
 
 ```

@@ -193,6 +193,10 @@ export function answerCrowd(row: Row, view: View): Person[] {
 export type Self = { eye: string; size: number; behind: Prop[]; front: Prop[] };
 const LAYERS = ['ears', 'hair', 'eyes', 'mouth', 'freckles', 'rings', 'glasses', 'skin', 'body', 'arm', 'top', 'air'];
 
+/** Beyond the face and hair, it wears only a few of your rarest answers, or it gets overcrowded. */
+const EXTRA = new Set(['body', 'arm', 'top', 'air', 'floor']);
+const MOST_EXTRAS = 4;
+
 /** Your rare self: the rarest answer wins each spot. Hair takes its colour, length and texture from three questions. */
 export function rareSelf(rows: Row[], answers: Answers, big: boolean): Self {
   const picked = (id: string) => {
@@ -209,11 +213,16 @@ export function rareSelf(rows: Row[], answers: Answers, big: boolean): Self {
     if (hair) worn.push({ id: hair, colour: colour != null ? SCENES.q002.o[colour].alt![0][0][2] : '#6b3417' });
   }
   const taken = new Map<string, Row>();
+  const extras = new Set<Row>();
   for (const row of rows) {
     const a = SCENES[row.q.id].o[row.k];
     for (const [id, , c] of a.alt ? a.alt[0] : (a.p ?? [])) {
       const spot = SPOTS[id] ?? 'no';
       if (spot === 'no' || spot === 'hair' || (taken.has(spot) && taken.get(spot) !== row)) continue;
+      if (EXTRA.has(spot)) {
+        if (!extras.has(row) && extras.size >= MOST_EXTRAS) continue;
+        extras.add(row);
+      }
       taken.set(spot, row);
       worn.push({ id, colour: c === 'E' ? WHITE : c === 'B' || !c ? RED : c });
     }

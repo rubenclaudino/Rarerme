@@ -110,4 +110,11 @@
 @keyframes pourdown{0%{clip-path:inset(0 0 100% 0)}100%{clip-path:inset(0 0 0 0)}}
 @keyframes pourdown2{0%{transform:scaleY(0)}60%{transform:scaleY(1.15)}100%{transform:scaleY(1)}}
 .pourdown{animation:pourdown .9s ease-in .15s backwards}.pourdown2{animation:pourdown2 1.4s ease-out backwards;transform-origin:0 -10px}
+/* questions 81 to 100 */
+@keyframes weather{from{transform:translate(-30px,-420px)}}
+@keyframes sunin{from{transform:translate(60px,-120px)}}
+@keyframes sunin2{from{transform:translateY(240px)}}
+@keyframes sunout{0%{transform:translateY(-150px)}100%{transform:none}}
+@keyframes flicker{0%,100%{opacity:1}50%{opacity:.15}}
+.weather{animation:weather 1.8s ease-out backwards}.sunin{animation:sunin .9s ease-out backwards}.sunin2{animation:sunin2 1.4s ease-out backwards}.sunout{animation:sunout 1.6s ease-in backwards}.flicker{animation:flicker .34s linear 5}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

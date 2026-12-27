@@ -1,0 +1,24 @@
+# The private test version on Render's free plan. The free database is deleted after 30 days unless it is upgraded.
+databases:
+  - name: rarerme-db
+    plan: free
+    region: frankfurt
+    ipAllowList: []
+
+services:
+  - type: web
+    name: rarerme
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run migrate && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rarerme-db
+          property: connectionString
+      - key: PLAY_PASSCODE
+        generateValue: true
