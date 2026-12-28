@@ -38,7 +38,7 @@ h1 { font-size: 34px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px
 .pair .dark { flex: 1; }
 a.light { color: inherit; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 12px; }
 a.light:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.save { align-self: center; margin-top: -10px; }
+a.text { color: inherit; display: flex; align-items: center; }
 .sign { display: grid; gap: 10px; }
 .sign input { font: inherit; width: 100%; height: 54px; border: 0; border-radius: 27px; padding: 0 22px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 700; }
 .sign input::placeholder { color: var(--ink); opacity: .6; }
@@ -49,6 +49,7 @@ a.light:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .pressed { background: #fff; box-shadow: inset 0 0 0 3px var(--ink); }
 .text { min-height: 44px; padding: 0 8px; background: none; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .links { display: flex; justify-content: space-between; margin: -8px -8px 0; }
+.links + .links { margin-top: -18px; }
 .options { display: grid; gap: 8px 10px; }
 .options.two { grid-template-columns: 1fr 1fr; }
 .options.two > :last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -102,6 +103,14 @@ body:has([data-screen='share']) { background: radial-gradient(120% 80% at 50% 35
 .gold:disabled { opacity: .7; }
 .round { width: 54px; height: 54px; border-radius: 27px; display: grid; place-items: center; background: rgb(255 246 220 / .14); color: var(--cream); }
 .finale .links { width: 100%; max-width: 342px; justify-content: center; margin: -8px 0 0; }
+
+/* Pages of text, such as privacy. */
+.reading { max-width: 620px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom)); display: grid; gap: 22px; font-size: 18px; line-height: 1.45; font-weight: 600; }
+.reading section { display: grid; gap: 8px; }
+.reading h2 { margin: 0; font-size: 23px; line-height: 1.2; font-weight: 800; }
+.reading .logo { color: inherit; text-decoration: none; }
+.reading .languages a { min-height: 40px; padding: 0 12px; border-radius: 20px; display: grid; place-items: center; color: inherit; font-size: 15px; font-weight: 700; text-decoration: none; }
+.reading .languages [aria-current] { background: var(--ink); color: var(--cream); }
 
 .number { display: grid; gap: 12px; }
 .number input { font: inherit; box-sizing: border-box; width: 100%; height: 84px; border: 0; border-radius: 28px; background: var(--cream); color: var(--red); text-align: center; font-size: 44px; font-weight: 800; }

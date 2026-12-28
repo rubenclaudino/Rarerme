@@ -48,7 +48,6 @@
 @keyframes hero{from{transform:translateY(24px) scale(.3)}}@keyframes sunup{from{transform:translateY(90px) rotate(-60deg)}}
 .zoom{animation:zoom 1.5s cubic-bezier(.6,0,.2,1) backwards;transform-origin:175px 190px}.late{animation:late 1.9s ease-out backwards}
 .hero{animation:hero .5s cubic-bezier(.3,1.5,.5,1) backwards;transform-origin:50% 100%}.sunup{animation:sunup .9s ease-out backwards;transform-origin:50% 50%}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 .aside{transform:translate(6px,-4px)}
 @keyframes rowin{from{opacity:0;transform:translateY(8px)}}
 .rowin{animation:rowin .3s ease-out both}
@@ -117,4 +116,34 @@
 @keyframes sunout{0%{transform:translateY(-150px)}100%{transform:none}}
 @keyframes flicker{0%,100%{opacity:1}50%{opacity:.15}}
 .weather{animation:weather 1.8s ease-out backwards}.sunin{animation:sunin .9s ease-out backwards}.sunin2{animation:sunin2 1.4s ease-out backwards}.sunout{animation:sunout 1.6s ease-in backwards}.flicker{animation:flicker .34s linear 5}
+/* questions 101 to 150: body */
+@keyframes dropdown{0%{transform:translateY(-16px)}45%{transform:translateY(3px) scaleY(.86)}65%{transform:translateY(-2px)}100%{transform:none}}
+@keyframes gallop{0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-8px) rotate(7deg)}}
+@keyframes chute{0%{transform:translateY(-230px) rotate(-10deg)}40%{transform:translateY(-110px) rotate(9deg)}75%{transform:translateY(-24px) rotate(-6deg)}100%{transform:none}}
+@keyframes bungee{0%{transform:translateY(-70px)}22%{transform:translateY(34px) rotate(180deg)}42%{transform:translateY(-34px) rotate(180deg)}60%{transform:translateY(20px) rotate(180deg)}78%{transform:translateY(-12px) rotate(300deg)}100%{transform:rotate(360deg)}}
+@keyframes lurch{0%{transform:translateX(-46px) rotate(-12deg)}25%{transform:translateX(-32px) rotate(9deg)}50%{transform:translateX(-20px) rotate(-11deg)}75%{transform:translateX(-7px) rotate(8deg)}100%{transform:none}}
+@keyframes beamup{0%{transform:none;opacity:1}28%{transform:scale(.05,2.2);opacity:0}30%{transform:translate(60px,-30px) scale(.05,2.2);opacity:0}48%,60%{transform:translate(60px,-30px);opacity:1}80%{transform:translate(60px,-30px) scale(.05,2.2);opacity:0}82%{transform:scale(.05,2.2);opacity:0}100%{transform:none;opacity:1}}
+@keyframes bigsnore{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(12deg) scale(1.1,1.14)}}
+@keyframes tremble{0%,100%{transform:translate(-1px,0)}50%{transform:translate(1px,-1px)}}
+.dropdown{animation:dropdown .8s ease-in backwards}.gallop{animation:gallop .42s ease-in-out 4 backwards}.chute{animation:chute 1.8s ease-out backwards}.bungee{animation:bungee 1.9s ease-in-out backwards;transform-origin:50% 60%!important}
+.lurch{animation:lurch 1.8s linear backwards}.beamup{animation:beamup 1.8s linear backwards}.bigsnore{animation:bigsnore .9s ease-in-out 2 backwards}.tremble{animation:tremble .09s linear 18 backwards}
+@keyframes herochute{0%{transform:translateY(-70px) rotate(-10deg)}45%{transform:translateY(-26px) rotate(8deg)}100%{transform:none}}
+@keyframes herobungee{0%{transform:translateY(-20px)}22%{transform:translateY(8px) rotate(180deg)}42%{transform:translateY(-14px) rotate(180deg)}60%{transform:translateY(5px) rotate(180deg)}100%{transform:rotate(360deg)}}
+@keyframes herobeam{0%{opacity:1}28%,34%{transform:scale(.05,1.5);opacity:0}100%{transform:none;opacity:1}}
+.hero .chute{animation-name:herochute}.hero .bungee{animation-name:herobungee}.hero .beamup{animation-name:herobeam}.hero .lurch{animation-name:sway}
+/* questions 101 to 150: drawings */
+@keyframes browup{0%,20%,48%,70%{transform:translateY(3px)}34%,84%,100%{transform:none}}
+@keyframes foldin{from{transform:scaleX(.1)}}
+@keyframes spinback{to{transform:rotate(-720deg)}}
+@keyframes apart{from{transform:scaleX(.55)}}
+@keyframes hoverd{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+.browup{animation:browup 1.5s ease-out backwards}.foldin{animation:foldin .5s cubic-bezier(.3,1.4,.5,1) backwards;transform-origin:16px 30px}
+.spinback{animation:spinback 1.7s cubic-bezier(.3,0,.5,1) backwards;transform-box:fill-box;transform-origin:50% 50%}.apart{animation:apart .5s cubic-bezier(.3,1.6,.5,1) .3s backwards;transform-box:fill-box;transform-origin:50% 50%}.hoverd{animation:hoverd .9s ease-in-out 2 backwards}
+.loop .gallop,.loop .hoverd,.loop .bigsnore{animation-iteration-count:6}
+/* questions 101 to 150: over the whole crowd */
+@keyframes aurora{0%{transform:translateX(-30px);opacity:0}100%{transform:none;opacity:1}}
+.aurora{animation:aurora 1.8s ease-out backwards;transform-origin:50% 0}
+/* two older movements that were named but never drawn */
+@keyframes growup{from{transform:scaleY(.12)}}
+.growup{animation:growup .9s cubic-bezier(.4,0,.3,1) backwards;transform-box:fill-box;transform-origin:50% 100%}.buzzslow{animation:sway .5s ease-in-out 3 backwards;transform-box:fill-box;transform-origin:50% 100%}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}

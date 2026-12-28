@@ -2541,8 +2541,8 @@
     "me": "Não nasceu em 29 de fevereiro"
    }
   },
-  "place": "Todas as pessoas",
-  "note": "Cálculo pelo calendário: 97 dias 29 de fevereiro em 146.097 dias."
+  "place": "Pelo calendário",
+  "note": "Cálculo pelo calendário: um dia em cada 1.461."
  },
  "q023": {
   "text": "Você já conheceu alguém com o mesmo nome e sobrenome que você?",
@@ -3335,7 +3335,7 @@
    }
   },
   "place": "Pessoas nos EUA, 2018",
-  "note": "Pessoas nos EUA, Marist Poll, 2018."
+  "note": "Pessoas nos EUA, Marist Poll, 2018. Sem número próprio para outros poderes."
  },
  "q083": {
   "text": "Se pudesse viver em qualquer época, qual seria?",
@@ -3588,7 +3588,7 @@
    }
   },
   "place": "Adultos dos EUA, 2025",
-  "note": "Cidadãos adultos dos EUA, YouGov, 2025."
+  "note": "Cidadãos adultos dos EUA, YouGov, 2025. Sem número próprio para as outras respostas."
  },
  "q091": {
   "text": "Você acredita em fantasmas?",
@@ -3607,6 +3607,6 @@
    }
   },
   "place": "Adultos dos EUA, 2025",
-  "note": "Cidadãos adultos dos EUA, YouGov, 2025."
+  "note": "Cidadãos adultos dos EUA, YouGov, 2025. Sem número próprio para as outras respostas."
  }
 }

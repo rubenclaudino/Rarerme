@@ -3482,5 +3482,1731 @@
    }
   ],
   "survey": null
+ },
+ {
+  "id": "q006",
+  "text": "Interlock your fingers. Which hand's fingers end up on top?",
+  "number": 101,
+  "section": "Body tricks and names",
+  "personal": null,
+  "options": [
+   {
+    "id": "left",
+    "label": "Left",
+    "me": "Clasps with the left hand on top",
+    "survey": 55
+   },
+   {
+    "id": "right",
+    "label": "Right",
+    "me": "Clasps with the right hand on top",
+    "survey": 44
+   },
+   {
+    "id": "either_feels_the_same",
+    "label": "Either feels the same",
+    "me": "Clasps either way",
+    "survey": 1
+   }
+  ],
+  "survey": {
+   "place": "One study, 1999",
+   "note": "One study, Reiss, 1999.",
+   "url": "https://en.wikipedia.org/wiki/Hand_clasping"
+  }
+ },
+ {
+  "id": "q007",
+  "text": "Fold your arms. Which arm is on top?",
+  "number": 102,
+  "section": "Body tricks and names",
+  "personal": null,
+  "options": [
+   {
+    "id": "left",
+    "label": "Left",
+    "me": "Folds the left arm on top"
+   },
+   {
+    "id": "right",
+    "label": "Right",
+    "me": "Folds the right arm on top"
+   },
+   {
+    "id": "either_feels_the_same",
+    "label": "Either feels the same",
+    "me": "Folds either arm on top"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q010",
+  "text": "Which eyebrow can you raise on its own?",
+  "number": 103,
+  "section": "Body tricks and names",
+  "personal": null,
+  "options": [
+   {
+    "id": "left_only",
+    "label": "Left only",
+    "me": "Can raise only the left eyebrow"
+   },
+   {
+    "id": "right_only",
+    "label": "Right only",
+    "me": "Can raise only the right eyebrow"
+   },
+   {
+    "id": "either_one",
+    "label": "Either one",
+    "me": "Can raise either eyebrow"
+   },
+   {
+    "id": "neither",
+    "label": "Neither",
+    "me": "Cannot raise one eyebrow alone"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q016",
+  "text": "Which is longer, your big toe or your second toe?",
+  "number": 104,
+  "section": "Body tricks and names",
+  "personal": null,
+  "options": [
+   {
+    "id": "big_toe",
+    "label": "Big toe",
+    "me": "Has a longer big toe"
+   },
+   {
+    "id": "second_toe",
+    "label": "Second toe",
+    "me": "Has a longer second toe"
+   },
+   {
+    "id": "the_same",
+    "label": "The same",
+    "me": "Has matching first toes"
+   },
+   {
+    "id": "it_differs_by_foot",
+    "label": "It differs by foot",
+    "me": "Has two different feet"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q139",
+  "text": "Can you do the splits?",
+  "number": 105,
+  "section": "Body tricks and names",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Can do the splits"
+   },
+   {
+    "id": "almost",
+    "label": "Almost",
+    "me": "Can almost do the splits"
+   },
+   {
+    "id": "i_used_to",
+    "label": "I used to",
+    "me": "Used to do the splits"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Cannot do the splits"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q146",
+  "text": "Can you solve a puzzle cube?",
+  "number": 106,
+  "section": "Body tricks and names",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Can solve a puzzle cube"
+   },
+   {
+    "id": "only_one_side",
+    "label": "Only one side",
+    "me": "Can solve one side of a puzzle cube"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Cannot solve a puzzle cube"
+   },
+   {
+    "id": "never_tried",
+    "label": "Never tried",
+    "me": "Has never tried a puzzle cube"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q020",
+  "text": "Were you born on 29 February?",
+  "number": 107,
+  "section": "Body tricks and names",
+  "personal": "helps identify a person",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Born on 29 February",
+    "survey": 0.06844626967830253
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Not born on 29 February",
+    "survey": 99.9315537303217
+   }
+  ],
+  "survey": {
+   "place": "Calendar maths",
+   "note": "Calendar maths: one day in every 1,461.",
+   "url": null
+  }
+ },
+ {
+  "id": "q023",
+  "text": "Have you ever met someone with your exact first and last name?",
+  "number": 108,
+  "section": "Body tricks and names",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Has met their name twin"
+   },
+   {
+    "id": "no_but_i_know_they_exist",
+    "label": "No, but I know they exist",
+    "me": "Knows a name twin exists"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Has never met a name twin"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q145",
+  "text": "Do you have a nickname?",
+  "number": 109,
+  "section": "Body tricks and names",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes_and_i_like_it",
+    "label": "Yes, and I like it",
+    "me": "Likes their nickname"
+   },
+   {
+    "id": "yes_and_i_dont",
+    "label": "Yes, and I don't",
+    "me": "Does not like their nickname"
+   },
+   {
+    "id": "i_used_to",
+    "label": "I used to",
+    "me": "Used to have a nickname"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Has no nickname"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q062",
+  "text": "Which shoe goes on first?",
+  "number": 110,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "left",
+    "label": "Left",
+    "me": "Puts the left shoe on first"
+   },
+   {
+    "id": "right",
+    "label": "Right",
+    "me": "Puts the right shoe on first"
+   },
+   {
+    "id": "i_have_no_idea",
+    "label": "I have no idea",
+    "me": "Has no idea which shoe goes first"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q150",
+  "text": "How do you tie your shoelaces?",
+  "number": 111,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "one_loop",
+    "label": "One loop",
+    "me": "Ties laces with one loop"
+   },
+   {
+    "id": "two_loops",
+    "label": "Two loops",
+    "me": "Ties laces with two loops"
+   },
+   {
+    "id": "another_way",
+    "label": "Another way",
+    "me": "Ties laces another way"
+   },
+   {
+    "id": "i_dont_wear_laces",
+    "label": "I don't wear laces",
+    "me": "Wears no laces"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q151",
+  "text": "How do you peel a banana?",
+  "number": 112,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "from_the_stem",
+    "label": "From the stem",
+    "me": "Peels bananas from the stem"
+   },
+   {
+    "id": "from_the_other_end",
+    "label": "From the other end",
+    "me": "Peels bananas from the other end"
+   },
+   {
+    "id": "i_snap_it_in_half",
+    "label": "I snap it in half",
+    "me": "Snaps bananas in half"
+   },
+   {
+    "id": "i_dont_eat_bananas",
+    "label": "I don't eat bananas",
+    "me": "Eats no bananas"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q063",
+  "text": "Where do you squeeze the toothpaste?",
+  "number": 113,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "from_the_end",
+    "label": "From the end",
+    "me": "Squeezes toothpaste from the end"
+   },
+   {
+    "id": "in_the_middle",
+    "label": "In the middle",
+    "me": "Squeezes toothpaste in the middle"
+   },
+   {
+    "id": "near_the_cap",
+    "label": "Near the cap",
+    "me": "Squeezes toothpaste near the cap"
+   },
+   {
+    "id": "wherever_i_grab_it",
+    "label": "Wherever I grab it",
+    "me": "Squeezes toothpaste anywhere"
+   },
+   {
+    "id": "i_use_a_pump_or_tablets",
+    "label": "I use a pump or tablets",
+    "me": "Uses no toothpaste tube"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q065",
+  "text": "How do you cut a sandwich?",
+  "number": 114,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "diagonally",
+    "label": "Diagonally",
+    "me": "Cuts sandwiches diagonally",
+    "survey": 49
+   },
+   {
+    "id": "straight_across",
+    "label": "Straight across",
+    "me": "Cuts sandwiches straight across",
+    "survey": 29
+   },
+   {
+    "id": "no_preference",
+    "label": "No preference",
+    "me": "Cuts sandwiches either way",
+    "survey": 22
+   },
+   {
+    "id": "i_dont_cut_it",
+    "label": "I don't cut it",
+    "me": "Never cuts a sandwich"
+   },
+   {
+    "id": "i_dont_eat_sandwiches",
+    "label": "I don't eat sandwiches",
+    "me": "Eats no sandwiches"
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2025",
+   "note": "US adult citizens, YouGov, 2025.",
+   "url": "https://yougov.com/en-us/articles/53202-accounting-for-taste-12-food-fights-that-split-americans"
+  }
+ },
+ {
+  "id": "q039",
+  "text": "How do you eat leftover pizza?",
+  "number": 115,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "warmed_up",
+    "label": "Warmed up",
+    "me": "Warms up leftover pizza",
+    "survey": 65
+   },
+   {
+    "id": "cold",
+    "label": "Cold",
+    "me": "Eats leftover pizza cold",
+    "survey": 28
+   },
+   {
+    "id": "what_leftovers",
+    "label": "What leftovers?",
+    "me": "Never has leftover pizza"
+   },
+   {
+    "id": "i_dont_eat_pizza",
+    "label": "I don't eat pizza",
+    "me": "Eats no pizza"
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2025",
+   "note": "US adult citizens, YouGov, 2025.",
+   "url": "https://yougov.com/en-us/articles/53202-accounting-for-taste-12-food-fights-that-split-americans"
+  }
+ },
+ {
+  "id": "q084",
+  "text": "Is a hot dog a sandwich?",
+  "number": 116,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Says a hot dog is a sandwich",
+    "survey": 40
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Says a hot dog is no sandwich",
+    "survey": 53
+   },
+   {
+    "id": "not_sure",
+    "label": "Not sure",
+    "me": "Is not sure about hot dogs"
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2025",
+   "note": "US adult citizens, YouGov, 2025.",
+   "url": "https://yougov.com/en-us/articles/53202-accounting-for-taste-12-food-fights-that-split-americans"
+  }
+ },
+ {
+  "id": "q050",
+  "text": "Light mode or dark mode?",
+  "number": 117,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "light",
+    "label": "Light",
+    "me": "Uses light mode"
+   },
+   {
+    "id": "dark",
+    "label": "Dark",
+    "me": "Uses dark mode"
+   },
+   {
+    "id": "automatic",
+    "label": "Automatic",
+    "me": "Lets light and dark switch by themselves"
+   },
+   {
+    "id": "i_never_changed_it",
+    "label": "I never changed it",
+    "me": "Never changed the light mode setting"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q067",
+  "text": "How many browser tabs do you have open?",
+  "number": 118,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "me": "Has no tabs open"
+   },
+   {
+    "id": "1_to_5",
+    "label": "1 to 5",
+    "me": "Has 1 to 5 tabs open"
+   },
+   {
+    "id": "6_to_20",
+    "label": "6 to 20",
+    "me": "Has 6 to 20 tabs open"
+   },
+   {
+    "id": "21_to_50",
+    "label": "21 to 50",
+    "me": "Has 21 to 50 tabs open"
+   },
+   {
+    "id": "more_than_50",
+    "label": "More than 50",
+    "me": "Has more than 50 tabs open"
+   },
+   {
+    "id": "i_ve_lost_count",
+    "label": "I've lost count",
+    "me": "Has lost count of open tabs"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q076",
+  "text": "Which finger do you start with when counting on one hand?",
+  "number": 119,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "thumb",
+    "label": "Thumb",
+    "me": "Starts counting with the thumb"
+   },
+   {
+    "id": "index_finger",
+    "label": "Index finger",
+    "me": "Starts counting with the index finger"
+   },
+   {
+    "id": "little_finger",
+    "label": "Little finger",
+    "me": "Starts counting with the little finger"
+   },
+   {
+    "id": "another_finger",
+    "label": "Another finger",
+    "me": "Starts counting with another finger"
+   },
+   {
+    "id": "i_don_t_use_my_fingers",
+    "label": "I don't use my fingers",
+    "me": "Counts without fingers"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q155",
+  "text": "How is your handwriting?",
+  "number": 120,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "beautiful",
+    "label": "Beautiful",
+    "me": "Has beautiful handwriting"
+   },
+   {
+    "id": "easy_to_read",
+    "label": "Easy to read",
+    "me": "Has clear handwriting"
+   },
+   {
+    "id": "messy",
+    "label": "Messy",
+    "me": "Has messy handwriting"
+   },
+   {
+    "id": "even_i_cant_read_it",
+    "label": "Even I can't read it",
+    "me": "Cannot read their own handwriting"
+   },
+   {
+    "id": "i_never_write_by_hand",
+    "label": "I never write by hand",
+    "me": "Never writes by hand"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q154",
+  "text": "Where are you in a group photo?",
+  "number": 121,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "at_the_front",
+    "label": "At the front",
+    "me": "Stands at the front of group photos"
+   },
+   {
+    "id": "in_the_middle",
+    "label": "In the middle",
+    "me": "Stands in the middle of group photos"
+   },
+   {
+    "id": "at_the_back",
+    "label": "At the back",
+    "me": "Stands at the back of group photos"
+   },
+   {
+    "id": "at_the_edge",
+    "label": "At the edge",
+    "me": "Stands at the edge of group photos"
+   },
+   {
+    "id": "taking_the_photo",
+    "label": "Taking the photo",
+    "me": "Takes the group photo"
+   },
+   {
+    "id": "hiding",
+    "label": "Hiding",
+    "me": "Hides from group photos"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q153",
+  "text": "What do you collect?",
+  "number": 122,
+  "section": "Little habits",
+  "personal": null,
+  "options": [
+   {
+    "id": "coins_or_stamps",
+    "label": "Coins or stamps",
+    "me": "Collects coins or stamps"
+   },
+   {
+    "id": "cards",
+    "label": "Cards",
+    "me": "Collects cards"
+   },
+   {
+    "id": "toys_or_figures",
+    "label": "Toys or figures",
+    "me": "Collects toys or figures"
+   },
+   {
+    "id": "books_or_records",
+    "label": "Books or records",
+    "me": "Collects books or records"
+   },
+   {
+    "id": "clothes_or_shoes",
+    "label": "Clothes or shoes",
+    "me": "Collects clothes or shoes"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Collects something else"
+   },
+   {
+    "id": "nothing",
+    "label": "Nothing",
+    "me": "Collects nothing"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q137",
+  "text": "Have you ever been on TV?",
+  "number": 123,
+  "section": "Been there, done that",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Has been on TV"
+   },
+   {
+    "id": "only_in_the_background",
+    "label": "Only in the background",
+    "me": "Has been in the background on TV"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Has never been on TV"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q138",
+  "text": "Have you ever met someone famous?",
+  "number": 124,
+  "section": "Been there, done that",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes_we_talked",
+    "label": "Yes, we talked",
+    "me": "Has talked to someone famous"
+   },
+   {
+    "id": "i_only_saw_them",
+    "label": "I only saw them",
+    "me": "Has seen someone famous"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Has never met anyone famous"
+   },
+   {
+    "id": "im_the_famous_one",
+    "label": "I'm the famous one",
+    "me": "Is the famous one"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q140",
+  "text": "Have you ever won a trophy or medal?",
+  "number": 125,
+  "section": "Been there, done that",
+  "personal": null,
+  "options": [
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Has never won a trophy"
+   },
+   {
+    "id": "once",
+    "label": "Once",
+    "me": "Has won one trophy"
+   },
+   {
+    "id": "more_than_once",
+    "label": "More than once",
+    "me": "Has won more than one trophy"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q147",
+  "text": "Have you ever ridden an animal?",
+  "number": 126,
+  "section": "Been there, done that",
+  "personal": null,
+  "options": [
+   {
+    "id": "horse_or_pony",
+    "label": "Horse or pony",
+    "me": "Has ridden a horse or pony"
+   },
+   {
+    "id": "camel",
+    "label": "Camel",
+    "me": "Has ridden a camel"
+   },
+   {
+    "id": "elephant",
+    "label": "Elephant",
+    "me": "Has ridden an elephant"
+   },
+   {
+    "id": "donkey",
+    "label": "Donkey",
+    "me": "Has ridden a donkey"
+   },
+   {
+    "id": "another_animal",
+    "label": "Another animal",
+    "me": "Has ridden another animal"
+   },
+   {
+    "id": "more_than_one_kind",
+    "label": "More than one kind",
+    "me": "Has ridden more than one kind of animal"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Has never ridden an animal"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q148",
+  "text": "Have you ever seen the northern or southern lights?",
+  "number": 127,
+  "section": "Been there, done that",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Has seen the polar lights"
+   },
+   {
+    "id": "no_but_i_want_to",
+    "label": "No, but I want to",
+    "me": "Wants to see the polar lights"
+   },
+   {
+    "id": "no_and_i_dont_mind",
+    "label": "No, and I don't mind",
+    "me": "Does not mind missing the polar lights"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q149",
+  "text": "Have you ever done a skydive or bungee jump?",
+  "number": 128,
+  "section": "Been there, done that",
+  "personal": null,
+  "options": [
+   {
+    "id": "skydive",
+    "label": "Skydive",
+    "me": "Has done a skydive"
+   },
+   {
+    "id": "bungee_jump",
+    "label": "Bungee jump",
+    "me": "Has done a bungee jump"
+   },
+   {
+    "id": "both",
+    "label": "Both",
+    "me": "Has done a skydive and a bungee jump"
+   },
+   {
+    "id": "not_yet",
+    "label": "Not yet",
+    "me": "Has not jumped yet"
+   },
+   {
+    "id": "no_way",
+    "label": "No way",
+    "me": "Would never jump"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q141",
+  "text": "Do you snore?",
+  "number": 129,
+  "section": "How you tick",
+  "personal": "touches health",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Snores"
+   },
+   {
+    "id": "sometimes",
+    "label": "Sometimes",
+    "me": "Snores sometimes"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Does not snore"
+   },
+   {
+    "id": "i_have_no_idea",
+    "label": "I have no idea",
+    "me": "Has no idea if they snore"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q143",
+  "text": "Where can you fall asleep?",
+  "number": 130,
+  "section": "How you tick",
+  "personal": null,
+  "options": [
+   {
+    "id": "anywhere",
+    "label": "Anywhere",
+    "me": "Can fall asleep anywhere"
+   },
+   {
+    "id": "on_anything_that_moves",
+    "label": "On anything that moves",
+    "me": "Falls asleep on anything that moves"
+   },
+   {
+    "id": "on_a_sofa",
+    "label": "On a sofa",
+    "me": "Falls asleep on a sofa"
+   },
+   {
+    "id": "only_in_a_bed",
+    "label": "Only in a bed",
+    "me": "Falls asleep only in a bed"
+   },
+   {
+    "id": "hardly_anywhere",
+    "label": "Hardly anywhere",
+    "me": "Can hardly fall asleep anywhere"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q144",
+  "text": "Do films make you cry?",
+  "number": 131,
+  "section": "How you tick",
+  "personal": null,
+  "options": [
+   {
+    "id": "often",
+    "label": "Often",
+    "me": "Often cries at films"
+   },
+   {
+    "id": "sometimes",
+    "label": "Sometimes",
+    "me": "Sometimes cries at films"
+   },
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never cries at films"
+   },
+   {
+    "id": "i_dont_watch_films",
+    "label": "I don't watch films",
+    "me": "Does not watch films"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q152",
+  "text": "When do you dance?",
+  "number": 132,
+  "section": "How you tick",
+  "personal": null,
+  "options": [
+   {
+    "id": "any_time",
+    "label": "Any time",
+    "me": "Dances any time"
+   },
+   {
+    "id": "at_parties",
+    "label": "At parties",
+    "me": "Dances at parties"
+   },
+   {
+    "id": "only_when_alone",
+    "label": "Only when alone",
+    "me": "Dances only when alone"
+   },
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never dances"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q142",
+  "text": "Are you superstitious?",
+  "number": 133,
+  "section": "How you tick",
+  "personal": "personal belief",
+  "options": [
+   {
+    "id": "very",
+    "label": "Very",
+    "me": "Is very superstitious"
+   },
+   {
+    "id": "a_little",
+    "label": "A little",
+    "me": "Is a little superstitious"
+   },
+   {
+    "id": "not_at_all",
+    "label": "Not at all",
+    "me": "Is not superstitious at all"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q086",
+  "text": "Whose voice do you hear when you read silently?",
+  "number": 134,
+  "section": "How you tick",
+  "personal": null,
+  "options": [
+   {
+    "id": "my_own",
+    "label": "My own",
+    "me": "Hears their own voice when reading"
+   },
+   {
+    "id": "someone_else_s",
+    "label": "Someone else's",
+    "me": "Hears someone else's voice when reading"
+   },
+   {
+    "id": "it_changes_with_the_text",
+    "label": "It changes with the text",
+    "me": "Hears a voice that changes with the text"
+   },
+   {
+    "id": "no_voice",
+    "label": "No voice",
+    "me": "Hears no voice when reading"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q081",
+  "text": "Close your eyes and picture an apple. What do you see?",
+  "number": 135,
+  "section": "How you tick",
+  "personal": null,
+  "options": [
+   {
+    "id": "nothing_at_all",
+    "label": "Nothing at all",
+    "me": "Sees nothing in the mind"
+   },
+   {
+    "id": "a_vague_shape",
+    "label": "A vague shape",
+    "me": "Sees a vague shape in the mind"
+   },
+   {
+    "id": "a_clear_apple",
+    "label": "A clear apple",
+    "me": "Sees a clear apple in the mind"
+   },
+   {
+    "id": "an_apple_as_real_as_life",
+    "label": "An apple as real as life",
+    "me": "Sees an apple as real as life in the mind"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q097",
+  "text": "What shape is a year in your mind?",
+  "number": 136,
+  "section": "How you tick",
+  "personal": null,
+  "options": [
+   {
+    "id": "a_circle",
+    "label": "A circle",
+    "me": "Sees a year as a circle"
+   },
+   {
+    "id": "a_straight_line",
+    "label": "A straight line",
+    "me": "Sees a year as a straight line"
+   },
+   {
+    "id": "a_grid",
+    "label": "A grid",
+    "me": "Sees a year as a grid"
+   },
+   {
+    "id": "another_shape",
+    "label": "Another shape",
+    "me": "Sees a year as an unusual shape"
+   },
+   {
+    "id": "no_shape",
+    "label": "No shape",
+    "me": "Sees no shape for a year"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q085",
+  "text": "What colour is Tuesday?",
+  "number": 137,
+  "section": "How you tick",
+  "personal": null,
+  "options": [
+   {
+    "id": "red",
+    "label": "Red",
+    "me": "Sees Tuesday as red"
+   },
+   {
+    "id": "blue",
+    "label": "Blue",
+    "me": "Sees Tuesday as blue"
+   },
+   {
+    "id": "yellow",
+    "label": "Yellow",
+    "me": "Sees Tuesday as yellow"
+   },
+   {
+    "id": "green",
+    "label": "Green",
+    "me": "Sees Tuesday as green"
+   },
+   {
+    "id": "grey",
+    "label": "Grey",
+    "me": "Sees Tuesday as grey"
+   },
+   {
+    "id": "another_colour",
+    "label": "Another colour",
+    "me": "Sees Tuesday as another colour"
+   },
+   {
+    "id": "tuesday_has_no_colour",
+    "label": "Tuesday has no colour",
+    "me": "Sees no colour in Tuesday"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q098",
+  "text": "How often do you fly in your dreams?",
+  "number": 138,
+  "section": "How you tick",
+  "personal": null,
+  "options": [
+   {
+    "id": "often",
+    "label": "Often",
+    "me": "Often flies in dreams"
+   },
+   {
+    "id": "now_and_then",
+    "label": "Now and then",
+    "me": "Flies in dreams now and then"
+   },
+   {
+    "id": "once_or_twice_ever",
+    "label": "Once or twice ever",
+    "me": "Has flown in a dream once or twice"
+   },
+   {
+    "id": "never",
+    "label": "Never",
+    "me": "Never flies in dreams"
+   },
+   {
+    "id": "i_don_t_remember_dreams",
+    "label": "I don't remember dreams",
+    "me": "Does not remember dreams"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q094",
+  "text": "Which smell do you love most?",
+  "number": 139,
+  "section": "How you tick",
+  "personal": null,
+  "options": [
+   {
+    "id": "rain_on_dry_ground",
+    "label": "Rain on dry ground",
+    "me": "Loves the smell of rain on dry ground"
+   },
+   {
+    "id": "fresh_bread",
+    "label": "Fresh bread",
+    "me": "Loves the smell of fresh bread"
+   },
+   {
+    "id": "coffee",
+    "label": "Coffee",
+    "me": "Loves the smell of coffee"
+   },
+   {
+    "id": "old_books",
+    "label": "Old books",
+    "me": "Loves the smell of old books"
+   },
+   {
+    "id": "petrol",
+    "label": "Petrol",
+    "me": "Loves the smell of petrol"
+   },
+   {
+    "id": "cut_grass",
+    "label": "Cut grass",
+    "me": "Loves the smell of cut grass"
+   },
+   {
+    "id": "the_sea",
+    "label": "The sea",
+    "me": "Loves the smell of the sea"
+   },
+   {
+    "id": "flowers",
+    "label": "Flowers",
+    "me": "Loves the smell of flowers"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Loves another smell most"
+   },
+   {
+    "id": "i_cant_smell",
+    "label": "I can't smell",
+    "me": "Cannot smell"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q082",
+  "text": "Which superpower would you choose?",
+  "number": 140,
+  "section": "Imagine",
+  "personal": null,
+  "options": [
+   {
+    "id": "time_travel",
+    "label": "Time travel",
+    "me": "Would choose time travel",
+    "survey": 29
+   },
+   {
+    "id": "mind_reading",
+    "label": "Mind reading",
+    "me": "Would choose mind reading",
+    "survey": 20
+   },
+   {
+    "id": "flying",
+    "label": "Flying",
+    "me": "Would choose flying",
+    "survey": 17
+   },
+   {
+    "id": "teleportation",
+    "label": "Teleportation",
+    "me": "Would choose teleportation",
+    "survey": 15
+   },
+   {
+    "id": "invisibility",
+    "label": "Invisibility",
+    "me": "Would choose invisibility",
+    "survey": 12
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Would choose another superpower"
+   },
+   {
+    "id": "none_thanks",
+    "label": "None, thanks",
+    "me": "Wants no superpower",
+    "survey": 5
+   }
+  ],
+  "survey": {
+   "place": "US, 2018",
+   "note": "US, Marist Poll, 2018. No single figure for other powers.",
+   "url": "https://maristpoll.marist.edu/polls/314-americans-want-to-go-back-to-the-future/"
+  }
+ },
+ {
+  "id": "q083",
+  "text": "If you could live in any time, which would it be?",
+  "number": 141,
+  "section": "Imagine",
+  "personal": null,
+  "options": [
+   {
+    "id": "50_or_more_years_ago",
+    "label": "50 or more years ago",
+    "me": "Would live 50 or more years ago",
+    "survey": 20
+   },
+   {
+    "id": "less_than_50_years_ago",
+    "label": "Less than 50 years ago",
+    "me": "Would live less than 50 years ago",
+    "survey": 25
+   },
+   {
+    "id": "now",
+    "label": "Now",
+    "me": "Would live now",
+    "survey": 40
+   },
+   {
+    "id": "less_than_50_years_ahead",
+    "label": "Less than 50 years ahead",
+    "me": "Would live less than 50 years ahead",
+    "survey": 5
+   },
+   {
+    "id": "50_or_more_years_ahead",
+    "label": "50 or more years ahead",
+    "me": "Would live 50 or more years ahead",
+    "survey": 9
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2025",
+   "note": "US adults, Pew Research Center, 2025.",
+   "url": "https://www.pewresearch.org/short-reads/2025/12/11/far-more-americans-say-theyd-like-to-live-in-the-past-than-in-the-future/markdown"
+  }
+ },
+ {
+  "id": "q087",
+  "text": "Which animal would you be for a day?",
+  "number": 142,
+  "section": "Imagine",
+  "personal": null,
+  "options": [
+   {
+    "id": "bird",
+    "label": "Bird",
+    "me": "Would be a bird for a day"
+   },
+   {
+    "id": "dolphin",
+    "label": "Dolphin",
+    "me": "Would be a dolphin for a day"
+   },
+   {
+    "id": "big_cat",
+    "label": "Big cat",
+    "me": "Would be a big cat for a day"
+   },
+   {
+    "id": "house_cat",
+    "label": "House cat",
+    "me": "Would be a house cat for a day"
+   },
+   {
+    "id": "elephant",
+    "label": "Elephant",
+    "me": "Would be an elephant for a day"
+   },
+   {
+    "id": "insect",
+    "label": "Insect",
+    "me": "Would be an insect for a day"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Would be another animal for a day"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q095",
+  "text": "What is your role in a zombie outbreak?",
+  "number": 143,
+  "section": "Imagine",
+  "personal": null,
+  "options": [
+   {
+    "id": "leader",
+    "label": "Leader",
+    "me": "Would lead in a zombie outbreak"
+   },
+   {
+    "id": "medic",
+    "label": "Medic",
+    "me": "Would be the medic in a zombie outbreak"
+   },
+   {
+    "id": "cook",
+    "label": "Cook",
+    "me": "Would be the cook in a zombie outbreak"
+   },
+   {
+    "id": "scout",
+    "label": "Scout",
+    "me": "Would be the scout in a zombie outbreak"
+   },
+   {
+    "id": "hiding_alone",
+    "label": "Hiding alone",
+    "me": "Would hide alone in a zombie outbreak"
+   },
+   {
+    "id": "first_to_go",
+    "label": "First to go",
+    "me": "Would be the first to go in a zombie outbreak"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Would have another role in a zombie outbreak"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q092",
+  "text": "Everyone is safe. What one thing do you save from a fire?",
+  "number": 144,
+  "section": "Imagine",
+  "personal": null,
+  "options": [
+   {
+    "id": "photos",
+    "label": "Photos",
+    "me": "Would save photos from a fire"
+   },
+   {
+    "id": "computer_or_phone",
+    "label": "Computer or phone",
+    "me": "Would save a computer or phone from a fire"
+   },
+   {
+    "id": "documents",
+    "label": "Documents",
+    "me": "Would save documents from a fire"
+   },
+   {
+    "id": "something_sentimental",
+    "label": "Something sentimental",
+    "me": "Would save something sentimental from a fire"
+   },
+   {
+    "id": "something_valuable",
+    "label": "Something valuable",
+    "me": "Would save something valuable from a fire"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Would save something else from a fire"
+   },
+   {
+    "id": "nothing",
+    "label": "Nothing",
+    "me": "Would save nothing from a fire"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q088",
+  "text": "A new door appears in your home overnight. What do you do?",
+  "number": 145,
+  "section": "Imagine",
+  "personal": null,
+  "options": [
+   {
+    "id": "open_it",
+    "label": "Open it",
+    "me": "Would open the new door"
+   },
+   {
+    "id": "knock",
+    "label": "Knock",
+    "me": "Would knock on the new door"
+   },
+   {
+    "id": "call_someone_first",
+    "label": "Call someone first",
+    "me": "Would call someone about the new door"
+   },
+   {
+    "id": "block_it",
+    "label": "Block it",
+    "me": "Would block the new door"
+   },
+   {
+    "id": "ignore_it",
+    "label": "Ignore it",
+    "me": "Would ignore the new door"
+   },
+   {
+    "id": "move_out",
+    "label": "Move out",
+    "me": "Would move out"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q089",
+  "text": "You find a book of your whole life. How far do you read?",
+  "number": 146,
+  "section": "Imagine",
+  "personal": null,
+  "options": [
+   {
+    "id": "to_the_last_page",
+    "label": "To the last page",
+    "me": "Would read the book of their life to the last page"
+   },
+   {
+    "id": "up_to_today",
+    "label": "Up to today",
+    "me": "Would read the book of their life up to today"
+   },
+   {
+    "id": "only_the_past",
+    "label": "Only the past",
+    "me": "Would read only the past in the book of their life"
+   },
+   {
+    "id": "i_leave_it_closed",
+    "label": "I leave it closed",
+    "me": "Would leave the book of their life closed"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q156",
+  "text": "You win a fortune. What do you do first?",
+  "number": 147,
+  "section": "Imagine",
+  "personal": null,
+  "options": [
+   {
+    "id": "quit_work",
+    "label": "Quit work",
+    "me": "Would quit work first"
+   },
+   {
+    "id": "travel",
+    "label": "Travel",
+    "me": "Would travel first"
+   },
+   {
+    "id": "buy_a_home",
+    "label": "Buy a home",
+    "me": "Would buy a home first"
+   },
+   {
+    "id": "help_family",
+    "label": "Help family",
+    "me": "Would help family first"
+   },
+   {
+    "id": "give_some_away",
+    "label": "Give some away",
+    "me": "Would give some of a fortune away first"
+   },
+   {
+    "id": "save_it",
+    "label": "Save it",
+    "me": "Would save a fortune first"
+   },
+   {
+    "id": "tell_nobody",
+    "label": "Tell nobody",
+    "me": "Would tell nobody about a fortune"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Would do something else first"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q157",
+  "text": "Would you go to Mars?",
+  "number": 148,
+  "section": "Imagine",
+  "personal": null,
+  "options": [
+   {
+    "id": "yes_even_one_way",
+    "label": "Yes, even one way",
+    "me": "Would go to Mars, even one way"
+   },
+   {
+    "id": "only_with_a_way_back",
+    "label": "Only with a way back",
+    "me": "Would go to Mars with a way back"
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Would not go to Mars"
+   },
+   {
+    "id": "not_sure",
+    "label": "Not sure",
+    "me": "Is not sure about going to Mars"
+   }
+  ],
+  "survey": null
+ },
+ {
+  "id": "q090",
+  "text": "Do you think aliens exist?",
+  "number": 149,
+  "section": "Imagine",
+  "personal": null,
+  "options": [
+   {
+    "id": "definitely_or_probably",
+    "label": "Definitely or probably",
+    "me": "Thinks aliens exist",
+    "survey": 56
+   },
+   {
+    "id": "definitely_or_probably_not",
+    "label": "Definitely or probably not",
+    "me": "Thinks aliens do not exist"
+   },
+   {
+    "id": "not_sure",
+    "label": "Not sure",
+    "me": "Is not sure about aliens"
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2025",
+   "note": "US adult citizens, YouGov, 2025. No single figure for the other answers.",
+   "url": "https://yougov.com/en-us/articles/53486-half-of-americans-believe-aliens-have-visited-earth"
+  }
+ },
+ {
+  "id": "q091",
+  "text": "Do you believe in ghosts?",
+  "number": 150,
+  "section": "Imagine",
+  "personal": "personal belief",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes",
+    "me": "Believes in ghosts",
+    "survey": 38
+   },
+   {
+    "id": "no",
+    "label": "No",
+    "me": "Does not believe in ghosts"
+   },
+   {
+    "id": "not_sure",
+    "label": "Not sure",
+    "me": "Is not sure about ghosts"
+   }
+  ],
+  "survey": {
+   "place": "US adults, 2025",
+   "note": "US adult citizens, YouGov, 2025. No single figure for the other answers.",
+   "url": "https://yougov.com/en-us/articles/53258-most-americans-say-they-have-experienced-at-least-one-paranormal-event"
+  }
  }
 ]

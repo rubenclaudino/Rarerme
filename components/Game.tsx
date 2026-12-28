@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import { MIN_ANSWERS, MIN_PLAYERS } from '@/lib/compare';
+import { PRIVACY } from '@/lib/privacy';
 import { LANGUAGES, TEXT, type Lang } from '@/lib/i18n';
 import { RED, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, shareCrowd, sceneOf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
 import { PLAY, QUESTIONS, SESSION, besideNumber, isOpen, narrow, optionIndex, translate, type Question } from '@/lib/questions';
@@ -372,14 +373,20 @@ export function Game() {
                       <button className="text" onClick={() => leave(true)} disabled={busy}>{signedIn ? text.signOut : text.newPlayer}</button>
                       <button className="text" onClick={() => setConfirm(true)}>{text.delete}</button>
                     </div>
-                    {canSign && <button className="text save" onClick={() => setScreen('sign')}>{text.saveLink}</button>}
+                    <div className="links">
+                      <a className="text" href={`/privacy?lang=${lang}`}>{PRIVACY[lang].link}</a>
+                      {canSign && <button className="text" onClick={() => setScreen('sign')}>{text.saveLink}</button>}
+                    </div>
                   </>
                 ) : (
                   <>
                     <p className="lead">{notice ? text[notice] : text.intro(SESSION)}</p>
                     <button className="dark" onClick={() => begin(false)}>{text.findOut}</button>
                     <p className="note">{text.privacy}</p>
-                    {canSign && <button className="text save" onClick={() => setScreen('sign')}>{text.signIn}</button>}
+                    <div className="links">
+                      <a className="text" href={`/privacy?lang=${lang}`}>{PRIVACY[lang].link}</a>
+                      {canSign && <button className="text" onClick={() => setScreen('sign')}>{text.signIn}</button>}
+                    </div>
                   </>
                 )}
               </>
