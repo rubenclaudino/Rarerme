@@ -104,7 +104,7 @@ test('players who barely started are not compared with you, but their answers st
   const me = await add(common);
   await add([0, 0, ...Array<null>(18).fill(null)]);
   const r = (await getResults(db, me))!;
-  expect(r.players).toBe(1);
+  expect(r).toMatchObject({ players: 2, compared: 1, rank: null, steps: [], cardSteps: [] });
   expect(r.tallies.q001.total).toBe(2);
 });
 
@@ -159,6 +159,32 @@ test('questions that others have not reached do not set you apart', async () => 
   // Once they answer another question differently, they do not.
   await add([1, ...common.slice(1, late), 1]);
   expect((await getResults(db, me))!.steps.at(-1)!.left).toBe(1);
+});
+
+test('with players at different points, the screens agree and every number on the card is true', async () => {
+  const at = PLAY.map((q) => QUESTIONS.indexOf(q));
+  let seed = 11;
+  const random = (n: number) => (seed = (seed * 16807) % 2147483647) % n;
+  const everyone: (number | null)[][] = [];
+  for (let i = 0; i < 60; i++) {
+    const picks: (number | null)[] = Array(QUESTIONS.length).fill(null);
+    for (const k of at.slice(0, [3, 10, 10, 20, 30][i % 5])) picks[k] = QUESTIONS[k].personal ? null : random(2);
+    everyone.push(picks);
+  }
+  const ids = [];
+  for (const picks of everyone) ids.push(await add(picks));
+  for (let i = 1; i < 60; i++) {
+    const r = (await getResults(db, ids[i]))!;
+    expect(r.players).toBe(60);
+    expect(Math.max(...Object.values(r.tallies).map((t) => t.total))).toBeLessThanOrEqual(r.players);
+    if (r.steps.length <= 3 && r.steps.at(-1)?.left === 0) expect(r.cardSteps.at(-1)?.left).toBe(0);
+    if (r.steps.length) expect(r.cardSteps.length).toBeGreaterThan(0);
+    const used = r.cardSteps.map((x) => QUESTIONS.findIndex((q) => q.id === x.question));
+    r.cardSteps.forEach((x, j) => {
+      const gave = everyone.filter((p, n) => n !== i && used.slice(0, j + 1).every((k) => p[k] === everyone[i][k]));
+      expect(x.left).toBe(gave.length);
+    });
+  }
 });
 
 test('every session mixes sections, and everyone plays the same order', () => {

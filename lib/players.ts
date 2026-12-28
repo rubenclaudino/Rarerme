@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Db } from './db';
-import { MIN_ANSWERS, MIN_PERSONAL, MIN_SHARED, shrink, singleOut } from './compare';
+import { MIN_ANSWERS, MIN_PERSONAL, MIN_SHARED, shrink, singleOut, type Group } from './compare';
 import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question, saysLittle } from './questions';
 import type { Answers, Me, Others, Results, Tally } from './types';
 
@@ -110,6 +110,7 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
        from answers where question_id = any($1) group by 1, 2
      ), scored as (
        select a.player_id,
+              count(*) < $4 as thin,
               avg(-ln(s.share)) as score,
               avg(-ln(own.share)) as mine,
               array_agg((m.i - 1)::int order by m.i) filter (where a.option_id = m.option_id) as same_as_you,
@@ -117,32 +118,40 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
        from answers a join mine m using (question_id) join shares s on s.question_id = a.question_id and s.option_id = a.option_id
             join shares own on own.question_id = m.question_id and own.option_id = m.option_id
        where a.player_id <> $3
-       group by 1 having count(*) >= $4
+       group by 1
      )
-     select same_as_you, unlike_you, count(*)::int as n,
+     select same_as_you, unlike_you, thin, count(*)::int as n,
             count(*) filter (where score < mine - 1e-9)::int as below,
             count(*) filter (where abs(score - mine) <= 1e-9)::int as same
-     from scored group by 1, 2`,
+     from scored group by 1, 2, 3`,
     [ids, ids.map((q) => me.answers[q]), id, Math.min(MIN_SHARED, ids.length)],
   );
-  const sum = (k: string) => rows.reduce((n, r) => n + (r[k] as number), 0);
+  const sum = (k: string) => rows.reduce((n, r) => n + (r.thin ? 0 : (r[k] as number)), 0);
   const others = sum('n');
   const below = sum('below'), above = others - below - sum('same');
   const ranked = below + above > 0 && answered.length >= MIN_ANSWERS;
-  const groups = rows.map((r) => ({ same: new Set(r.same_as_you as number[] | null), other: new Set(r.unlike_you as number[] | null), players: r.n as number }));
+  const groups: Group[] = rows.map((r) => ({
+    same: new Set(r.same_as_you as number[] | null), other: new Set(r.unlike_you as number[] | null), players: r.n as number, thin: r.thin as boolean,
+  }));
   const shares = mine.map((q) => all[q.id].counts[optionIndex(narrow(q, me.answers[q.id], 'en'), me.answers[q.id])]);
-  const [{ n: number }] = await db.query(
-    'select count(*)::int as n from players p join players y on y.id = $1 where p.joined <= y.joined',
+  // Everyone who has answered anything, so that no other count can be larger.
+  const [{ n: players, number }] = await db.query(
+    `select count(*)::int as n, (count(*) filter (where p.joined <= y.joined))::int as number
+     from players p join players y on y.id = $1 where exists (select 1 from answers a where a.player_id = p.id)`,
     [id],
   );
+  const unmet = (players as number) - 1 - rows.reduce((n, r) => n + (r.n as number), 0);
+  if (unmet > 0) groups.push({ same: new Set(), other: new Set(), players: unmet, thin: true });
+  const open = mine.map((q) => !q.personal), steps = singleOut(groups, ids, shares, open);
   return {
-    players: others + 1,
+    players: players as number,
+    compared: others + 1,
     number: number as number,
     rank: ranked ? Math.max(1, Math.min(99, Math.floor((100 * (below + sum('same') / 2)) / others))) : null,
     below,
     above,
-    steps: singleOut(groups, ids, shares, mine.map((q) => !q.personal)),
-    cardSteps: shrink(groups, ids, mine.map((q) => !q.personal), mine.map((q) => saysLittle(me.answers[q.id]))),
+    steps,
+    cardSteps: shrink(groups, ids, open, mine.map((q) => saysLittle(me.answers[q.id])), steps),
     tallies: all,
   };
 }

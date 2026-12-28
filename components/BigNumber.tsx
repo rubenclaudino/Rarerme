@@ -8,7 +8,8 @@ export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').
 export function BigNumber({ text, lang, ms = 900, className = '' }: { text: string; lang: Lang; ms?: number; className?: string }) {
   const m = /^(1 (?:in|em) )?([\d,.]+)(.*)$/.exec(text);
   const [group, decimal] = lang === 'pt' ? ['.', ','] : [',', '.'];
-  const to = m && !m[2].includes(decimal) ? Number(m[2].replaceAll(group, '')) : null;
+  const value = m && !m[2].includes(decimal) ? Number(m[2].replaceAll(group, '')) : null;
+  const to = value != null && value > 1 ? value : null; // nothing to count up to
   const [n, setN] = useState(0);
   useEffect(() => {
     if (to == null) return;

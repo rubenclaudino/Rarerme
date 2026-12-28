@@ -159,7 +159,7 @@ export function cardSvg(p: { lang: Lang; rows: Row[]; results: Results }, m: Mea
     text(end.title, LEFT, start, big, 800, RED) + under.lines.map((l, i) => text(l, LEFT, start + 25 + i * under.size * 1.08, under.size, 700, INK)).join('') +
     `<g transform="translate(${(edge - b.x * scale).toFixed(1)} ${(CARD.height - 40 * scale).toFixed(1)}) scale(${scale.toFixed(3)})">${you}</g>`;
 
-  const badge = results.rank != null && results.rank >= 50 && results.players >= MIN_PLAYERS ? t.top(100 - results.rank) : t.edition(results.number);
+  const badge = results.rank != null && results.rank >= 50 && results.compared >= MIN_PLAYERS ? t.top(100 - results.rank) : t.edition(results.number);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CARD.width} ${CARD.height}" font-family="'Baloo 2', 'Trebuchet MS', sans-serif">` +
     `<defs>${defs.join('')}<clipPath id="card-shape"><rect width="${CARD.width}" height="${CARD.height}" rx="34"/></clipPath></defs>` +

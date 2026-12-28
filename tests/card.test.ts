@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { cardSvg, headline, places, stages, type Measure } from '@/lib/card';
-import { shrink } from '@/lib/compare';
+import { shrink, singleOut } from '@/lib/compare';
 import { QUESTIONS } from '@/lib/questions';
 import { summary } from '@/lib/summary';
 import type { Answers, Results } from '@/lib/types';
@@ -8,7 +8,7 @@ import type { Answers, Results } from '@/lib/types';
 const m: Measure = { text: (t, size) => t.length * size * 0.55, box: () => ({ x: 0, y: 0, width: 32, height: 40 }) };
 const answers = (k: number): Answers => Object.fromEntries(QUESTIONS.map((q) => [q.id, q.id === 'q044' ? '<42' : q.options[k % q.options.length].id]));
 const results = (a: Answers, more: Partial<Results> = {}): Results => ({
-  players: 5, number: 5, rank: null, below: 0, above: 0, steps: [], cardSteps: [], ...more,
+  players: 5, compared: 5, number: 5, rank: null, below: 0, above: 0, steps: [], cardSteps: [], ...more,
   tallies: Object.fromEntries(QUESTIONS.filter((q) => a[q.id]).map((q) => [q.id, { counts: q.id === 'q044' ? [1, 4] : q.options.map(() => 1), total: 5 }])),
 });
 
@@ -59,6 +59,24 @@ test('people fit in their band and stay inside the card', () => {
 
 /** Players who answered everything: whatever is not the same is different. */
 const group = (same: number[], players: number) => ({ same: new Set(same), other: new Set([0, 1, 2, 3].filter((i) => !same.includes(i))), players });
+
+test('players who have not reached a question do not cost the card its story', () => {
+  // 30 others have only answered a and b, 30 only b and c. Every answer is missing from a third or more.
+  const part = (same: number[], other: number[], players: number) => ({ same: new Set(same), other: new Set(other), players });
+  const others = [part([0], [1], 20), part([1], [0], 10), part([1], [2], 15), part([2], [1], 15), part([2], [0], 10)];
+  const ids = ['a', 'b', 'c'], yes = ids.map(() => true), proven = singleOut(others, ids, [21, 26, 26]);
+  expect(proven.at(-1)!.left).toBe(0);
+  const steps = shrink(others, ids, yes, [], proven);
+  expect(steps.at(-1)!.left).toBe(0);
+  // Each number is people who gave all the answers so far, not people who might.
+  expect(steps[0].left).toBeLessThanOrEqual(25);
+});
+
+test('being the only one to reach a question is not a story', () => {
+  const barely = [{ same: new Set([0]), other: new Set<number>(), players: 6, thin: true }];
+  expect(singleOut(barely, ['a', 'b'], [7, 1])).toEqual([]);
+  expect(shrink(barely, ['a', 'b'], [true, true])).toEqual([]);
+});
 
 test('the crowd shrinks in stages, and ends as small as three answers can make it', () => {
   // 100 others. Answer d alone rules out everyone, a and b do it gradually, and p is personal.

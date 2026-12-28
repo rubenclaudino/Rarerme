@@ -215,7 +215,7 @@ export function Game() {
   const rows = useMemo(() => (results ? summary(answers, results, lang) : []), [results, answers, lang]);
   const shown = rarest(rows, view);
   /** With few players the first result is your rarest answer. */
-  const leading = results && results.players < MIN_PLAYERS ? headline(rows) : null;
+  const leading = results && results.compared < MIN_PLAYERS ? headline(rows) : null;
   const showResults = () =>
     attempt(async () => {
       const r = await api.results();
@@ -336,7 +336,7 @@ export function Game() {
         </div>
         <div className="tools">
           {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>{text.skip}</button>}
-          {screen === 'share' && <button className="text" onClick={() => setScreen('start')}>{text.back}</button>}
+          {['rank', 'wait', 'match', 'answers', 'share'].includes(screen) && <button className="text" onClick={() => setScreen('start')}>{text.back}</button>}
           {screen === 'start' && (
             <div className="languages" role="group" aria-label={text.language}>
               {LANGUAGES.map((l) => <button key={l.id} lang={l.tag} aria-pressed={l.id === lang} onClick={() => choose(l.id)}>{l.name}</button>)}

@@ -224,7 +224,7 @@ export const shareCrowd = (row: Row): Person[] =>
 /** Everyone who still matches you is blue. The room empties step by step. */
 export function matchCrowd(r: Results, step: number): Person[] {
   const others = r.players - 1, few = r.players < MIN_PLAYERS;
-  const left = step ? r.steps[step - 1].left : others;
+  const left = step ? r.steps[step - 1].left : r.steps.length ? others : r.compared - 1;
   const lit = few ? left : Math.min(99, Math.ceil(left / (r.players / 100)));
   const look = (n: number): Look => {
     if (n === 0) return { ...still(WHITE), colour: RED, z: 3, ...(step === r.steps.length ? { move: 'hop', size: few ? 1.15 : 1.7, delay: 100 } : {}) };

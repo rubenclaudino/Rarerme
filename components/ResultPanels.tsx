@@ -1,5 +1,5 @@
 'use client';
-import { MIN_ANSWERS } from '@/lib/compare';
+import { MIN_ANSWERS, MIN_SHARED } from '@/lib/compare';
 import { TEXT, percent, thousands, type Lang } from '@/lib/i18n';
 import { narrow, optionIndex, question, translate } from '@/lib/questions';
 import type { Row, View } from '@/lib/summary';
@@ -49,7 +49,7 @@ export function RankPanel({ lang, results, rarest, play, toCard, next }: { lang:
           <span className="say">{t.ofPlayers}</span>
         </div>
       )}
-      <p className="note">{rarest ? t.gaveIt(rarest.count, rarest.total) : t.outOf(results.players)}</p>
+      <p className="note">{rarest ? t.gaveIt(rarest.count, rarest.total) : t.outOf(results.compared - 1, MIN_SHARED)}</p>
       <div className="foot-note push"><Onward lang={lang} play={play} toCard={toCard} more={t.whoElse} next={next} /></div>
     </>
   );
@@ -63,7 +63,7 @@ export function WaitPanel({ lang, results, answered, play, toCard, next }: { lan
       <div aria-live="polite" className="result">
         <span className="say">{t.youArePlayer}</span>
         <BigNumber lang={lang} text={thousands(results.number, lang)} />
-        <span className="say">{more > 0 ? t.answerMore(more) : results.players === 1 ? t.needOther : t.allEqual}</span>
+        <span className="say">{more > 0 ? t.answerMore(more) : results.compared === 1 ? t.needOther : t.allEqual}</span>
       </div>
       <div className="foot-note push"><Onward lang={lang} play={play} toCard={toCard} more={t.seeRarest} next={next} /></div>
     </>
@@ -72,8 +72,8 @@ export function WaitPanel({ lang, results, answered, play, toCard, next }: { lan
 
 export function MatchPanel({ lang, results, answers, step, play, toCard, next }: { lang: Lang; results: Results; answers: Answers; step: number; play: Play; toCard: () => void; next: () => void }) {
   const t = TEXT[lang];
-  const { steps, players } = results;
-  const last = steps.length, left = step ? steps[step - 1].left : players - 1, end = step === last;
+  const { steps, players, compared } = results;
+  const last = steps.length, left = step ? steps[step - 1].left : last ? players - 1 : compared - 1, end = step === last;
   const lines = steps.slice(0, step).map((s, j) => {
     const q = narrow(translate(question(s.question)!, lang), answers[s.question], lang), me = q.options[optionIndex(q, answers[q.id])].me;
     return { text: j ? t.and(me) : me, n: s.left ? t.others(s.left) : t.justYou };
@@ -120,7 +120,7 @@ export function AnswersPanel(p: {
               <b>{r.me}</b>
               {surveys && <small>{r.q.survey!.place}. {t.playersToo(percent(r.pct, p.lang))}</small>}
             </span>
-            <strong>{percent(surveys ? r.survey! : r.pct, p.lang)}</strong>
+            <strong>{!surveys && r.total === 1 ? t.firstShort : percent(surveys ? r.survey! : r.pct, p.lang)}</strong>
           </button>
         ))}
       </div>

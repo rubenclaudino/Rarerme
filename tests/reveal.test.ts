@@ -11,7 +11,7 @@ const hair = QUESTIONS.find((q) => q.id === 'q002')!; // has none
 const count = (first: number, total: number) => ({ counts: [first, total - first, 0, 0, 0, 0], total });
 
 test('percentages come from players, from the first one on, never from a survey', () => {
-  expect(reveal(hand, 0, count(1, 1))).toMatchObject({ big: '100%', line: 'Left-handed. You are the first to answer.' });
+  expect(reveal(hand, 0, count(1, 1))).toMatchObject({ big: '1st', line: 'Left-handed. You are the first to answer.' });
   expect(reveal(hand, 0, count(3, 12))).toMatchObject({ big: '25%', line: 'Left-handed, like 25 in every 100.', note: '3 of 12 players so far.' });
   expect(reveal(hand, 0, count(20, 100)).big).toBe('20%');
   expect(reveal(hair, 0, count(1, 4))).toMatchObject({ big: '25%', line: 'Black hair. Only you, so far.' });

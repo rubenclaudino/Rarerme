@@ -9,8 +9,10 @@ export type Others = Record<string, number>;
 export type Tally = { counts: number[]; total: number };
 export type Step = { question: string; left: number };
 export type Results = {
-  /** Players who can be compared with you, you included. */
+  /** Everyone who has answered anything, you included. */
   players: number;
+  /** Those with enough answers in common with you to be ranked against you, you included. */
+  compared: number;
   /** You are the nth player to join. */
   number: number;
   /** Share of players you are rarer than, 1 to 99. Null with too few answers, or with nobody more or less rare than you. */

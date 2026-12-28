@@ -27,5 +27,5 @@ export function reveal(q: Question, k: number, t: Tally, lang: Lang = 'en'): Rev
     : pct < 1 ? text.likeFew(me, percent(pct, lang))
     : pct > 99.5 ? text.almostEveryone(me)
     : text.like(me, Math.round(pct));
-  return { pct: t.total < 10 ? 50 : pct, big: percent(pct, lang), line, note: text.counted(count, t.total) };
+  return { pct: t.total < 10 ? 50 : pct, big: t.total === 1 ? text.firstShort : percent(pct, lang), line, note: text.counted(count, t.total) };
 }
