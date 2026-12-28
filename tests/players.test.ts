@@ -2,7 +2,7 @@ import { beforeAll, beforeEach, expect, test } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { local, type Db } from '@/lib/db';
 import { singleOut, toHundred } from '@/lib/compare';
-import { BadRequest, forget, getMe, getResults, saveAnswer, setConsent } from '@/lib/players';
+import { BadRequest, countOthers, forget, getMe, getResults, saveAnswer, setConsent } from '@/lib/players';
 import samples from '@/content/samples.json';
 import { numberSound, toNumber } from '@/lib/numbers';
 import { PERSONAL, QUESTIONS } from '@/lib/questions';
@@ -39,6 +39,14 @@ test('a first answer creates a player and counts it', async () => {
 test('changing an answer replaces it instead of counting twice', async () => {
   const { player } = await saveAnswer(db, null, 'q001', 'left');
   expect((await saveAnswer(db, player, 'q001', 'right')).tally).toEqual({ counts: [0, 1, 0], total: 1 });
+});
+
+test('the crowd before you answer counts everyone but you', async () => {
+  const { player } = await saveAnswer(db, null, 'q001', 'left');
+  await saveAnswer(db, null, 'q001', 'right');
+  await saveAnswer(db, null, 'q115', 'shaved_or_bald');
+  expect(await countOthers(db, null)).toEqual({ q001: 2, q115: 1 });
+  expect(await countOthers(db, player)).toEqual({ q001: 1, q115: 1 });
 });
 
 test('unknown answers are refused and store nothing', async () => {

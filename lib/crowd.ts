@@ -77,9 +77,47 @@ function crowd(look: (n: number, i: number, base: { colour: string; eye: string 
 export const idleCrowd = () =>
   crowd((n) => (n === 0 ? { ...still(WHITE), colour: RED, move: 'hop', delay: 500, z: 2 } : {}));
 
-/** A question is waiting: fourteen volunteers act out the answers. */
-export function askCrowd(q: Question): Person[] {
+/**
+ * With fewer than 100 people, one figure stands for one real person, as large as fits. The first is you, in the
+ * middle with the next ones closest to you, unless `place` says who stands where. People keep their position in the list, so they walk when it changes.
+ */
+function realCrowd(people: number, look: (n: number) => Look, place?: number[]): Person[] {
+  const looks = Array.from({ length: people }, (_, n) => look(n));
+  const height = 47 * Math.max(1, ...looks.map((l) => l.size ?? 1));
+  let best = { scale: 0, per: 1 };
+  for (let per = 1; per <= people; per++) {
+    const scale = Math.min(342 / (per * 36), 400 / (Math.ceil(people / per) * height), 5);
+    if (scale >= best.scale) best = { scale, per };
+  }
+  const { scale } = best, lines = Math.ceil(people / best.per);
+  // Lines of nearly equal length, so that nobody is left alone at the end.
+  const spots = Array.from({ length: lines }, (_, line) => {
+    const inLine = Math.floor(((line + 1) * people) / lines) - Math.floor((line * people) / lines);
+    return Array.from({ length: inLine }, (_, j) => ({
+      x: 171 + (j - inLine / 2) * 36 * scale + 1.5 * scale, y: 400 - (lines - 1 - line) * height * scale - 42 * scale,
+    }));
+  });
+  const you = spots[Math.floor((lines - 1) / 2)], centre = you[Math.floor((you.length - 1) / 2)];
+  const far = (p: { x: number; y: number }) => Math.hypot(p.x - centre.x, p.y - centre.y);
+  const inOrder = place ? spots.flat() : spots.flat().sort((a, b) => far(a) - far(b));
+  return looks.map((l, n) => ({
+    ...still(WHITE), scale, hat: n === 0 ? 0 : (n * 5 + 1) % 8, delay: 0, z: 1, opacity: 1, colour: BLUE, ...inOrder[place ? place[n] : n], ...l,
+  }));
+}
+
+/**
+ * A question is waiting. With fewer than 100 people, everyone who answered is there with you, and only you try the
+ * answers on, one each `turn`: a real person acting one out would look like their answer. In the crowd of 100,
+ * fourteen volunteers act them out. `others` is how many other people answered.
+ */
+export function askCrowd(q: Question, others: number, turn = 0): Person[] {
   const s = SCENES[q.id];
+  if (others + 1 < MIN_PLAYERS)
+    return realCrowd(others + 1, (n) => {
+      if (n === 0) return { ...act(s.o[turn % s.o.length], Math.floor(turn / s.o.length), RED, WHITE, 0), size: 1, colour: RED, z: 3 };
+      const colour = CLOTHES[n % 4], eye = n % 4 ? WHITE : INK;
+      return { colour, eyeL: eye, eyeR: eye };
+    });
   return crowd((n, _i, { colour, eye }) => {
     if (n === 0 || n >= 15) return {};
     const o = s.o[n % s.o.length];
@@ -97,6 +135,7 @@ const bystander = (s: Scene, k: number, n: number) => {
 
 export function showCrowd(q: Question, k: number, t: Tally): Person[] {
   const s = sceneOf(q);
+  if (t.total < MIN_PLAYERS) return realAnswers(s, k, t);
   if (s.split) return splitCrowd(s, k, toHundred(t.counts, k));
   const people = Math.max(1, Math.round((100 * t.counts[k]) / t.total));
   return crowd((n) => {
@@ -110,6 +149,27 @@ function member(a: Act, n: number, people: number, together = false): Look {
   const colour = n === 0 ? RED : BLUE;
   const delay = together ? 0 : Math.round(n * Math.min(60, 700 / people));
   return { ...act(a, n, colour, WHITE, delay), colour, delay, z: n === 0 ? 3 : 2, ...(a.bare ? { hat: 0 } : {}) };
+}
+
+/** Everyone who answered so far. Those who gave your answer act it out, and in some scenes people walk into groups. */
+function realAnswers(s: Scene, k: number, t: Tally): Person[] {
+  const mine = t.counts[k];
+  if (!s.split)
+    return realCrowd(t.total, (n) => (n < mine ? member(s.o[k], n, mine, !!s.sun) : { ...still(GROUND), colour: GOLD, ...bystander(s, k, n) }));
+  const place: number[] = [], group: number[] = [];
+  let slot = 0, next = 1;
+  t.counts.forEach((size, g) => {
+    for (let j = 0; j < size; j++) {
+      const n = g === k && j === Math.floor((size - 1) / 2) ? 0 : next++;
+      place[n] = slot++;
+      group[n] = g;
+    }
+  });
+  return realCrowd(t.total, (n) => {
+    const own = group[n] === k, a = s.o[group[n]], colour = n === 0 ? RED : own ? BLUE : GOLD;
+    const figure = act(a, n, colour, own ? WHITE : GROUND, 600, !own);
+    return { ...figure, size: own ? figure.size : 1, colour, delay: 600, z: n === 0 ? 3 : own ? 2 : 1, ...(a.bare ? { hat: 0 } : {}) };
+  }, place);
 }
 
 /** People walk into one group per answer. The sizes add up to 100. */
@@ -151,24 +211,6 @@ export function rankCrowd(r: number): Person[] {
   });
 }
 
-/** With fewer than 100 players, one person stands for one player, as large as fits. You are in the middle. */
-function realCrowd(players: number, look: (n: number) => Look): Person[] {
-  let best = { scale: 0, per: 1 };
-  for (let per = 1; per <= players; per++) {
-    const scale = Math.min(342 / (per * 36), 400 / (Math.ceil(players / per) * 47), 3.4);
-    if (scale > best.scale) best = { scale, per };
-  }
-  const { scale, per } = best, lines = Math.ceil(players / per), middle = Math.floor((lines - 1) / 2) * per + Math.floor((Math.min(per, players) - 1) / 2);
-  return Array.from({ length: players }, (_, i) => {
-    const line = Math.floor(i / per), inLine = line === lines - 1 ? players - per * line : per;
-    const n = i === middle ? 0 : i < middle ? i + 1 : i;
-    return {
-      ...still(WHITE), scale, hat: n === 0 ? 0 : (i * 5 + 1) % 8, delay: 0, z: 1, opacity: 1, colour: BLUE,
-      x: 171 + ((i % per) - inLine / 2) * 36 * scale + 1.5 * scale, y: 400 - (lines - line) * 47 * scale + 5 * scale, ...look(n),
-    };
-  });
-}
-
 /** Every player so far, with those who share this answer acting it out. */
 export const shareCrowd = (row: Row): Person[] =>
   realCrowd(row.total, (n) => (n < row.count ? member(sceneOf(row.q).o[row.k], n, row.count) : { colour: GOLD, eyeL: GROUND, eyeR: GROUND }));
@@ -193,6 +235,7 @@ export const waitCrowd = (players: number) =>
   });
 
 export function answerCrowd(row: Row, view: View): Person[] {
+  if (view === 'players' && row.total < MIN_PLAYERS) return shareCrowd(row);
   const lit = Math.max(1, Math.round(view === 'surveys' ? row.survey! : row.pct));
   return crowd((n) => (n < lit ? member(sceneOf(row.q).o[row.k], n, lit) : { ...still(GROUND), colour: GOLD }));
 }

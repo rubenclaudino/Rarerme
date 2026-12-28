@@ -24,7 +24,7 @@ export function BigNumber({ text, lang, ms = 900, className = '' }: { text: stri
     return () => cancelAnimationFrame(frame);
   }, [to, ms]);
   const shown = !m || to == null ? text : `${m[1] ?? ''}${thousands(n, lang)}${m[3]}`;
-  const size = text.length <= 4 ? '' : text.length <= 7 ? ' mid' : ' small';
+  const size = text.length <= 3 ? '' : text.length === 4 ? ' four' : text.length <= 7 ? ' mid' : ' small';
   return (
     <span className={`big${size} ${className}`}>
       <span aria-hidden="true">{shown}</span>

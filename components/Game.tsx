@@ -9,7 +9,7 @@ import { toNumber } from '@/lib/numbers';
 import { reveal } from '@/lib/reveal';
 import { Sound } from '@/lib/sound';
 import { rarest, summary, type View } from '@/lib/summary';
-import type { Answers, Results, Tally } from '@/lib/types';
+import type { Answers, Others, Results, Tally } from '@/lib/types';
 import { BigNumber, calm } from './BigNumber';
 import { CardPanel } from './Card';
 import { Crowd, Hero, Sprite } from './People';
@@ -41,6 +41,10 @@ export function Game() {
   const [i, setI] = useState(0);
   /** Going through every question again, not just the open ones. */
   const [again, setAgain] = useState(false);
+  /** How many other people answered each question. Null until known. */
+  const [others, setOthers] = useState<Others | null>(null);
+  /** Which answer you are trying on while the question waits. */
+  const [turn, setTurn] = useState(0);
   const [tally, setTally] = useState<Tally | null>(null);
   const [results, setResults] = useState<Results | null>(null);
   const [step, setStep] = useState(0);
@@ -67,7 +71,8 @@ export function Game() {
   const load = useCallback(async () => {
     setError('');
     try {
-      const me = await api.me();
+      const [me, counts] = await Promise.all([api.me(), api.others()]);
+      setOthers(counts);
       setAnswers(me.answers);
       setPersonalOk(me.personalOk);
       setReady(true);
@@ -122,6 +127,7 @@ export function Game() {
   function ask(at: number, ok = personalOk) {
     setI(at);
     setTally(null);
+    setTurn(0);
     const typed = toNumber(answers[list[at].id] ?? '') ?? '';
     setNumber(lang === 'pt' ? typed.replace('.', ',') : typed);
     setError('');
@@ -130,6 +136,8 @@ export function Game() {
     setScreen('ask');
   }
   function begin(everything: boolean) {
+    // People may have played since this page was opened. If this fails, the earlier counts stay.
+    api.others().then(setOthers, () => {});
     const at = everything ? 0 : open(answers, skipped);
     setAgain(everything);
     if (at >= 0) return ask(at);
@@ -153,6 +161,7 @@ export function Game() {
       const t = await api.answer(q.id, option);
       setAnswers((a) => ({ ...a, [q.id]: option }));
       setTally(t);
+      setOthers((o) => ({ ...o, [q.id]: t.total - 1 }));
       setScreen('show');
       sound().show(q.id, like, reveal(mine, k, t, lang).pct, optionIndex(q, option) < 0 ? option : undefined);
     });
@@ -247,17 +256,24 @@ export function Game() {
     sound().setMuted(!muted);
   }
 
+  const before = others?.[q.id] ?? 0, few = before + 1 < MIN_PLAYERS;
+  useEffect(() => {
+    if (screen !== 'ask' || !few || calm()) return;
+    const t = setInterval(() => setTurn((x) => x + 1), 1900);
+    return () => clearInterval(t);
+  }, [screen, i, few]);
+
   const k = tally ? optionIndex(q, answers[q.id]) : -1;
   const r = tally && k >= 0 ? reveal(q, k, tally, lang) : null;
   const people = useMemo(() => {
-    if (screen === 'ask') return askCrowd(q);
+    if (screen === 'ask') return askCrowd(q, before, turn);
     if (screen === 'show' && r && tally) return showCrowd(q, k, tally);
     if (screen === 'rank' && results?.rank != null) return leading ? shareCrowd(leading) : rankCrowd(results.rank);
     if (screen === 'match' && results) return matchCrowd(results, step);
     if (screen === 'wait' && results) return waitCrowd(results.players);
     if (screen === 'answers' && shown[row]) return answerCrowd(shown[row], view);
     return idleCrowd();
-  }, [screen, q, tally, results, step, view, row, rows]);
+  }, [screen, q, before, turn, tally, results, step, view, row, rows]);
 
   const typed = narrow(translate(QUESTIONS.find(isOpen)!, lang), answers[QUESTIONS.find(isOpen)!.id], lang).options[0].label;
   const left = list.length - answered;
@@ -338,6 +354,7 @@ export function Game() {
             {screen === 'ask' && (
               <>
                 <h1 ref={heading} tabIndex={-1}>{q.text}</h1>
+                <p className="note who">{before === 0 ? text.firstToAnswer : few ? text.andOthers(before) : text.haveAnswered(before)}</p>
                 {isOpen(q) ? (
                   <form className="number" onSubmit={(e) => { e.preventDefault(); pickNumber(); }}>
                     <input inputMode="decimal" autoComplete="off" maxLength={14} aria-label={text.numberLabel} placeholder={text.numberHint}
@@ -389,7 +406,7 @@ export function Game() {
             )}
             {error && <p className="error" role="alert">{text[error]}</p>}
           </section>
-          <Crowd people={people} scene={`${screen}-${inQuestion ? q.id : ''}-${screen === 'answers' ? view + row : ''}`} loop={screen === 'ask'}
+          <Crowd people={people} scene={`${screen}-${inQuestion ? q.id : ''}-${screen === 'answers' ? view + row : ''}${screen === 'ask' ? turn : ''}`} loop={screen === 'ask' && !few}
             over={screen === 'show' && k >= 0 ? sceneOf(q).o[k].over : undefined} />
         </>
       )}

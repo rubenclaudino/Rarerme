@@ -26,6 +26,7 @@ h1 { font-size: 34px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px
 .title { font-size: 54px; line-height: .95; letter-spacing: -1.5px; }
 .lead { font-size: 20px; line-height: 1.3; font-weight: 600; text-wrap: balance; }
 .note { font-size: 15px; line-height: 1.3; font-weight: 600; }
+.who { margin-top: -8px; }
 .error { font-size: 16px; font-weight: 700; padding: 10px 16px; border-radius: 16px; background: var(--cream); color: var(--red); }
 .push { margin-top: auto; }
 .dark, .light { flex: none; min-height: 54px; border-radius: 27px; padding: 0 14px; font-size: 19px; line-height: 1.15; font-weight: 700; }
@@ -52,6 +53,7 @@ h1 { font-size: 34px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px
 .result { display: flex; flex-direction: column; letter-spacing: 0; font-size: 25px; }
 .result + .note { margin-top: -8px; }
 .big { height: 124px; font-size: 112px; line-height: 124px; font-weight: 800; letter-spacing: -.04em; color: var(--red); white-space: nowrap; }
+.big.four { font-size: 94px; }
 .big.mid { font-size: 70px; }
 .big.small { font-size: 50px; }
 .say { font-size: 25px; line-height: 1.15; font-weight: 800; text-wrap: balance; }
@@ -114,6 +116,7 @@ body:has([data-screen='share']) { background: radial-gradient(120% 80% at 50% 35
 }
 @media (max-width: 380px) {
   .big { font-size: 96px; }
+  .big.four { font-size: 80px; }
   .big.mid { font-size: 60px; }
   .big.small { font-size: 44px; }
 }

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { Db } from './db';
 import { MIN_ANSWERS, shrink, singleOut } from './compare';
 import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question, saysLittle } from './questions';
-import type { Answers, Me, Results, Tally } from './types';
+import type { Answers, Me, Others, Results, Tally } from './types';
 
 /** Something the player's request got wrong, as opposed to a failure on our side. */
 export class BadRequest extends Error {}
@@ -19,6 +19,15 @@ export async function getMe(db: Db, id: string | null): Promise<Me | null> {
     if (q && isAnswer(q, r.option_id as string)) answers[q.id] = r.option_id as string;
   }
   return { answers, personalOk: player.personal_ok as boolean | null };
+}
+
+/** How many other players answered each question, to draw the crowd before you answer. It says nothing about their answers. */
+export async function countOthers(db: Db, id: string | null): Promise<Others> {
+  const rows = await db.query(
+    'select question_id, count(*)::int as n from answers where player_id is distinct from $1::uuid group by 1',
+    [id],
+  );
+  return Object.fromEntries(rows.map((r) => [r.question_id, r.n as number]));
 }
 
 /** The player's own id if it is still in the database, or a new player's. */

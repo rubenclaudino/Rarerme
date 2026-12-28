@@ -46,6 +46,10 @@ const en = {
     'Things like your hair, injuries or diet can hint at your ethnicity, health or religion. May we store those answers too? They are only used to count how rare you are, never shown with your name, and you can delete them at any time.',
   personalYes: 'Yes, include them',
   personalNo: 'No, leave those out',
+  // who answered before you
+  firstToAnswer: "You're the first to answer.",
+  andOthers: (x: number) => `You and ${n(x)} other${s(x)} so far.`,
+  haveAnswered: (x: number) => `${n(x)} people answered so far.`,
   // one answer
   oneIn: (x: number) => `1 in ${n(x)}`,
   first: (me: string) => `${me}. You are the first to answer.`,
@@ -146,6 +150,9 @@ const pt: typeof en = {
     'Cabelo, lesões ou alimentação podem dar pistas sobre sua etnia, saúde ou religião. Podemos guardar essas respostas também? Elas só servem para calcular sua raridade, nunca aparecem com seu nome, e você pode apagá-las quando quiser.',
   personalYes: 'Sim, pode incluir',
   personalNo: 'Não, deixe de fora',
+  firstToAnswer: 'Ninguém respondeu ainda. Comece você.',
+  andOthers: (x) => `Você e mais ${N(x)} ${x === 1 ? 'pessoa' : 'pessoas'} até agora.`,
+  haveAnswered: (x) => `${N(x)} pessoas responderam até agora.`,
   oneIn: (x) => `1 em ${N(x)}`,
   first: (me) => `${me}. Você respondeu primeiro.`,
   onlyYou: (me) => `${me}. Só você, até agora.`,

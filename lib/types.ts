@@ -1,6 +1,8 @@
 /** question id -> option id */
 export type Answers = Record<string, string>;
 export type Me = { answers: Answers; personalOk: boolean | null };
+/** question id -> how many other players answered it. Never how they answered. */
+export type Others = Record<string, number>;
 /** How many players gave each answer to one question, in the question's own order. Includes you. */
 export type Tally = { counts: number[]; total: number };
 export type Step = { question: string; left: number };
