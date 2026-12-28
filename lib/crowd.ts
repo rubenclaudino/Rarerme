@@ -78,31 +78,24 @@ export const idleCrowd = () =>
   crowd((n) => (n === 0 ? { ...still(WHITE), colour: RED, move: 'hop', delay: 500, z: 2 } : {}));
 
 /**
- * With fewer than 100 people, one figure stands for one real person, as large as fits. The first is you, in the
+ * With fewer than 100 people, one figure stands for one real person, always as large as in the crowd of 100. They stand
+ * together in the middle, and the group grows towards ten lines of ten. The first is you, in the
  * middle with the next ones closest to you, unless `place` says who stands where. People keep their position in the list, so they walk when it changes.
  */
 function realCrowd(people: number, look: (n: number) => Look, place?: number[]): Person[] {
   const looks = Array.from({ length: people }, (_, n) => look(n));
-  const size = Math.max(1, ...looks.map((l) => l.size ?? 1)), height = 47 * size;
-  const below = 6 * size; // some drawings, such as shoes, reach under the feet
-  let best = { scale: 0, per: 1 };
-  for (let per = 1; per <= people; per++) {
-    const scale = Math.min(342 / (per * 36), 400 / (Math.ceil(people / per) * height + below), 5);
-    if (scale >= best.scale) best = { scale, per };
-  }
-  const { scale } = best, lines = Math.ceil(people / best.per);
+  const lines = Math.ceil(people / Math.min(10, Math.ceil(Math.sqrt(people * 1.25)))), widest = Math.ceil(people / lines);
+  const wide = Math.min(40, 342 / widest), tall = Math.min(47, 400 / lines), top = 200 - (lines * tall) / 2;
   // Lines of nearly equal length, so that nobody is left alone at the end.
   const spots = Array.from({ length: lines }, (_, line) => {
     const inLine = Math.floor(((line + 1) * people) / lines) - Math.floor((line * people) / lines);
-    return Array.from({ length: inLine }, (_, j) => ({
-      x: 171 + (j - inLine / 2) * 36 * scale + 1.5 * scale, y: 400 - below * scale - (lines - 1 - line) * height * scale - 41 * scale,
-    }));
+    return Array.from({ length: inLine }, (_, j) => ({ x: 171 + (j - inLine / 2) * wide + (wide - 33) / 2, y: top + (line + 1) * tall - 41 }));
   });
   const you = spots[Math.floor((lines - 1) / 2)], centre = you[Math.floor((you.length - 1) / 2)];
   const far = (p: { x: number; y: number }) => Math.hypot(p.x - centre.x, p.y - centre.y);
   const inOrder = place ? spots.flat() : spots.flat().sort((a, b) => far(a) - far(b));
   return looks.map((l, n) => ({
-    ...still(WHITE), scale, hat: n === 0 ? 0 : (n * 5 + 1) % 8, delay: 0, z: 1, opacity: 1, colour: BLUE, ...inOrder[place ? place[n] : n], ...l,
+    ...still(WHITE), scale: 1, hat: n === 0 ? 0 : (n * 5 + 1) % 8, delay: 0, z: 1, opacity: 1, colour: BLUE, ...inOrder[place ? place[n] : n], ...l,
   }));
 }
 
@@ -228,7 +221,7 @@ export function matchCrowd(r: Results, step: number): Person[] {
   const left = step ? r.steps[step - 1].left : r.steps.length ? others : r.compared - 1;
   const lit = few ? left : Math.min(99, Math.ceil(left / (r.players / 100)));
   const look = (n: number): Look => {
-    if (n === 0) return { ...still(WHITE), colour: RED, z: 3, ...(step === r.steps.length ? { move: 'hop', size: few ? 1.15 : 1.7, delay: 100 } : {}) };
+    if (n === 0) return { ...still(WHITE), colour: RED, z: 3, ...(step === r.steps.length ? { move: 'hop', size: few ? 1.25 : 1.7, delay: 100 } : {}) };
     return n <= lit ? { ...still(WHITE), colour: BLUE, z: 2 } : { ...still(GROUND), colour: GOLD };
   };
   return few ? realCrowd(r.players, look) : crowd((n, i) => ({ ...roomy(i), ...look(n) }));

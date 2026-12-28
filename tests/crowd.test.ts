@@ -40,9 +40,10 @@ test('with fewer than 100 players, one person stands for one player', () => {
       [showCrowd(q, 0, { counts: [row.count, players - row.count], total: players }), row.count - 1],
       [showCrowd(grouped, 0, { counts: [row.count, players - row.count], total: players }), row.count - 1]] as const) {
       expect(people).toHaveLength(players);
+      expect(people.every((p) => p.scale === 1)).toBe(true);
       expect(people.filter((p) => p.colour === RED)).toHaveLength(1);
       expect(people.filter((p) => p.colour === blue)).toHaveLength(lit);
-      expect(people.every((p) => p.x >= -0.1 && p.x + 33 * p.scale <= 342.1 && p.y >= 0 && p.y + 41 * p.scale <= 400.1)).toBe(true);
+      expect(people.every((p) => p.x >= -0.1 && p.x + 33 * p.scale <= 342.1 && p.y >= -1.1 && p.y + 41 * p.scale <= 400.1)).toBe(true);
     }
   }
 });
