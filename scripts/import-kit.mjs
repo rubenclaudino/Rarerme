@@ -31,7 +31,8 @@ const questions = pairs.map(([b, q]) => {
     text: q.q,
     personal: b.sensitive,
     options: q.o.map(([label, survey, me, madeUp]) => ({
-      id: b.options.find((o) => o.label === label)?.id ?? slug(label),
+      // An answer already in the app keeps its id, whatever the bucket calls it now.
+      id: [old.find((x) => x.id === q.id), b].flatMap((x) => x?.options ?? []).find((o) => o.label === label)?.id ?? slug(label),
       label,
       me,
       ...(q.sample || madeUp ? {} : { survey }),
