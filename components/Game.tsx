@@ -9,14 +9,15 @@ import { toNumber } from '@/lib/numbers';
 import { reveal } from '@/lib/reveal';
 import { Sound } from '@/lib/sound';
 import { headline, rarest, summary, type View } from '@/lib/summary';
-import type { Answers, Others, Results, Tally } from '@/lib/types';
+import type { Answers, Others, Results, Tally, Way } from '@/lib/types';
 import { BigNumber, calm } from './BigNumber';
 import { CardPanel } from './Card';
 import { Crowd, Hero, Sprite } from './People';
 import { AnswersPanel, MatchPanel, RankPanel, WaitPanel } from './ResultPanels';
+import { SignIn } from './SignIn';
 
-type Screen = 'start' | 'consent' | 'ask' | 'show' | 'rank' | 'match' | 'wait' | 'answers' | 'share';
-const SKIPPED = 'rarerme-skipped', MUTED = 'rarerme-muted', LANGUAGE = 'rarerme-language';
+type Screen = 'start' | 'sign' | 'consent' | 'ask' | 'show' | 'rank' | 'match' | 'wait' | 'answers' | 'share';
+const SKIPPED = 'rarerme-skipped', MUTED = 'rarerme-muted', LANGUAGE = 'rarerme-language', OFFERED = 'rarerme-offered';
 
 /** Storage can be blocked by the browser. The game works without it. */
 const saved = {
@@ -37,6 +38,10 @@ export function Game() {
   const [ready, setReady] = useState(false);
   const [answers, setAnswers] = useState<Answers>({});
   const [personalOk, setPersonalOk] = useState<boolean | null>(null);
+  const [signedIn, setSignedIn] = useState(false);
+  /** Ways to sign in. Empty until they are set up on the server, and then nothing about signing in is shown. */
+  const [ways, setWays] = useState<Way[]>([]);
+  const [notice, setNotice] = useState<'' | 'signedIn' | 'signInFailed'>('');
   const [skipped, setSkipped] = useState<string[]>([]);
   const [i, setI] = useState(0);
   /** Going through every question again, not just the open ones. */
@@ -75,6 +80,8 @@ export function Game() {
       setOthers(counts);
       setAnswers(me.answers);
       setPersonalOk(me.personalOk);
+      setSignedIn(me.signedIn);
+      setWays(me.ways);
       setReady(true);
     } catch {
       setError('unreachable');
@@ -89,6 +96,11 @@ export function Game() {
     sound().setMuted(m);
     sound().prepareInterface();
     setSkipped((saved.get(SKIPPED) ?? '').split(',').filter(Boolean));
+    const back = new URLSearchParams(location.search).get('sign-in');
+    if (back) {
+      setNotice(back === 'done' ? 'signedIn' : 'signInFailed');
+      history.replaceState(null, '', location.pathname);
+    }
     void load();
     return () => {
       soundRef.current?.close();
@@ -136,6 +148,7 @@ export function Game() {
     setScreen('ask');
   }
   function begin(everything: boolean) {
+    setNotice('');
     // People may have played since this page was opened. If this fails, the earlier counts stay.
     api.others().then(setOthers, () => {});
     const at = everything ? 0 : open(answers, skipped);
@@ -250,6 +263,9 @@ export function Game() {
       setPersonalOk(null);
       setResults(null);
       setConfirm(false);
+      setSignedIn(false);
+      setNotice('');
+      saved.set(OFFERED, '');
       setI(0);
       setScreen('start');
     });
@@ -290,7 +306,14 @@ export function Game() {
   const inSession = screen === 'show' ? ((answered - 1) % SESSION) + 1 : answered % SESSION;
   /** How many questions the next session has. Skipped ones come back once nothing else is left. */
   const more = Math.min(SESSION - (answered % SESSION), waiting || left);
-  const next = left > 0 ? { label: text.more(more), go: () => begin(false) } : null;
+  const canSign = ways.length > 0 && !signedIn;
+  /** The first time someone wants another session, they are offered to save their progress. Only once. */
+  function playOn() {
+    if (!canSign || saved.get(OFFERED)) return begin(false);
+    saved.set(OFFERED, '1');
+    setScreen('sign');
+  }
+  const next = left > 0 ? { label: text.more(more), go: playOn } : null;
   const inQuestion = screen === 'ask' || screen === 'show';
 
   return (
@@ -341,23 +364,30 @@ export function Game() {
                   </>
                 ) : answered ? (
                   <>
-                    <p className="lead">{text.welcome(answered, list.length)}</p>
+                    <p className="lead">{notice ? text[notice] : text.welcome(answered, list.length)}</p>
                     {left > 0 && <button className="dark" onClick={() => begin(false)}>{answered % SESSION ? text.carryOn : text.more(more)}</button>}
                     <button className={left > 0 ? 'light' : 'dark'} onClick={showResults} disabled={busy}>{text.seeResult}</button>
                     <div className="links">
                       <button className="text" onClick={() => begin(true)}>{text.change}</button>
-                      <button className="text" onClick={() => leave(true)} disabled={busy}>{text.newPlayer}</button>
+                      <button className="text" onClick={() => leave(true)} disabled={busy}>{signedIn ? text.signOut : text.newPlayer}</button>
                       <button className="text" onClick={() => setConfirm(true)}>{text.delete}</button>
                     </div>
+                    {canSign && <button className="text save" onClick={() => setScreen('sign')}>{text.saveLink}</button>}
                   </>
                 ) : (
                   <>
-                    <p className="lead">{text.intro(SESSION)}</p>
+                    <p className="lead">{notice ? text[notice] : text.intro(SESSION)}</p>
                     <button className="dark" onClick={() => begin(false)}>{text.findOut}</button>
                     <p className="note">{text.privacy}</p>
+                    {canSign && <button className="text save" onClick={() => setScreen('sign')}>{text.signIn}</button>}
                   </>
                 )}
               </>
+            )}
+            {screen === 'sign' && (
+              <SignIn lang={lang} ways={ways} saving={answered > 0}
+                guest={() => (answered && left ? begin(false) : setScreen('start'))}
+                done={() => { setNotice('signedIn'); setScreen('start'); void load(); }} />
             )}
             {screen === 'consent' && (
               <>

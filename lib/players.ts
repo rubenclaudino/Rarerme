@@ -7,7 +7,7 @@ import type { Answers, Me, Others, Results, Tally } from './types';
 /** Something the player's request got wrong, as opposed to a failure on our side. */
 export class BadRequest extends Error {}
 
-export async function getMe(db: Db, id: string | null): Promise<Me | null> {
+export async function getMe(db: Db, id: string | null): Promise<Pick<Me, 'answers' | 'personalOk'> | null> {
   if (!id) return null;
   const [player] = await db.query('select personal_ok from players where id = $1', [id]);
   if (!player) return null;
@@ -31,7 +31,7 @@ export async function countOthers(db: Db, id: string | null): Promise<Others> {
 }
 
 /** The player's own id if it is still in the database, or a new player's. */
-async function ensurePlayer(db: Db, id: string | null): Promise<string> {
+export async function ensurePlayer(db: Db, id: string | null): Promise<string> {
   if (id && (await db.query('select 1 from players where id = $1', [id])).length) return id;
   const fresh = randomUUID();
   await db.query('insert into players (id) values ($1)', [fresh]);

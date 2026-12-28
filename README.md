@@ -22,6 +22,17 @@ It needs a host for Next.js and any Postgres database.
 `render.yaml` describes the test version on Render's free plan. It sleeps after 15 minutes without visitors, and its free
 database expires after 30 days.
 
+## Signing in
+
+Everyone plays as a guest. Signing in appears only once it is set up, with these settings on the host:
+
+| Setting | What it is |
+|---|---|
+| `AUTH_SECRET` | At least 32 random characters. Never change it: every sign-in depends on it |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | A Google "web application" client with the redirect address `<app address>/api/sign-in/google/callback` |
+| `RESEND_API_KEY`, `EMAIL_FROM` | For codes by email. The sender needs a domain that is verified at Resend, such as `RarerMe <hello@example.com>` |
+| `PUBLIC_URL` | The app's address. Not needed on Render, unless it has its own domain |
+
 ## Add questions
 
 ```
@@ -49,7 +60,9 @@ The tests fail if a question or answer has no translation, so add those together
 
 ## Privacy
 
-- A player is a random id in a cookie. There is no name, email or account, and the app does not store IP addresses.
+- A player is a random id in a cookie. Playing needs no account, and the app does not store IP addresses.
+- Signing in stores a keyed hash of the email address or Google account number, never the address or a name. The app can recognise a returning player but cannot look up or contact anyone.
+- A guest who signs in keeps their answers. If the account already had answers, the two are joined and counted as one player, and the latest answer to a question wins.
 - Questions that may hint at health, ethnicity or religion are only asked after consent, and the server refuses to store them without it.
 - Players can delete everything from the start screen.
 

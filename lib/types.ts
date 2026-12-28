@@ -1,6 +1,7 @@
 /** question id -> option id */
 export type Answers = Record<string, string>;
-export type Me = { answers: Answers; personalOk: boolean | null };
+export type Me = { answers: Answers; personalOk: boolean | null; signedIn: boolean; /** Ways to sign in that are set up. */ ways: Way[] };
+export type Way = 'google' | 'email';
 /** question id -> how many other players answered it. Never how they answered. */
 export type Others = Record<string, number>;
 /** How many players gave each answer to one question, in the question's own order. Includes you. */
