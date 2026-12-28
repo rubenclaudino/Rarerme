@@ -331,7 +331,6 @@ export function Game() {
           </button>
           {inQuestion && <span className="count">
             {again ? text.place(i + 1, list.length) : text.place(inSession + (screen === 'ask' ? 1 : 0), Math.min(SESSION, inSession + Math.max(waiting, screen === 'ask' ? 1 : 0)))}
-            <small>{text.number(whole.number)}</small>
           </span>}
         </div>
         <div className="tools">
@@ -454,6 +453,7 @@ export function Game() {
           </section>
           <Crowd people={people} scene={`${screen}-${inQuestion ? q.id : ''}-${screen === 'answers' ? view + row : ''}${screen === 'ask' ? turn : ''}`} loop={screen === 'ask' && !few}
             over={screen === 'show' && k >= 0 ? sceneOf(q).o[k].over : undefined} />
+          {inQuestion && <p className="which">{text.number(whole.number)}</p>}
         </>
       )}
     </main>

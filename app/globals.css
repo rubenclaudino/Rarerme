@@ -16,7 +16,6 @@ header { position: relative; z-index: 5; flex: none; height: 44px; display: flex
 .brand { display: flex; align-items: center; }
 .tools { display: flex; align-items: center; gap: 6px; }
 .count { font-size: 16px; font-weight: 600; white-space: nowrap; }
-.count small { margin-left: 6px; font-size: 14px; }
 .languages { display: flex; border-radius: 20px; background: var(--gold); }
 .languages button { min-height: 40px; padding: 0 12px; border-radius: 20px; background: none; font-size: 15px; font-weight: 700; }
 .languages [aria-pressed='true'] { background: var(--ink); color: var(--cream); }
@@ -118,6 +117,8 @@ body:has([data-screen='share']) { background: radial-gradient(120% 80% at 50% 35
 .number input:focus { outline: 3px solid var(--ink); }
 
 .crowd { position: relative; flex: 1; min-height: 150px; margin-top: 16px; }
+/* The question's own number, the same for everyone. */
+.which { flex: none; margin: 8px 0 -10px; text-align: center; font-size: 16px; line-height: 20px; font-weight: 700; }
 .hundred { position: absolute; left: 50%; bottom: 0; width: 342px; height: 400px; transform-origin: 50% 100%; }
 .p { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 /* One large picture across the whole crowd, such as rain clouds. */
@@ -133,6 +134,7 @@ body:has([data-screen='share']) { background: radial-gradient(120% 80% at 50% 35
   .stage:not([data-screen='share']) header { grid-column: 1 / -1; }
   .panel { align-self: center; min-height: 400px; }
   .crowd { margin: 10px 0 0; }
+  .which { grid-column: 2; }
 }
 @media (max-width: 380px) {
   .big { font-size: 96px; }

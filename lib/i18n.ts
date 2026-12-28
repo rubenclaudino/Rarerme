@@ -21,7 +21,7 @@ const en = {
   soundOff: 'Turn sound off',
   language: 'Language',
   place: (i: number, of: number) => `${i} of ${of}`,
-  number: (x: number) => `No. ${x}`,
+  number: (x: number) => `Question ${x}`,
   skip: 'Skip',
   // start
   how: 'How rare are you?',
@@ -147,7 +147,7 @@ const pt: typeof en = {
   soundOff: 'Desligar o som',
   language: 'Idioma',
   place: (i, of) => `${i} de ${of}`,
-  number: (x) => `Nº ${x}`,
+  number: (x) => `Pergunta ${x}`,
   skip: 'Pular',
   how: 'Qual é a sua raridade?',
   moment: 'Um momento...',
