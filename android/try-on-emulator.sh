@@ -7,6 +7,8 @@ mkdir -p shots; failed=0
 fail() { echo "::error::$1"; failed=1; }
 
 adb install "$1" || { fail "the APK does not install"; exit 1; }
+# A slow emulator's own "isn't responding" messages would cover the browser.
+adb shell settings put global hide_error_dialogs 1
 adb shell am set-debug-app --persistent com.android.chrome
 
 open_app() { # name, extra browser flag
@@ -16,6 +18,7 @@ open_app() { # name, extra browser flag
   adb logcat -c
   adb shell am start -W -n com.rarerme.app/.Main
   sleep 30
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null
   adb exec-out screencap -p > "shots/$1.png"
   adb shell uiautomator dump /sdcard/$1.xml > /dev/null && adb pull -q /sdcard/$1.xml shots/ 
   adb logcat -d > "shots/$1.log"
