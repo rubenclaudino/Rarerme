@@ -29,8 +29,14 @@ open_app() { # name, extra browser flag
   echo "::notice::$1: address bar $(grep -c 'rarerme-w3ul.onrender.com' "shots/$1.xml"), texts: $(grep -oE '(text|content-desc)="[^"]+"' "shots/$1.xml" | head -12 | tr '\n' ' ')"
 }
 
+why() { # what the system says about the app, when a check failed
+  [ $failed = 0 ] || echo "::warning::$1: $(grep -E 'com.rarerme.app|RarerMe' "shots/$1.log" | cut -c1-260 | head -25 | sed ':a;N;$!ba;s/\n/%0A/g')"
+}
+
 open_app as-is ''
 grep -q 'rarerme-w3ul.onrender.com' shots/as-is.xml || fail "as-is: no address bar found, so the next check proves nothing"
+why as-is
 open_app full-screen "--disable-digital-asset-link-verification-for-url=\"$site\""
 grep -q 'rarerme-w3ul.onrender.com' shots/full-screen.xml && fail "full-screen: the address bar still shows"
+why full-screen
 exit $failed

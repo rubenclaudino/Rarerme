@@ -41,6 +41,9 @@ public class Main extends Activity {
     private final Handler handler = new Handler();
     private ServiceConnection connection;
     private boolean opened;
+    private boolean inFront;
+    /** Opens the site once this screen is in front: Android refuses to open a browser from behind. */
+    private Runnable waiting;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -108,8 +111,17 @@ public class Main extends Activity {
         }
     }
 
-    private void open(String browser, boolean fullScreen) {
+    private void open(final String browser, final boolean fullScreen) {
         if (opened || isFinishing()) return;
+        if (!inFront) {
+            if (waiting == null) waiting = new Runnable() {
+                @Override
+                public void run() {
+                    open(browser, fullScreen);
+                }
+            };
+            return;
+        }
         opened = true;
         Bundle extras = new Bundle();
         extras.putBinder(TABS + "extra.SESSION", fullScreen ? session : null);
@@ -120,11 +132,24 @@ public class Main extends Activity {
         startActivity(view);
     }
 
-    /** Reached by going back out of the site. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        inFront = true;
+        if (waiting != null) waiting.run();
+    }
+
+    @Override
+    protected void onPause() {
+        inFront = false;
+        super.onPause();
+    }
+
+    /** Reached by going back out of the site, or by leaving before it opened. */
     @Override
     protected void onRestart() {
         super.onRestart();
-        finish();
+        if (opened) finish();
     }
 
     @Override
