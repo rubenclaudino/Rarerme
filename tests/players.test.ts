@@ -3,7 +3,9 @@ import { randomUUID } from 'node:crypto';
 import { local, type Db } from '@/lib/db';
 import { singleOut, toHundred } from '@/lib/compare';
 import { BadRequest, forget, getMe, getResults, saveAnswer, setConsent } from '@/lib/players';
-import { PERSONAL, QUESTIONS, toNumber } from '@/lib/questions';
+import samples from '@/content/samples.json';
+import { numberSound, toNumber } from '@/lib/numbers';
+import { PERSONAL, QUESTIONS } from '@/lib/questions';
 
 let db: Db;
 beforeAll(async () => {
@@ -28,15 +30,15 @@ const common = Array<number>(20).fill(0);
 
 test('a first answer creates a player and counts it', async () => {
   const a = await saveAnswer(db, null, 'q001', 'left');
-  expect(a.tally).toEqual({ counts: [1, 0], total: 1 });
+  expect(a.tally).toEqual({ counts: [1, 0, 0], total: 1 });
   const b = await saveAnswer(db, null, 'q001', 'right');
   expect(b.player).not.toBe(a.player);
-  expect(b.tally).toEqual({ counts: [1, 1], total: 2 });
+  expect(b.tally).toEqual({ counts: [1, 1, 0], total: 2 });
 });
 
 test('changing an answer replaces it instead of counting twice', async () => {
   const { player } = await saveAnswer(db, null, 'q001', 'left');
-  expect((await saveAnswer(db, player, 'q001', 'right')).tally).toEqual({ counts: [0, 1], total: 1 });
+  expect((await saveAnswer(db, player, 'q001', 'right')).tally).toEqual({ counts: [0, 1, 0], total: 1 });
 });
 
 test('unknown answers are refused and store nothing', async () => {
@@ -130,8 +132,11 @@ test('toHundred always adds up and keeps your answer visible', () => {
 });
 
 test('favourite numbers match whoever typed the same one, however they wrote it', async () => {
-  expect(['7', '07', '7.0', ' 7 ', '3,14', '-0', '-12', '999999'].map(toNumber)).toEqual(['7', '7', '7', '7', '3.14', '0', '-12', '999999']);
-  expect(['', 'seven', '1e3', '07700900123', '1.2.3', '-'].map(toNumber)).toEqual(Array(6).fill(null));
+  expect(['7', '07', '7.0', ' 7 ', '3,14', '-0', '-12', '999999'].map((x) => toNumber(x))).toEqual(['7', '7', '7', '7', '3.14', '0', '-12', '999999']);
+  expect(['', 'seven', '1e3', '07700900123', '1.2.3', '-'].map((x) => toNumber(x))).toEqual(Array(6).fill(null));
+  const inPortuguese = ['3,14', '1.000', '1.000,5', '3.14'];
+  expect(inPortuguese.map((x) => toNumber(x, true))).toEqual(['3.14', '1000', '1000.5', '3.14']);
+  expect(['1,000', '1,000.5', '-.5'].map((x) => toNumber(x))).toEqual(['1000', '1000.5', '-0.5']);
   await saveAnswer(db, null, 'q044', '7');
   await saveAnswer(db, null, 'q044', '42');
   const me = await saveAnswer(db, null, 'q044', '42');
@@ -163,4 +168,14 @@ test('the card is singled out without personal answers', async () => {
   const again = (await getResults(db, me))!;
   expect(again.steps.at(-1)!.left).toBe(0);
   expect(again.cardSteps.at(-1)!.left).toBe(1);
+});
+
+test('new answers have no survey figure, and typed numbers have a sound for every character', () => {
+  const films = QUESTIONS.find((q) => q.id === 'q047')!;
+  expect(films.options.find((o) => o.id === 'thriller')).not.toHaveProperty('survey');
+  expect(QUESTIONS.flatMap((q) => q.options).some((o) => o.survey === null)).toBe(false);
+  for (const n of ['7', '42', '-3.14', '999999', '0']) for (const [name, note, , volume] of numberSound(n).ev) {
+    expect(volume).toBeGreaterThan(0);
+    if (note == null) expect(samples).toContain(name);
+  }
 });

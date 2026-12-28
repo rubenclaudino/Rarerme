@@ -1,5 +1,6 @@
 import drawings from '@/content/drawings.json';
 import { TYPED, type Figure } from './crowd';
+import { shirt } from './numbers';
 
 export const PARTS = drawings.parts as Record<string, string>;
 const BODY = '<path d="M3 40V29a13 12 0 0 1 26 0v11z"/><circle cx="16" cy="10" r="8.5"/>';
@@ -7,8 +8,10 @@ const BODY = '<path d="M3 40V29a13 12 0 0 1 26 0v11z"/><circle cx="16" cy="10" r
 export const escape = (t: string) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** A shirt with the number a player typed. Longer numbers get smaller figures. */
-export const typedShirt = (n: string) =>
-  PARTS.nuQ.replace(/font-size="[^"]*"/, `font-size="${Math.min(17, 26 / Math.max(1, n.length * 0.62)).toFixed(1)}"`).replace(/>\?</, `>${escape(n)}<`);
+export function typedShirt(n: string): string {
+  const s = shirt(n), values: Record<string, string | number> = { nT: escape(s.text), nS: s.size, nY: s.y, nC: s.fill };
+  return PARTS.shirtN.replace(/\{\{ (\w+) \}\}/g, (_, k) => String(values[k]));
+}
 
 /** One person with their drawings as plain SVG, for pictures that must stand on their own. */
 export function figureSvg(figure: Figure, colour: string, typed: string): string {

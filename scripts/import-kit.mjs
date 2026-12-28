@@ -35,7 +35,7 @@ const questions = pairs.map(([b, q]) => {
       id: [old.find((x) => x.id === q.id), b].flatMap((x) => x?.options ?? []).find((o) => o.label === label)?.id ?? slug(label),
       label,
       me,
-      ...(q.sample || madeUp ? {} : { survey }),
+      ...(q.sample || madeUp || survey == null ? {} : { survey }),
     })),
     survey: q.sample ? null : { place: q.place, note: q.src, url: b.seed_source?.url },
   };
@@ -73,6 +73,9 @@ for (const [id, s] of Object.entries(sounds))
 // The interface and results sounds use the whole range of these instruments.
 for (const voice of ['vib', 'mar', 'piz', 'hrp', 'glk']) for (const s of samples) if (s.startsWith(voice)) used.add(s);
 note('bas', 36, 'interface');
+// A typed favourite number has its own shirt and sound (lib/numbers.ts).
+parts.add('shirtN');
+for (const s of ['tockHi', 'whoosh', 'popS']) used.add(s);
 
 if (errors.length) {
   console.error(errors.join('\n'));

@@ -15,6 +15,11 @@
     "label": "Right",
     "me": "Right-handed",
     "survey": 89
+   },
+   {
+    "id": "both_equally",
+    "label": "Both equally",
+    "me": "Writes with both hands"
    }
   ],
   "survey": {
@@ -548,6 +553,11 @@
     "label": "No",
     "me": "Does not sneeze at the sun",
     "survey": 74
+   },
+   {
+    "id": "not_sure",
+    "label": "Not sure",
+    "me": "Not sure about sun sneezes"
    }
   ],
   "survey": {
@@ -1314,6 +1324,11 @@
     "id": "both_equally",
     "label": "Both equally",
     "me": "Baths and showers"
+   },
+   {
+    "id": "neither",
+    "label": "Neither",
+    "me": "Neither baths nor showers"
    }
   ],
   "survey": null
@@ -1342,6 +1357,11 @@
     "id": "no_fixed_time",
     "label": "No fixed time",
     "me": "Showers at any time"
+   },
+   {
+    "id": "i_only_take_baths",
+    "label": "I only take baths",
+    "me": "Only takes baths"
    }
   ],
   "survey": null
@@ -1448,6 +1468,11 @@
     "id": "after_midnight",
     "label": "After midnight",
     "me": "Best after midnight"
+   },
+   {
+    "id": "it_varies",
+    "label": "It varies",
+    "me": "At their best at any hour"
    }
   ],
   "survey": null
@@ -1481,6 +1506,11 @@
     "id": "stay_in_bed",
     "label": "Stay in bed",
     "me": "Stays in bed first"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Does something else first"
    }
   ],
   "survey": null
@@ -1570,6 +1600,11 @@
     "id": "never",
     "label": "Never",
     "me": "Never makes the bed"
+   },
+   {
+    "id": "someone_else_makes_it",
+    "label": "Someone else makes it",
+    "me": "Has the bed made for them"
    }
   ],
   "survey": null
@@ -1619,6 +1654,11 @@
     "label": "I don't care",
     "me": "Does not care how the roll hangs",
     "survey": 24
+   },
+   {
+    "id": "there_isnt_one",
+    "label": "There isn't one",
+    "me": "Has no toilet roll to hang"
    }
   ],
   "survey": {
@@ -1862,6 +1902,11 @@
     "id": "silent",
     "label": "Silent",
     "me": "Phone on silent"
+   },
+   {
+    "id": "i_dont_have_a_phone",
+    "label": "I don't have a phone",
+    "me": "Has no phone"
    }
   ],
   "survey": null
@@ -1895,6 +1940,11 @@
     "id": "i_don_t_want_to_know",
     "label": "I don't want to know",
     "me": "Would rather not know"
+   },
+   {
+    "id": "i_dont_use_email",
+    "label": "I don't use email",
+    "me": "Does not use email"
    }
   ],
   "survey": null
@@ -2032,6 +2082,11 @@
     "label": "Completely extroverted",
     "me": "Completely extroverted",
     "survey": 7
+   },
+   {
+    "id": "not_sure",
+    "label": "Not sure",
+    "me": "Not sure if introvert or extrovert"
    }
   ],
   "survey": {
@@ -2097,6 +2152,11 @@
     "id": "nowhere",
     "label": "Nowhere",
     "me": "Sings nowhere"
+   },
+   {
+    "id": "somewhere_else",
+    "label": "Somewhere else",
+    "me": "Sings somewhere else"
    }
   ],
   "survey": null
@@ -2140,6 +2200,11 @@
     "id": "none_of_these",
     "label": "None of these",
     "me": "Not scared of any of these"
+   },
+   {
+    "id": "nothing_scares_me",
+    "label": "Nothing scares me",
+    "me": "Scared of nothing"
    }
   ],
   "survey": null
@@ -2163,6 +2228,11 @@
     "id": "both_equally",
     "label": "Both equally",
     "me": "Loves sugar and salt equally"
+   },
+   {
+    "id": "neither",
+    "label": "Neither",
+    "me": "Neither sugar nor salt"
    }
   ],
   "survey": null
@@ -2206,6 +2276,11 @@
     "id": "other",
     "label": "Other",
     "me": "Loves another carb most"
+   },
+   {
+    "id": "i_dont_eat_carbs",
+    "label": "I don't eat carbs",
+    "me": "Eats no carbs"
    }
   ],
   "survey": null
@@ -2295,6 +2370,11 @@
     "id": "other",
     "label": "Other",
     "me": "Loves another colour"
+   },
+   {
+    "id": "i_dont_have_one",
+    "label": "I don't have one",
+    "me": "Has no favourite colour"
    }
   ],
   "survey": {
@@ -2474,6 +2554,11 @@
     "id": "i_skip_it",
     "label": "I skip it",
     "me": "Skips breakfast"
+   },
+   {
+    "id": "a_bit_of_both",
+    "label": "A bit of both",
+    "me": "Loves sweet and savoury at breakfast"
    }
   ],
   "survey": null
@@ -2535,6 +2620,11 @@
     "id": "none",
     "label": "None",
     "me": "Reaches for no chocolate"
+   },
+   {
+    "id": "any_of_them",
+    "label": "Any of them",
+    "me": "Reaches for any chocolate"
    }
   ],
   "survey": null
@@ -2610,6 +2700,11 @@
     "id": "we_don_t_really_have_four",
     "label": "We don't really have four",
     "me": "Lives without four seasons"
+   },
+   {
+    "id": "no_favourite",
+    "label": "No favourite",
+    "me": "Has no favourite season"
    }
   ],
   "survey": {
@@ -2647,6 +2742,11 @@
     "id": "at_home",
     "label": "At home",
     "me": "Would spend a week at home"
+   },
+   {
+    "id": "somewhere_else",
+    "label": "Somewhere else",
+    "me": "Would spend a week somewhere else"
    }
   ],
   "survey": null
@@ -2764,6 +2864,11 @@
     "label": "Another number",
     "me": "Has another favourite number",
     "survey": 55.6
+   },
+   {
+    "id": "i_dont_have_one",
+    "label": "I don't have one",
+    "me": "Has no favourite number"
    }
   ],
   "survey": {
@@ -2811,6 +2916,31 @@
     "id": "a_bit_of_everything",
     "label": "A bit of everything",
     "me": "Plays a bit of everything"
+   },
+   {
+    "id": "country",
+    "label": "Country",
+    "me": "Plays country most"
+   },
+   {
+    "id": "latin",
+    "label": "Latin",
+    "me": "Plays Latin music most"
+   },
+   {
+    "id": "reggae_or_afrobeats",
+    "label": "Reggae or Afrobeats",
+    "me": "Plays reggae or Afrobeats most"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Plays something else most"
+   },
+   {
+    "id": "i_dont_listen_to_music",
+    "label": "I don't listen to music",
+    "me": "Does not listen to music"
    }
   ],
   "survey": null
@@ -2839,6 +2969,11 @@
     "id": "the_voice",
     "label": "The voice",
     "me": "Notices the voice first"
+   },
+   {
+    "id": "i_dont_listen_to_music",
+    "label": "I don't listen to music",
+    "me": "Does not listen to songs"
    }
   ],
   "survey": null
@@ -2882,6 +3017,31 @@
     "id": "drama",
     "label": "Drama",
     "me": "Would pick a drama"
+   },
+   {
+    "id": "thriller",
+    "label": "Thriller",
+    "me": "Would pick a thriller"
+   },
+   {
+    "id": "animation",
+    "label": "Animation",
+    "me": "Would pick an animation"
+   },
+   {
+    "id": "musical",
+    "label": "Musical",
+    "me": "Would pick a musical"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Would pick another kind of film"
+   },
+   {
+    "id": "i_dont_watch_films",
+    "label": "I don't watch films",
+    "me": "Does not watch films"
    }
   ],
   "survey": null
@@ -3010,6 +3170,11 @@
     "id": "nothing_if_i_can",
     "label": "Nothing, if I can",
     "me": "Goes barefoot when possible"
+   },
+   {
+    "id": "something_else",
+    "label": "Something else",
+    "me": "Wears something else on their feet"
    }
   ],
   "survey": null
@@ -3061,6 +3226,11 @@
     "id": "either",
     "label": "Either",
     "me": "Drinks still or sparkling water"
+   },
+   {
+    "id": "neither",
+    "label": "Neither",
+    "me": "Drinks something else"
    }
   ],
   "survey": null
@@ -3104,6 +3274,11 @@
     "id": "none",
     "label": "None",
     "me": "Orders no ice cream"
+   },
+   {
+    "id": "another_flavour",
+    "label": "Another flavour",
+    "me": "Orders another flavour"
    }
   ],
   "survey": null

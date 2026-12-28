@@ -1,6 +1,7 @@
 import data from '@/content/questions.json';
 import portuguese from '@/content/pt-BR.json';
 import type { Lang } from './i18n';
+import { toNumber } from './numbers';
 
 export type Option = { id: string; label: string; /** How the answer reads about you. */ me: string; survey?: number };
 export type Question = {
@@ -48,15 +49,6 @@ export const isOpen = (q: Question) => q.id in OPEN;
 
 /** From before the question was open. Still counted in the total, but it says no number, so the player is asked again. */
 export const UNKNOWN_NUMBER = 'another_number';
-
-/** One spelling for each number, so 7, 07 and 7.0 are the same answer. Null if it is not a number
- * we take: at most six digits, so that nobody stores a phone number. */
-export function toNumber(typed: string): string | null {
-  const m = /^([-\u2212]?)0*(\d{1,6})(?:[.,](\d{1,4}))?$/.exec(typed.trim());
-  if (!m) return null;
-  const n = `${m[2]}${m[3] ? `.${m[3]}` : ''}`.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
-  return m[1] && n !== '0' ? `-${n}` : n;
-}
 
 export const isAnswer = (q: Question, id: string) =>
   (id !== UNKNOWN_NUMBER && q.options.some((o) => o.id === id)) || (isOpen(q) && toNumber(id) === id);

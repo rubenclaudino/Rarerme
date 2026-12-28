@@ -9,6 +9,10 @@
    "right": {
     "label": "Direita",
     "me": "Escreve com a direita"
+   },
+   "both_equally": {
+    "label": "As duas igualmente",
+    "me": "Escreve com as duas mãos"
    }
   },
   "place": "Vários países, 2020",
@@ -398,6 +402,10 @@
    "no": {
     "label": "Não",
     "me": "Não espirra com o sol"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Não sabe se espirra"
    }
   },
   "place": "Pessoas na China",
@@ -962,6 +970,10 @@
    "both_equally": {
     "label": "Os dois igualmente",
     "me": "Banheira e chuveiro"
+   },
+   "neither": {
+    "label": "Nenhum dos dois",
+    "me": "Nem banheira nem chuveiro"
    }
   }
  },
@@ -983,6 +995,10 @@
    "no_fixed_time": {
     "label": "Sem hora certa",
     "me": "Toma banho a qualquer hora"
+   },
+   "i_only_take_baths": {
+    "label": "Só uso banheira",
+    "me": "Só toma banho de banheira"
    }
   }
  },
@@ -1060,6 +1076,10 @@
    "after_midnight": {
     "label": "De madrugada",
     "me": "Rende mais de madrugada"
+   },
+   "it_varies": {
+    "label": "Depende do dia",
+    "me": "Rende mais em horas variadas"
    }
   }
  },
@@ -1085,6 +1105,10 @@
    "stay_in_bed": {
     "label": "Fico na cama",
     "me": "Fica na cama primeiro"
+   },
+   "something_else": {
+    "label": "Outra coisa",
+    "me": "Faz outra coisa ao acordar"
    }
   }
  },
@@ -1152,6 +1176,10 @@
    "never": {
     "label": "Nunca",
     "me": "Nunca arruma a cama"
+   },
+   "someone_else_makes_it": {
+    "label": "Outra pessoa arruma",
+    "me": "Outra pessoa arruma a cama"
    }
   }
  },
@@ -1186,6 +1214,10 @@
    "i_don_t_care": {
     "label": "Tanto faz",
     "me": "Não liga para o lado do papel higiênico"
+   },
+   "there_isnt_one": {
+    "label": "Não tem papel",
+    "me": "Sem papel higiênico no banheiro"
    }
   },
   "place": "Adultos dos EUA, 2022",
@@ -1361,6 +1393,10 @@
    "silent": {
     "label": "Silencioso",
     "me": "Celular no silencioso"
+   },
+   "i_dont_have_a_phone": {
+    "label": "Não tenho celular",
+    "me": "Vive sem celular"
    }
   }
  },
@@ -1386,6 +1422,10 @@
    "i_don_t_want_to_know": {
     "label": "Prefiro nem saber",
     "me": "Prefere nem saber"
+   },
+   "i_dont_use_email": {
+    "label": "Não uso e-mail",
+    "me": "Não usa e-mail"
    }
   }
  },
@@ -1486,6 +1526,10 @@
    "completely_extroverted": {
     "label": "Totalmente extrovertida",
     "me": "Pessoa totalmente extrovertida"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Não sabe se tende à introversão"
    }
   },
   "place": "Adultos dos EUA, 2023",
@@ -1534,6 +1578,10 @@
    "nowhere": {
     "label": "Em lugar nenhum",
     "me": "Não canta em lugar nenhum"
+   },
+   "somewhere_else": {
+    "label": "Em outro lugar",
+    "me": "Canta em outro lugar"
    }
   }
  },
@@ -1567,6 +1615,10 @@
    "none_of_these": {
     "label": "Nada disso",
     "me": "Sem medo de nada disso"
+   },
+   "nothing_scares_me": {
+    "label": "Nada me assusta",
+    "me": "Não tem medo de nada"
    }
   }
  },
@@ -1584,6 +1636,10 @@
    "both_equally": {
     "label": "Os dois igualmente",
     "me": "Ama doce e salgado igualmente"
+   },
+   "neither": {
+    "label": "Nenhum dos dois",
+    "me": "Nem doce nem salgado"
    }
   }
  },
@@ -1617,6 +1673,10 @@
    "other": {
     "label": "Outro",
     "me": "Prefere outro carboidrato"
+   },
+   "i_dont_eat_carbs": {
+    "label": "Não como carboidratos",
+    "me": "Não come carboidratos"
    }
   }
  },
@@ -1683,6 +1743,10 @@
    "other": {
     "label": "Outra",
     "me": "Ama outra cor"
+   },
+   "i_dont_have_one": {
+    "label": "Não tenho",
+    "me": "Sem cor favorita"
    }
   },
   "place": "Pessoas nos EUA, 2014",
@@ -1802,6 +1866,10 @@
    "i_skip_it": {
     "label": "Eu pulo",
     "me": "Pula o café da manhã"
+   },
+   "a_bit_of_both": {
+    "label": "Um pouco dos dois",
+    "me": "Café da manhã doce e salgado"
    }
   }
  },
@@ -1848,6 +1916,10 @@
    "none": {
     "label": "Nenhum",
     "me": "Não escolhe chocolate"
+   },
+   "any_of_them": {
+    "label": "Qualquer um",
+    "me": "Escolhe qualquer chocolate"
    }
   }
  },
@@ -1902,6 +1974,10 @@
    "we_don_t_really_have_four": {
     "label": "Aqui não tem bem quatro",
     "me": "Vive sem as quatro estações"
+   },
+   "no_favourite": {
+    "label": "Nenhuma em especial",
+    "me": "Sem estação favorita"
    }
   },
   "place": "Pessoas nos EUA, 2014",
@@ -1929,6 +2005,10 @@
    "at_home": {
     "label": "Em casa",
     "me": "Passaria uma semana em casa"
+   },
+   "somewhere_else": {
+    "label": "Em outro lugar",
+    "me": "Passaria a semana em outro lugar"
    }
   }
  },
@@ -2012,6 +2092,10 @@
    "another_number": {
     "label": "Outro número",
     "me": "Tem outro número favorito"
+   },
+   "i_dont_have_one": {
+    "label": "Não tenho",
+    "me": "Sem número favorito"
    }
   },
   "place": "Pessoas on-line, 2014",
@@ -2047,6 +2131,26 @@
    "a_bit_of_everything": {
     "label": "Um pouco de tudo",
     "me": "Ouve um pouco de tudo"
+   },
+   "country": {
+    "label": "Sertanejo ou country",
+    "me": "Ouve mais sertanejo ou country"
+   },
+   "latin": {
+    "label": "Música latina",
+    "me": "Ouve mais música latina"
+   },
+   "reggae_or_afrobeats": {
+    "label": "Reggae ou afrobeats",
+    "me": "Ouve mais reggae ou afrobeats"
+   },
+   "something_else": {
+    "label": "Outro estilo",
+    "me": "Ouve mais outro estilo"
+   },
+   "i_dont_listen_to_music": {
+    "label": "Não ouço música",
+    "me": "Não ouve música"
    }
   }
  },
@@ -2068,6 +2172,10 @@
    "the_voice": {
     "label": "A voz",
     "me": "Nota a voz primeiro"
+   },
+   "i_dont_listen_to_music": {
+    "label": "Não ouço música",
+    "me": "Não ouve música"
    }
   }
  },
@@ -2101,6 +2209,26 @@
    "drama": {
     "label": "Drama",
     "me": "Escolheria um drama"
+   },
+   "thriller": {
+    "label": "Suspense",
+    "me": "Escolheria um suspense"
+   },
+   "animation": {
+    "label": "Animação",
+    "me": "Escolheria uma animação"
+   },
+   "musical": {
+    "label": "Musical",
+    "me": "Escolheria um musical"
+   },
+   "something_else": {
+    "label": "Outro tipo",
+    "me": "Escolheria outro tipo de filme"
+   },
+   "i_dont_watch_films": {
+    "label": "Não vejo filmes",
+    "me": "Não vê filmes"
    }
   }
  },
@@ -2195,6 +2323,10 @@
    "nothing_if_i_can": {
     "label": "Nada, se eu puder",
     "me": "Prefere andar sem sapatos"
+   },
+   "something_else": {
+    "label": "Outra coisa",
+    "me": "Calça outra coisa quase todo dia"
    }
   }
  },
@@ -2233,6 +2365,10 @@
    "either": {
     "label": "Tanto faz",
     "me": "Bebe água com ou sem gás"
+   },
+   "neither": {
+    "label": "Nenhuma das duas",
+    "me": "Nem água com gás nem sem gás"
    }
   }
  },
@@ -2266,6 +2402,10 @@
    "none": {
     "label": "Nenhum",
     "me": "Não pede sorvete"
+   },
+   "another_flavour": {
+    "label": "Outro sabor",
+    "me": "Pede outro sabor"
    }
   }
  }

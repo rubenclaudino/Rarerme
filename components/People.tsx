@@ -10,7 +10,7 @@ const OVER = drawings.over as Record<string, string>;
 const SPRITE =
   '<g id="bod"><path d="M3 40V29a13 12 0 0 1 26 0v11z"/><circle cx="16" cy="10" r="8.5"/></g>' +
   drawings.hats.map((h, i) => `<g id="hat${i}">${h}</g>`).join('') +
-  Object.entries(PARTS).map(([id, svg]) => `<g id="${id}">${svg}</g>`).join('') +
+  Object.entries(PARTS).filter(([id]) => id !== 'shirtN').map(([id, svg]) => `<g id="${id}">${svg}</g>`).join('') +
   Object.entries(OVER).map(([id, svg]) => `<g id="over-${id}">${svg}</g>`).join('');
 
 /** Every drawing, defined once and reused by each person. The content is our own, from content/drawings.json. */

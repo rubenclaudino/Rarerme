@@ -1,11 +1,12 @@
 import levels from '@/content/sound-levels.json';
 import names from '@/content/samples.json';
 import soundsJson from '@/content/sounds.json';
+import { numberSound } from './numbers';
 
 /* Ported from the approved design (design/kit). Every sound is plain data: [sample, note, start, volume, options].
    Options: p pan, w room, d length, a fade in, r speed, bend semitones to slide, lp soften. */
 type Opts = { t?: number; g?: number; p?: number; w?: number; d?: number; a?: number; r?: number; bend?: number; lp?: number };
-type SoundEvent = [name: string, note: number | null, start: number, volume: number, options: Opts];
+export type SoundEvent = [name: string, note: number | null, start: number, volume: number, options: Opts];
 type QuestionSounds = { ask: SoundEvent[]; tap: SoundEvent[]; show: { len: number; ev: SoundEvent[] }[]; end: SoundEvent[] };
 const SOUNDS = soundsJson as unknown as Record<string, QuestionSounds>;
 const LEVELS = levels as Record<string, number>;
@@ -57,6 +58,7 @@ export class Sound {
   }
   prepare(question: string) {
     const s = SOUNDS[question];
+    if (question === 'q044') this.fetch(['whoosh', 'popS', 'tockHi', ...(pitches.get('mar') ?? []).map((p) => `mar${p}`)]);
     this.fetch([...s.ask, ...s.tap, ...s.end, ...s.show.flatMap((x) => x.ev)].map(sampleOf));
   }
   prepareResults(questions: string[]) {
@@ -172,11 +174,12 @@ export class Sound {
     this.play(SOUNDS[q].ask, LEVELS[`${q}.ask`]);
   }
   tap(q: string, k: number) {
-    this.play(SOUNDS[q].tap, LEVELS[`${q}.tap`], 0, q === 'q001' ? (k ? 0.5 : -0.5) : undefined);
+    this.play(SOUNDS[q].tap, LEVELS[`${q}.tap`], 0, q === 'q001' ? [-0.5, 0.5, 0][k] : undefined);
   }
-  show(q: string, k: number, pct: number) {
-    const s = SOUNDS[q].show[k];
-    this.play(s.ev, LEVELS[`${q}.show${k}`]);
+  /** `typed`: a number the player typed that is not one of the listed answers. It has its own sound. */
+  show(q: string, k: number, pct: number, typed?: string) {
+    const own = typed == null ? null : numberSound(typed), s = own ?? SOUNDS[q].show[k];
+    this.play(s.ev, own ? own.level : LEVELS[`${q}.show${k}`]);
     this.signature(pct, s.len);
   }
   start() {

@@ -4,7 +4,8 @@ import { api } from '@/lib/api';
 import { MIN_ANSWERS } from '@/lib/compare';
 import { LANGUAGES, TEXT, type Lang } from '@/lib/i18n';
 import { RED, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, sceneOf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
-import { QUESTIONS, besideNumber, isOpen, narrow, optionIndex, toNumber, translate, type Question } from '@/lib/questions';
+import { QUESTIONS, besideNumber, isOpen, narrow, optionIndex, translate, type Question } from '@/lib/questions';
+import { toNumber } from '@/lib/numbers';
 import { reveal } from '@/lib/reveal';
 import { Sound } from '@/lib/sound';
 import { rarest, summary, type View } from '@/lib/summary';
@@ -121,7 +122,8 @@ export function Game() {
   function ask(at: number, ok = personalOk) {
     setI(at);
     setTally(null);
-    setNumber(toNumber(answers[list[at].id] ?? '') ?? '');
+    const typed = toNumber(answers[list[at].id] ?? '') ?? '';
+    setNumber(lang === 'pt' ? typed.replace('.', ',') : typed);
     setError('');
     if (list[at].personal && ok == null) return setScreen('consent');
     sound().ask(list[at].id);
@@ -152,10 +154,10 @@ export function Game() {
       setAnswers((a) => ({ ...a, [q.id]: option }));
       setTally(t);
       setScreen('show');
-      sound().show(q.id, like, reveal(mine, k, t, lang).pct);
+      sound().show(q.id, like, reveal(mine, k, t, lang).pct, optionIndex(q, option) < 0 ? option : undefined);
     });
   function pickNumber() {
-    const n = toNumber(number);
+    const n = toNumber(number, lang === 'pt');
     if (n == null) return setError('numberWrong');
     void pick(n);
   }
@@ -332,7 +334,7 @@ export function Game() {
                 <h1 ref={heading} tabIndex={-1}>{q.text}</h1>
                 {isOpen(q) ? (
                   <form className="number" onSubmit={(e) => { e.preventDefault(); pickNumber(); }}>
-                    <input inputMode="decimal" autoComplete="off" maxLength={12} aria-label={text.numberLabel} placeholder={text.numberHint}
+                    <input inputMode="decimal" autoComplete="off" maxLength={14} aria-label={text.numberLabel} placeholder={text.numberHint}
                       value={number} onChange={(e) => { setNumber(e.target.value); setError(''); }} />
                     <button className="dark" disabled={busy || !number.trim()}>{text.numberGo}</button>
                     {besideNumber(q).map((o) => <button key={o.id} type="button" className="light" onClick={() => pick(o.id)} disabled={busy}>{o.label}</button>)}
