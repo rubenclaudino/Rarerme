@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import { MIN_ANSWERS, MIN_PLAYERS } from '@/lib/compare';
-import { PRIVACY } from '@/lib/privacy';
 import { LANGUAGES, TEXT, type Lang } from '@/lib/i18n';
 import { RED, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, shareCrowd, sceneOf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
 import { PLAY, QUESTIONS, SESSION, besideNumber, isOpen, narrow, optionIndex, translate, type Question } from '@/lib/questions';
@@ -16,6 +15,7 @@ import { CardPanel } from './Card';
 import { Crowd, Hero, Sprite } from './People';
 import { AnswersPanel, MatchPanel, RankPanel, WaitPanel } from './ResultPanels';
 import { SignIn } from './SignIn';
+import { Icon, Sheet, StartTiles, type SheetView } from './Start';
 
 type Screen = 'start' | 'sign' | 'consent' | 'ask' | 'show' | 'rank' | 'match' | 'wait' | 'answers' | 'share';
 const SKIPPED = 'rarerme-skipped', MUTED = 'rarerme-muted', LANGUAGE = 'rarerme-language', OFFERED = 'rarerme-offered';
@@ -61,7 +61,8 @@ export function Game() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<'' | 'unreachable' | 'failed' | 'numberWrong'>('');
   const [number, setNumber] = useState('');
-  const [confirm, setConfirm] = useState(false);
+  /** The menu, or a question before leaving or deleting, over the start screen. */
+  const [sheet, setSheet] = useState<SheetView | null>(null);
   const soundRef = useRef<Sound>(null);
   const sound = () => (soundRef.current ??= new Sound());
   const heading = useRef<HTMLHeadingElement & HTMLDivElement>(null);
@@ -264,21 +265,22 @@ export function Game() {
     setScreen('share');
     sound().self();
   }
-  const leave = (keep: boolean) =>
-    attempt(async () => {
+  const leave = (keep: boolean) => {
+    setSheet(null);
+    return attempt(async () => {
       await api.leave(keep);
       saved.set(SKIPPED, '');
       setSkipped([]);
       setAnswers({});
       setPersonalOk(null);
       setResults(null);
-      setConfirm(false);
       setSignedIn(false);
       setNotice('');
       saved.set(OFFERED, '');
       setI(0);
       setScreen('start');
     });
+  };
   function choose(l: Lang) {
     setLang(l);
     saved.set(LANGUAGE, l);
@@ -344,18 +346,21 @@ export function Game() {
     };
   });
 
+  const soundButton = (
+    <button className={screen === 'start' ? 'icon round-icon' : 'icon'} onClick={mute} aria-label={muted ? text.soundOn : text.soundOff}>
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 8.5v5h3.5L11 17V5L6.5 8.5z" fill="currentColor" />
+        <path d={muted ? 'M15 8.5l5 5M20 8.5l-5 5' : 'M14.5 8a4.2 4.2 0 0 1 0 6M17 5.5a7.8 7.8 0 0 1 0 11'} />
+      </svg>
+    </button>
+  );
   return (
     <main className="stage" data-screen={screen}>
       <Sprite typed={typed} />
       <header>
         <div className="brand">
           <span className="logo">RarerMe</span>
-          <button className="icon" onClick={mute} aria-label={muted ? text.soundOn : text.soundOff}>
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 8.5v5h3.5L11 17V5L6.5 8.5z" fill="currentColor" />
-              <path d={muted ? 'M15 8.5l5 5M20 8.5l-5 5' : 'M14.5 8a4.2 4.2 0 0 1 0 6M17 5.5a7.8 7.8 0 0 1 0 11'} />
-            </svg>
-          </button>
+          {screen !== 'start' && soundButton}
           {inQuestion && <span className="count">
             {again ? text.place(i + 1, list.length) : text.place(inSession + (screen === 'ask' ? 1 : 0), Math.min(SESSION, inSession + Math.max(waiting, screen === 'ask' ? 1 : 0)))}
           </span>}
@@ -364,11 +369,8 @@ export function Game() {
           {screen === 'show' && !last && answered >= MIN_ANSWERS && <button className="text" onClick={showResults} disabled={busy}>{text.myResult}</button>}
           {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>{text.skip}</button>}
           {['rank', 'wait', 'match', 'answers', 'share'].includes(screen) && <button className="text" onClick={() => setScreen('start')}>{text.back}</button>}
-          {screen === 'start' && (
-            <div className="languages" role="group" aria-label={text.language}>
-              {LANGUAGES.map((l) => <button key={l.id} lang={l.tag} aria-pressed={l.id === lang} onClick={() => choose(l.id)}>{l.name}</button>)}
-            </div>
-          )}
+          {screen === 'start' && soundButton}
+          {screen === 'start' && ready && <button className="icon round-icon" onClick={() => setSheet('menu')} aria-label={text.menu} aria-haspopup="dialog"><Icon name="menu" /></button>}
         </div>
       </header>
 
@@ -384,38 +386,7 @@ export function Game() {
                 <h1 className="title">{text.how}</h1>
                 {!ready ? (
                   error ? <button className="dark" onClick={load}>{text.tryAgain}</button> : <p className="lead">{text.moment}</p>
-                ) : confirm ? (
-                  <>
-                    <p className="lead">{text.deleteAsk}</p>
-                    <button className="dark" onClick={() => leave(false)} disabled={busy}>{text.deleteYes}</button>
-                    <button className="light" onClick={() => setConfirm(false)}>{text.deleteNo}</button>
-                  </>
-                ) : answered ? (
-                  <>
-                    <p className="lead">{notice ? text[notice] : text.welcome(answered, list.length)}</p>
-                    {left > 0 && <button className="dark" onClick={() => begin(false)}>{answered % SESSION ? text.carryOn : text.more(more)}</button>}
-                    <button className={left > 0 ? 'light' : 'dark'} onClick={showResults} disabled={busy}>{text.seeResult}</button>
-                    <div className="links">
-                      <button className="text" onClick={() => begin(true)}>{text.change}</button>
-                      <button className="text" onClick={() => leave(true)} disabled={busy}>{signedIn ? text.signOut : text.newPlayer}</button>
-                      <button className="text" onClick={() => setConfirm(true)}>{text.delete}</button>
-                    </div>
-                    <div className="links">
-                      <a className="text" href={`/privacy?lang=${lang}`}>{PRIVACY[lang].link}</a>
-                      {canSign && <button className="text" onClick={() => setScreen('sign')}>{text.saveLink}</button>}
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <p className="lead">{notice ? text[notice] : text.intro(SESSION)}</p>
-                    <button className="dark" onClick={() => begin(false)}>{text.findOut}</button>
-                    <p className="note">{text.privacy}</p>
-                    <div className="links">
-                      <a className="text" href={`/privacy?lang=${lang}`}>{PRIVACY[lang].link}</a>
-                      {canSign && <button className="text" onClick={() => setScreen('sign')}>{text.signIn}</button>}
-                    </div>
-                  </>
-                )}
+                ) : notice ? <p className="lead">{text[notice]}</p> : !answered && <p className="lead">{text.intro(SESSION)}</p>}
               </>
             )}
             {screen === 'sign' && (
@@ -480,10 +451,18 @@ export function Game() {
             )}
             {error && <p className="error" role="alert">{text[error]}</p>}
           </section>
-          <Crowd people={people} scene={`${screen}-${inQuestion ? q.id : ''}-${screen === 'answers' ? view + row : ''}${screen === 'ask' ? turn : ''}`} loop={screen === 'ask' && !few}
+          <Crowd people={people} standing={screen === 'start'} scene={`${screen}-${inQuestion ? q.id : ''}-${screen === 'answers' ? view + row : ''}${screen === 'ask' ? turn : ''}`} loop={screen === 'ask' && !few}
             over={screen === 'show' && k >= 0 ? sceneOf(q).o[k].over : undefined} />
+          {screen === 'start' && ready && (
+            <StartTiles lang={lang} answered={answered} total={list.length} play={answered % SESSION ? text.carryOn : text.more(more)} busy={busy} signedIn={signedIn} canSign={canSign}
+              begin={() => begin(false)} result={showResults} change={() => begin(true)} sign={() => setScreen('sign')} leave={() => (signedIn ? leave(true) : setSheet('leave'))} />
+          )}
           {inQuestion && <p className="which">{text.number(whole.number)}</p>}
         </>
+      )}
+      {sheet && screen === 'start' && (
+        <Sheet view={sheet} lang={lang} busy={busy} hasAnswers={answered > 0} canSign={canSign}
+          show={setSheet} choose={choose} sign={() => { setSheet(null); setScreen('sign'); }} leave={leave} />
       )}
     </main>
   );

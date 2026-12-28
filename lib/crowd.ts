@@ -74,8 +74,9 @@ function crowd(look: (n: number, i: number, base: { colour: string; eye: string 
   });
 }
 
+/** Nobody wears ink here: they stand on an ink tile, and would melt into it. */
 export const idleCrowd = () =>
-  crowd((n) => (n === 0 ? { ...still(WHITE), colour: RED, move: 'hop', delay: 500, z: 2 } : {}));
+  crowd((n, i, { colour }) => (n === 0 ? { ...still(WHITE), colour: RED, move: 'hop', delay: 500, z: 2 } : colour === INK ? { colour: i % 2 ? '#e8590c' : BLUE } : {}));
 
 /**
  * With fewer than 100 people, one figure stands for one real person, always as large as in the crowd of 100. They stand

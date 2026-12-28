@@ -36,23 +36,29 @@ const Body = ({ hat, eyeL, eyeR }: { hat: number; eyeL: string; eyeR: string }) 
   </>
 );
 
-/** The crowd of 100. Changing `scene` restarts the movements while people keep their place and colour. */
-export function Crowd({ people, scene, loop, over }: { people: Person[]; scene: string; loop: boolean; over?: [name: string, move: string] }) {
+/** The crowd of 100. Changing `scene` restarts the movements while people keep their place and colour.
+ * `standing`: they fill the width, and only the whole lines that fit are seen, around you, with their feet on what is below. */
+export function Crowd({ people, scene, loop, over, standing = false }: { people: Person[]; scene: string; loop: boolean; standing?: boolean; over?: [name: string, move: string] }) {
   const box = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState<number | null>(null);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   useEffect(() => {
     const el = box.current!;
-    const fit = () => setScale(Math.min(el.clientWidth / 342, el.clientHeight / 400));
+    const fit = () => setSize({ w: el.clientWidth / 342, h: el.clientHeight });
     fit();
     const watch = new ResizeObserver(fit);
     watch.observe(el);
     return () => watch.disconnect();
   }, []);
+  const scale = size && (standing ? size.w : Math.min(size.w, size.h / 400));
+  // A line is 40 high, and the tallest hat reaches 5 above it.
+  const lines = standing && size ? Math.max(0, Math.min(10, Math.floor((size.h / size.w - 5) / 40))) : 10;
+  const first = Math.max(0, Math.min(10 - lines, 4 - Math.floor(lines / 2)));
+  const seen = (p: Person) => p.y >= first * 40 && p.y < (first + lines) * 40;
   return (
     <div className="crowd" ref={box} aria-hidden="true">
       <div className={loop ? 'hundred loop' : 'hundred'} style={{ transform: `translateX(-50%) scale(${scale ?? 1})`, visibility: scale ? undefined : 'hidden' }}>
         {people.map((p, i) => (
-          <div key={i} className="p" style={{ zIndex: p.z, color: p.colour, opacity: p.opacity, transform: `translate(${p.x}px, ${p.y}px) scale(${p.scale})` }}>
+          <div key={i} className="p" style={{ zIndex: p.z, color: p.colour, opacity: seen(p) ? p.opacity : 0, transform: `translate(${p.x}px, ${p.y + (10 - lines - first) * 40}px) scale(${p.scale})` }}>
             <div className="z foot" style={{ transform: `scale(${p.size})` }}>
               <div key={scene} className={`${p.move} foot`} style={{ animationDelay: `${p.delay}ms` }}>
                 <svg viewBox="0 0 32 40" width="33" height="41" fill="currentColor">
