@@ -106,7 +106,7 @@ export function AnswersPanel(p: {
   const without = p.rows.filter((r) => r.survey == null).length;
   const note = surveys
     ? !p.shown.length ? t.noSurveys : without ? t.withoutSurvey(without) : ''
-    : t.countedAll(Math.max(...p.rows.map((r) => r.total)));
+    : !p.rows.length ? t.whyHidden : t.countedAll(Math.max(...p.rows.map((r) => r.total)));
   return (
     <>
       <div className="tabs">

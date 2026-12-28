@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Db } from './db';
-import { MIN_ANSWERS, MIN_SHARED, shrink, singleOut } from './compare';
+import { MIN_ANSWERS, MIN_PERSONAL, MIN_SHARED, shrink, singleOut } from './compare';
 import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question, saysLittle } from './questions';
 import type { Answers, Me, Others, Results, Tally } from './types';
 
@@ -38,7 +38,7 @@ export async function ensurePlayer(db: Db, id: string | null): Promise<string> {
   return fresh;
 }
 
-/** Counts for each question. An open one is counted as your answer against all the others. */
+/** Counts for each question, held back while a personal one has few answers. An open one is counted as your answer against all the others. */
 export async function tallies(db: Db, ids: string[], mine: Answers): Promise<Record<string, Tally>> {
   const rows = await db.query(
     'select question_id, option_id, count(*)::int as n from answers where question_id = any($1) group by 1, 2',
@@ -51,7 +51,8 @@ export async function tallies(db: Db, ids: string[], mine: Answers): Promise<Rec
     const counts = isOpen(q)
       ? [count(mine[id]), own.reduce((n, r) => n + (r.n as number), 0) - count(mine[id])]
       : q.options.map((o) => count(o.id));
-    out[id] = { counts, total: counts.reduce((a, b) => a + b, 0) };
+    const total = counts.reduce((a, b) => a + b, 0);
+    out[id] = { counts: q.personal && total < MIN_PERSONAL ? [] : counts, total };
   }
   return out;
 }
@@ -95,10 +96,11 @@ export async function forget(db: Db, id: string | null) {
 export async function getResults(db: Db, id: string | null): Promise<Results | null> {
   const me = await getMe(db, id);
   if (!me) return null;
-  const mine = QUESTIONS.filter((q) => me.answers[q.id]);
-  if (!mine.length) return null;
-  const ids = mine.map((q) => q.id);
-  const all = await tallies(db, ids, me.answers);
+  const answered = QUESTIONS.filter((q) => me.answers[q.id]);
+  if (!answered.length) return null;
+  const all = await tallies(db, answered.map((q) => q.id), me.answers);
+  // Answers that are held back must not show through in the rank either.
+  const mine = answered.filter((q) => all[q.id].counts.length), ids = mine.map((q) => q.id);
 
   const rows = await db.query(
     `with mine as (
@@ -126,7 +128,7 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
   const sum = (k: string) => rows.reduce((n, r) => n + (r[k] as number), 0);
   const others = sum('n');
   const below = sum('below'), above = others - below - sum('same');
-  const ranked = below + above > 0 && ids.length >= MIN_ANSWERS;
+  const ranked = below + above > 0 && answered.length >= MIN_ANSWERS;
   const groups = rows.map((r) => ({ same: new Set(r.same_as_you as number[] | null), other: new Set(r.unlike_you as number[] | null), players: r.n as number }));
   const shares = mine.map((q) => all[q.id].counts[optionIndex(narrow(q, me.answers[q.id], 'en'), me.answers[q.id])]);
   const [{ n: number }] = await db.query(

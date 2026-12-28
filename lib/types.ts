@@ -4,7 +4,8 @@ export type Me = { answers: Answers; personalOk: boolean | null; signedIn: boole
 export type Way = 'google' | 'email';
 /** question id -> how many other players answered it. Never how they answered. */
 export type Others = Record<string, number>;
-/** How many players gave each answer to one question, in the question's own order. Includes you. */
+/** How many players gave each answer to one question, in the question's own order. Includes you.
+ * `counts` is empty while a personal question has too few answers to show them (MIN_PERSONAL). */
 export type Tally = { counts: number[]; total: number };
 export type Step = { question: string; left: number };
 export type Results = {

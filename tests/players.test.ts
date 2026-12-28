@@ -121,20 +121,43 @@ test('matches are counted player by player', async () => {
   ]);
 });
 
+test('the result of a personal question stays hidden until 20 players have answered it', async () => {
+  const personal = QUESTIONS.findIndex((q) => q.personal), { id, options } = QUESTIONS[personal];
+  const me = await add([...common.slice(0, personal), 1, ...common.slice(personal + 1)]);
+  for (let i = 0; i < 17; i++) await add(common);
+  expect((await saveAnswer(db, me, id, options[1].id)).tally).toEqual({ counts: [], total: 18 });
+  const hidden = (await getResults(db, me))!;
+  expect(hidden.tallies[id]).toEqual({ counts: [], total: 18 });
+  // You differ only in the hidden answer, so the rank must not give away that nobody shares it.
+  expect(hidden).toMatchObject({ players: 18, below: 0, above: 0, rank: null });
+  await add(common);
+  await add(common);
+  const shown = (await getResults(db, me))!;
+  expect(shown.tallies[id].counts.slice(0, 2)).toEqual([19, 1]);
+  expect(shown.below).toBe(19);
+});
+
+test('with only hidden answers there is still a result', async () => {
+  const personal = QUESTIONS.findIndex((q) => q.personal);
+  const me = await add(QUESTIONS.map((_, i) => (i === personal ? 0 : null)).slice(0, personal + 1));
+  expect(await getResults(db, me)).toMatchObject({ players: 1, rank: null, steps: [], cardSteps: [] });
+});
+
 test('questions that others have not reached do not set you apart', async () => {
   const me = await add([1, ...common.slice(1), 0, 0, 0, 0, 0]);
   await add(common);
-  await add([...common.slice(0, 19), 1]);
+  const late = QUESTIONS.slice(0, 20).findLastIndex((q) => !q.personal);
+  await add(common.map((_, i) => (i === late ? 1 : 0)));
   const before = (await getResults(db, me))!;
   expect(before).toMatchObject({ players: 3, below: 1, above: 0 });
   expect(before.steps.map((x) => x.question)).toEqual(['q001']);
-  // A twin who has only played six questions still matches you, and cannot be claimed on the card for the others.
-  await add([1, ...common.slice(1, 6)]);
+  // A twin who has not reached every question still matches you, and cannot be claimed on the card for the others.
+  await add([1, ...common.slice(1, late)]);
   const after = (await getResults(db, me))!;
   expect(after.steps.at(-1)!.left).toBe(1);
   expect(after.cardSteps.at(-1)!.left).toBe(1);
   // Once they answer another question differently, they do not.
-  await add([1, ...common.slice(1, 6), 1]);
+  await add([1, ...common.slice(1, late), 1]);
   expect((await getResults(db, me))!.steps.at(-1)!.left).toBe(1);
 });
 

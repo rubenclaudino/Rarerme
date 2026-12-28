@@ -110,13 +110,18 @@ function realCrowd(people: number, look: (n: number) => Look, place?: number[]):
  * answers on, one each `turn`: a real person acting one out would look like their answer. In the crowd of 100,
  * fourteen volunteers act them out. `others` is how many other people answered.
  */
+/** Someone whose answer is not known to you. */
+const passer = (n: number): Look => {
+  const colour = CLOTHES[n % 4], eye = n % 4 ? WHITE : INK;
+  return { colour, eyeL: eye, eyeR: eye };
+};
+
 export function askCrowd(q: Question, others: number, turn = 0): Person[] {
   const s = SCENES[q.id];
   if (others + 1 < MIN_PLAYERS)
     return realCrowd(others + 1, (n) => {
       if (n === 0) return { ...act(s.o[turn % s.o.length], Math.floor(turn / s.o.length), RED, WHITE, 0), size: 1, colour: RED, z: 3 };
-      const colour = CLOTHES[n % 4], eye = n % 4 ? WHITE : INK;
-      return { colour, eyeL: eye, eyeR: eye };
+      return passer(n);
     });
   return crowd((n, _i, { colour, eye }) => {
     if (n === 0 || n >= 15) return {};
@@ -135,6 +140,7 @@ const bystander = (s: Scene, k: number, n: number) => {
 
 export function showCrowd(q: Question, k: number, t: Tally): Person[] {
   const s = sceneOf(q);
+  if (!t.counts.length) return realCrowd(t.total, (n) => (n ? passer(n) : member(s.o[k], 0, 1)));
   if (t.total < MIN_PLAYERS) return realAnswers(s, k, t);
   if (s.split) return splitCrowd(s, k, toHundred(t.counts, k));
   const people = Math.max(1, Math.round((100 * t.counts[k]) / t.total));

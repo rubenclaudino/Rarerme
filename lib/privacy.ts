@@ -26,7 +26,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; back: strin
       {
         title: 'Personal questions',
         text: [
-          'Some questions can hint at your health, ethnicity or religion. We ask for your permission first, and without it we do not ask or store them. They are never put on your card.',
+          'Some questions can hint at your health, ethnicity or religion. We ask for your permission first, and without it we do not ask or store them. Their results stay hidden until 20 people have answered, and they are never put on your card.',
           'To change your mind, delete your answers and start again.',
         ],
       },
@@ -82,7 +82,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; back: strin
       {
         title: 'Perguntas pessoais',
         text: [
-          'Algumas perguntas podem dar pistas sobre sua saúde, etnia ou religião. Pedimos sua permissão antes e, sem ela, não perguntamos nem guardamos nada disso. Elas nunca aparecem no seu cartão.',
+          'Algumas perguntas podem dar pistas sobre sua saúde, etnia ou religião. Pedimos sua permissão antes e, sem ela, não perguntamos nem guardamos nada disso. O resultado delas só aparece depois de 20 respostas, e elas nunca aparecem no seu cartão.',
           'Para mudar de ideia, apague suas respostas e comece de novo.',
         ],
       },

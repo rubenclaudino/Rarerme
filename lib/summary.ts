@@ -9,7 +9,7 @@ export type View = 'players' | 'surveys';
 export function summary(answers: Answers, r: Results, lang: Lang = 'en'): Row[] {
   return QUESTIONS.flatMap((source) => {
     const t = r.tallies[source.id];
-    if (!answers[source.id] || !t) return [];
+    if (!answers[source.id] || !t?.counts.length) return [];
     const q = narrow(translate(source, lang), answers[source.id], lang);
     const k = optionIndex(q, answers[q.id]);
     const o = q.options[k];

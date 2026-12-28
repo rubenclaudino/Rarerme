@@ -4,6 +4,12 @@ import type { Step } from './types';
 export const MIN_PLAYERS = 100;
 export const MIN_ANSWERS = 10;
 
+/**
+ * The result of a personal question stays hidden until this many players have answered it. With fewer, a small group of
+ * friends could guess who gave which answer.
+ */
+export const MIN_PERSONAL = 20;
+
 /** Other players need this many answers to the same questions as you to be compared with you. */
 export const MIN_SHARED = 5;
 

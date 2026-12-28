@@ -1,5 +1,6 @@
 import { TEXT, percent, type Lang } from './i18n';
 import type { Question } from './questions';
+import { MIN_PERSONAL } from './compare';
 import type { Tally } from './types';
 
 /** One answer's result, counted from every player so far, you included. */
@@ -13,6 +14,10 @@ export type Reveal = {
 
 export function reveal(q: Question, k: number, t: Tally, lang: Lang = 'en'): Reveal {
   const text = TEXT[lang], me = q.options[k].me;
+  if (!t.counts.length) {
+    const more = MIN_PERSONAL - t.total;
+    return { pct: 50, big: String(more), line: text.untilShown(more, me), note: text.whyHidden };
+  }
   const count = t.counts[k];
   const pct = (100 * count) / t.total;
   const line =
