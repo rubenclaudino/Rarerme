@@ -2,9 +2,9 @@ import { MIN_PLAYERS } from './compare';
 import { act, sceneOf } from './crowd';
 import { escape, figureSvg } from './drawing';
 import { TEXT, percent, type Lang } from './i18n';
-import { portrait, portraitDefs, rosette } from './portrait';
+import { print } from './print';
 import type { Row } from './summary';
-import type { Answers, Results } from './types';
+import type { Results } from './types';
 
 /* The card at the end, as one SVG string. The same string is shown on screen and saved as a picture. */
 
@@ -44,7 +44,7 @@ export function headline(results: Results, lang: Lang): { title: string; line: s
   return { title: t.playerNumber(results.number), line: players === 1 ? t.amongFirst : t.among(players) };
 }
 
-export function cardSvg(p: { lang: Lang; answers: Answers; rows: Row[]; results: Results }, m: Measure): string {
+export function cardSvg(p: { lang: Lang; rows: Row[]; results: Results }, m: Measure): string {
   const t = TEXT[p.lang], { results } = p;
   const { title, line } = headline(results, p.lang);
   const text = (s: string, x: number, y: number, size: number, weight: number, extra = '') =>
@@ -54,7 +54,8 @@ export function cardSvg(p: { lang: Lang; answers: Answers; rows: Row[]; results:
   const under = fitText(line, 16, 600, 340, m);
   const badge = results.rank != null && results.rank >= 50 && results.players >= MIN_PLAYERS ? t.top(100 - results.rank) : t.edition(results.number);
 
-  const list = cardRows(p.rows, results).map((row, i) => {
+  const listed = cardRows(p.rows, results);
+  const list = listed.map((row, i) => {
     const y = 384 + i * 49;
     const figure = figureSvg(act(sceneOf(row.q).o[row.k], 0, '#c81e1e', '#ffffff', 0), '#c81e1e', row.q.options[row.k].label);
     const b = m.box(figure), scale = Math.min(36 / (b.width + 2), 36 / (b.height + 2));
@@ -73,15 +74,12 @@ export function cardSvg(p: { lang: Lang; answers: Answers; rows: Row[]; results:
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CARD.width} ${CARD.height}" font-family="'Baloo 2', 'Trebuchet MS', sans-serif">` +
-    `<defs>${portraitDefs(p.answers)}` +
-    '<radialGradient id="night" gradientUnits="userSpaceOnUse" cx="200" cy="140" r="230"><stop stop-color="#7d2a16"/><stop offset="1" stop-color="#260904"/></radialGradient>' +
+    '<defs><radialGradient id="night" gradientUnits="userSpaceOnUse" cx="200" cy="150" r="230"><stop stop-color="#7d2a16"/><stop offset="1" stop-color="#260904"/></radialGradient>' +
     '<linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".22" stop-color="#d9931a"/><stop offset=".45" stop-color="#ffe08a"/><stop offset=".7" stop-color="#b9720c"/><stop offset="1" stop-color="#ffe7a3"/></linearGradient>' +
     '<clipPath id="window"><path d="M7 296V35A28 28 0 0 1 35 7H365A28 28 0 0 1 393 35V296z"/></clipPath></defs>' +
     `<rect width="${CARD.width}" height="${CARD.height}" rx="34" fill="url(#foil)"/>` +
     '<rect x="6" y="6" width="388" height="528" rx="29" fill="#fff6dc"/>' +
-    `<g clip-path="url(#window)"><path d="M0 0H400V300H0z" fill="url(#night)"/>${rosette(p.answers)}` +
-    '<circle cx="200" cy="140" r="112" fill="url(#halo)"/><circle cx="200" cy="140" r="104.5" fill="none" stroke="#fff6d5" stroke-width="1.3"/>' +
-    `<g transform="translate(-7.2 -2) scale(1.036)">${portrait(p.answers)}</g></g>` +
+    `<g clip-path="url(#window)"><path d="M0 0H400V300H0z" fill="url(#night)"/>${print(p.rows, listed)}</g>` +
     '<path d="M7 296H393" stroke="url(#foil)" stroke-width="5"/>' +
     text('RarerMe', 26, 40, 21, 800, 'fill="#fff6dc" letter-spacing="-.4"') +
     text(badge, 374, 39, 17, 700, `${end} fill="#ffd56a"`) +

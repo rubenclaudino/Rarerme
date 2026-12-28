@@ -284,7 +284,7 @@ export function Game() {
       </header>
 
       {screen === 'share' ? (
-        <CardPanel lang={lang} rows={rows} results={results!} answers={answers}>
+        <CardPanel lang={lang} rows={rows} results={results!}>
           {left > 0 && <button className="text" onClick={() => begin(false)}>{text.more(left)}</button>}
         </CardPanel>
       ) : (

@@ -75,7 +75,7 @@ for (const voice of ['vib', 'mar', 'piz', 'hrp', 'glk']) for (const s of samples
 note('bas', 36, 'interface');
 // A typed favourite number has its own shirt and sound (lib/numbers.ts).
 parts.add('shirtN');
-for (const s of ['tockHi', 'whoosh', 'popS']) used.add(s);
+for (const s of ['tockHi', 'faller', 'popS']) used.add(s);
 
 if (errors.length) {
   console.error(errors.join('\n'));

@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { CARD, cardSvg, headline, type Box, type Measure } from '@/lib/card';
 import { TEXT, type Lang } from '@/lib/i18n';
 import type { Row } from '@/lib/summary';
-import type { Answers, Results } from '@/lib/types';
+import type { Results } from '@/lib/types';
 
 const FONT = "'Baloo 2', 'Trebuchet MS', sans-serif";
 const boxes = new Map<string, Box>();
@@ -87,7 +87,7 @@ async function picture(svg: string): Promise<File> {
   }
 }
 
-export function CardPanel({ lang, rows, results, answers, children }: { lang: Lang; rows: Row[]; results: Results; answers: Answers; children: ReactNode }) {
+export function CardPanel({ lang, rows, results, children }: { lang: Lang; rows: Row[]; results: Results; children: ReactNode }) {
   const t = TEXT[lang];
   const [svg, setSvg] = useState('');
   const [file, setFile] = useState<File | null>(null);
@@ -100,7 +100,7 @@ export function CardPanel({ lang, rows, results, answers, children }: { lang: La
     (async () => {
       await Promise.allSettled([600, 700, 800].map((w) => document.fonts.load(`${w} 20px 'Baloo 2'`)));
       if (left) return;
-      const drawn = cardSvg({ lang, answers, rows, results }, measure());
+      const drawn = cardSvg({ lang, rows, results }, measure());
       setSvg(drawn);
       const made = await picture(drawn);
       if (!left) setFile(made);
@@ -111,7 +111,7 @@ export function CardPanel({ lang, rows, results, answers, children }: { lang: La
     return () => {
       left = true;
     };
-  }, [lang, answers, rows, results]);
+  }, [lang, rows, results]);
 
   const canShare = !!file && !!navigator.canShare?.({ files: [file] });
   function save() {

@@ -43,7 +43,7 @@ export function numberSound(id: string): { len: number; level: number; ev: Sound
   const chars = [...id], gap = Math.min(0.17, 1.2 / chars.length);
   const ev = chars.flatMap((c, i) => {
     const at = 0.08 + i * gap, p = -0.5 + (chars.length > 1 ? i / (chars.length - 1) : 0.5);
-    if (c === '-') return [hit('whoosh', at, 0.2, { d: 0.2 })];
+    if (c === '-') return [hit('faller', at, 0.2, { d: 0.2 })];
     if (c === '.') return [hit('popS', at, 0.34)];
     return [mar(c === '0' ? 48 : 58 + SCALE[+c], at, 0.25, p), hit('tockHi', at, 0.18, { r: c === '0' ? 0.8 : 1 + +c * 0.03 })];
   });

@@ -58,7 +58,7 @@ export class Sound {
   }
   prepare(question: string) {
     const s = SOUNDS[question];
-    if (question === 'q044') this.fetch(['whoosh', 'popS', 'tockHi', ...(pitches.get('mar') ?? []).map((p) => `mar${p}`)]);
+    if (question === 'q044') this.fetch(['faller', 'popS', 'tockHi', ...(pitches.get('mar') ?? []).map((p) => `mar${p}`)]);
     this.fetch([...s.ask, ...s.tap, ...s.end, ...s.show.flatMap((x) => x.ev)].map(sampleOf));
   }
   prepareResults(questions: string[]) {

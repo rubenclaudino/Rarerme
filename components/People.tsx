@@ -3,8 +3,8 @@ import { memo, useEffect, useRef, useState } from 'react';
 import drawings from '@/content/drawings.json';
 import { TYPED, type Figure, type Person, type Prop } from '@/lib/crowd';
 import { PARTS, typedShirt } from '@/lib/drawing';
-import { portrait, portraitDefs } from '@/lib/portrait';
-import type { Answers } from '@/lib/types';
+import { print } from '@/lib/print';
+import type { Row } from '@/lib/summary';
 
 const OVER = drawings.over as Record<string, string>;
 const SPRITE =
@@ -106,12 +106,11 @@ export function Hero({ figure, sun, ruler }: { figure: Figure; sun: boolean; rul
   );
 }
 
-/** Your portrait as a small medal. */
-export function Medal({ answers }: { answers: Answers }) {
+/** Your print as a small medal. */
+export function Medal({ rows }: { rows: Row[] }) {
   return (
-    <svg className="medal" viewBox="84 24 232 232" aria-hidden="true" dangerouslySetInnerHTML={{
-      __html: `<defs>${portraitDefs(answers)}<clipPath id="medal"><circle cx="200" cy="140" r="108"/></clipPath></defs>` +
-        `<circle cx="200" cy="140" r="115" fill="#3b1604"/><circle cx="200" cy="140" r="108" fill="url(#halo)"/><g clip-path="url(#medal)">${portrait(answers)}</g>`,
+    <svg className="medal" viewBox="50 1 300 300" aria-hidden="true" dangerouslySetInnerHTML={{
+      __html: `<circle cx="200" cy="151" r="150" fill="#3b1604"/><circle cx="200" cy="151" r="142" fill="none" stroke="#f3b63a" stroke-width="3"/>${print(rows, rows.filter((r) => !r.q.personal).slice(0, 3))}`,
     }} />
   );
 }

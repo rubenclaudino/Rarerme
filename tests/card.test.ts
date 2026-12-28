@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { cardRows, cardSvg, headline, type Measure } from '@/lib/card';
+import { print } from '@/lib/print';
 import { QUESTIONS } from '@/lib/questions';
 import { summary } from '@/lib/summary';
 import type { Answers, Results } from '@/lib/types';
@@ -30,8 +31,19 @@ test('the headline claims only what was counted', () => {
 
 test('the card is one safe picture in both languages', () => {
   for (const lang of ['en', 'pt'] as const) {
-    const a = answers(1), svg = cardSvg({ lang, answers: a, rows: summary(a, results(a), lang), results: results(a) }, m);
+    const a = answers(1), svg = cardSvg({ lang, rows: summary(a, results(a), lang), results: results(a) }, m);
     expect(svg).not.toMatch(/undefined|NaN|<42/);
     expect(svg).not.toContain('href=');
   }
+});
+
+test('the print has a ridge for every question that is not personal, and differs when one answer does', () => {
+  const draw = (a: Answers) => { const r = results(a), rows = summary(a, r); return print(rows, cardRows(rows, r)); };
+  const a = answers(1), svg = draw(a), open = QUESTIONS.filter((q) => !q.personal), personal = QUESTIONS.find((q) => q.personal)!;
+  expect(svg.match(/<path/g)).toHaveLength(open.length);
+  expect(svg.match(/#ff5038/g)).toHaveLength(3);
+  expect(draw(a)).toBe(svg);
+  expect(draw({ ...a, [open[0].id]: open[0].options[0].id })).not.toBe(svg);
+  expect(draw({ ...a, [personal.id]: personal.options[0].id })).toBe(svg);
+  expect(draw({ q001: 'left' })).not.toMatch(/undefined|NaN/);
 });
