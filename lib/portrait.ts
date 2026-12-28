@@ -119,7 +119,7 @@ function hair(texture: string, length: string): { back: string; front: string } 
   const back = `${poly(edge).slice(0, -1)}Q${f(right[0] - 14)} ${f(end + 9)} ${f(right[0] - 30)} ${f(end + 5)}L${f(left[0] + 30)} ${f(end + 5)}Q${f(left[0] + 14)} ${f(end + 9)} ${f(left[0])} ${f(end)}Z`;
   const strands = end > 150
     ? [-1, 1].flatMap((s) => [0, 1, 2].map((i) => {
-        const x = CX + s * (49 + i * 3 - (i === 0 ? 2 : 0)), bend = wavy ? 5 : 1.5;
+        const x = CX + s * (52 - i * 4), bend = wavy ? 5 : 1.5;
         return `<path d="M${f(x)} ${f(128 + i * 6)}q${bend * s} ${f((end - 135) / 4)} 0 ${f((end - 135) / 2)}t${s * 3} ${f((end - 145) / 2)}"/>`;
       })).join('')
     : '';
@@ -172,7 +172,8 @@ export function portrait(answers: Answers): string {
   return (
     h.back +
     // neck, then the jumper with its collar and folds
-    '<path d="M181 172h38v34q-19 14 -38 0z" fill="url(#neck)"/>' +
+    '<ellipse cx="200" cy="207" rx="27" ry="9" fill="url(#wear)"/><ellipse cx="200" cy="208" rx="26" ry="10" fill="#000" opacity=".35"/>' +
+    '<path d="M181 172h38v38q-19 12 -38 0z" fill="url(#neck)"/>' +
     '<path d="M96 300C98 246 122 222 176 208q24 14 48 0C278 222 302 246 304 300z" fill="url(#wear)"/>' +
     '<path d="M173 206q27 19 54 0l4 9q-31 21 -62 0z" fill="url(#wear)" stroke="#000" stroke-opacity=".18" stroke-width="1.4"/>' +
     '<path d="M133 300q-2 -24 6 -40M267 300q2 -24 -6 -40" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2.4" stroke-linecap="round"/>' +
