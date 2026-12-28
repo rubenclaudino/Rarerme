@@ -62,4 +62,6 @@ export function narrow(q: Question, id: string, lang: Lang): Question {
 }
 /** The buttons under the number box, such as not having one. */
 export const besideNumber = (q: Question) => q.options.filter((o) => o.id !== UNKNOWN_NUMBER && toNumber(o.id) == null);
+/** Answers that say little about you, such as "Not sure" or "Something else". Between equally rare ones, the others go first. */
+export const saysLittle = (option: string) => /^(not_sure|other|another_.*|some(thing|where)_else|it_varies|no_fixed_time|no_preference|none_of_these|i_don_t_(care|want_to_know))$/.test(option);
 export const optionIndex = (q: Question, id: string) => q.options.findIndex((o) => o.id === id);

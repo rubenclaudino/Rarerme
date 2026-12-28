@@ -63,5 +63,6 @@ test('the crowd shrinks in stages, and ends as small as three answers can make i
   const steps = shrink(others, ['a', 'b', 'd', 'p'], [true, true, true, false]);
   expect(steps).toEqual([{ question: 'a', left: 25 }, { question: 'b', left: 5 }, { question: 'd', left: 0 }]);
   expect(shrink([], ['a'], [true])).toEqual([]);
+  expect(shrink([{ same: new Set(), players: 4 }], ['a', 'b'], [true, true], [true, false])).toEqual([{ question: 'b', left: 0 }]);
   expect(shrink([{ same: new Set([0]), players: 4 }], ['a'], [true])).toEqual([]);
 });

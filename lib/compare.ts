@@ -44,7 +44,7 @@ export function singleOut(others: Group[], ids: string[], shares: number[]): Ste
  * At most three of your answers that shrink the crowd to you in stages, for the card. The fewest possible would
  * often go from everyone to nobody in one step. Every step leaves fewer players, and is counted, never estimated.
  */
-export function shrink(others: Group[], ids: string[], allowed: boolean[]): Step[] {
+export function shrink(others: Group[], ids: string[], allowed: boolean[], dull: boolean[] = []): Step[] {
   const all = size(others);
   type Kept = { i: number; left: Group[]; n: number };
   const after = (from: Group[], used: number[]): Kept[] => {
@@ -55,8 +55,8 @@ export function shrink(others: Group[], ids: string[], allowed: boolean[]): Step
       .filter((k) => k.n < now);
   };
   const like = ids.map((_, i) => size(others.filter((g) => g.same.has(i))));
-  /** Of answers that leave equally few, the rarest is the most telling. */
-  const smallest = (list: Kept[]) => list.reduce<Kept | null>((a, b) => (!a || b.n < a.n || (b.n === a.n && like[b.i] < like[a.i]) ? b : a), null);
+  /** Of answers that leave equally few, the rarest is the most telling. `dull` answers lose a tie. */
+  const smallest = (list: Kept[]) => list.reduce<Kept | null>((a, b) => (!a || (b.n - a.n || like[b.i] - like[a.i] || +!!dull[b.i] - +!!dull[a.i]) < 0 ? b : a), null);
   const near = (list: Kept[], goal: number) =>
     list.filter((k) => k.n > 0).sort((a, b) => Math.abs(Math.log(a.n / goal)) - Math.abs(Math.log(b.n / goal))).slice(0, 5);
   const steps = (path: Kept[]) => path.map((k) => ({ question: ids[k.i], left: k.n }));

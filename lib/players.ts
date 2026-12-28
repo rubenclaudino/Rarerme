@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Db } from './db';
 import { MIN_ANSWERS, shrink, singleOut } from './compare';
-import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question } from './questions';
+import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question, saysLittle } from './questions';
 import type { Answers, Me, Results, Tally } from './types';
 
 /** Something the player's request got wrong, as opposed to a failure on our side. */
@@ -127,7 +127,7 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
     below,
     above,
     steps: singleOut(groups, ids, shares),
-    cardSteps: shrink(groups, ids, mine.map((q) => !q.personal)),
+    cardSteps: shrink(groups, ids, mine.map((q) => !q.personal), mine.map((q) => saysLittle(me.answers[q.id]))),
     tallies: all,
   };
 }
