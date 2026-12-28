@@ -33,8 +33,6 @@ h1 { font-size: 34px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px
 .dark { background: var(--ink); color: var(--cream); }
 .dark:focus-visible { outline-color: var(--ink); }
 .light { background: var(--cream); }
-.pair { display: flex; flex-direction: row-reverse; gap: 10px; }
-.pair .dark { flex: 1; }
 a.light { color: inherit; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 12px; }
 a.light:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 a.text { color: inherit; display: flex; align-items: center; }
@@ -68,8 +66,28 @@ a.text { color: inherit; display: flex; align-items: center; }
 .big.mid { font-size: 70px; }
 .big.small { font-size: 50px; }
 .say { font-size: 25px; line-height: 1.15; font-weight: 800; text-wrap: balance; }
-.corner { position: absolute; right: 8px; top: 17px; width: 94px; height: 118px; color: var(--red); pointer-events: none; }
-.corner.low { right: 12px; top: 44px; }
+/* The result takes the place of the answers, on the same screen. */
+.reveal { position: relative; flex: 1; display: flex; flex-direction: column; gap: 4px; margin-top: -4px; animation: swap .25s ease-out both; }
+.reveal .result:focus { outline: none; }
+.reveal .big { height: 88px; line-height: 92px; font-size: 96px; }
+.reveal .big.four { font-size: 86px; }
+.reveal .big.mid { font-size: 66px; }
+.reveal .big.small { font-size: 46px; }
+.reveal .say { font-size: 22px; }
+/* The words stay readable where a drawing reaches them. */
+.reveal .say, .panel h1 { position: relative; z-index: 1; }
+.stage[data-screen='show'] .crowd { min-height: 110px; }
+.cue { margin: auto 0 0; padding: 4px 0 0; line-height: 20px; background: none; font-size: 16px; font-weight: 700; }
+.cue .mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .cue .mouse { display: inline; } .cue .touch { display: none; } }
+body:has([data-screen='show']) { cursor: pointer; min-height: 100dvh; }
+@keyframes swap { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
+.corner { position: absolute; right: 8px; top: 8px; width: 94px; height: 118px; color: var(--red); pointer-events: none; transform: scale(.74); transform-origin: 100% 100%; margin-top: -38px; }
+.reveal .note { margin-top: 4px; }
+/* Tapping quickly must not select words. */
+.stage[data-screen='ask'], .stage[data-screen='show'] { user-select: none; -webkit-user-select: none; }
+.stage input { user-select: text; -webkit-user-select: text; }
 .match { display: block; height: 58px; font-size: 60px; line-height: 60px; font-weight: 800; letter-spacing: -.03em; color: var(--red); white-space: nowrap; }
 .matchsay { display: block; padding-bottom: 6px; font-size: 20px; line-height: 1.25; font-weight: 800; }
 .line { display: flex; justify-content: space-between; gap: 12px; font-size: 17px; line-height: 24px; font-weight: 700; }
@@ -118,7 +136,7 @@ body:has([data-screen='share']) { background: radial-gradient(120% 80% at 50% 35
 
 .crowd { position: relative; flex: 1; min-height: 150px; margin-top: 16px; }
 /* The question's own number, the same for everyone. */
-.which { flex: none; margin: 8px 0 -10px; text-align: center; font-size: 16px; line-height: 20px; font-weight: 700; }
+.which { position: relative; z-index: 5; flex: none; margin: 12px 0 -10px; text-align: center; font-size: 16px; line-height: 20px; font-weight: 700; }
 .hundred { position: absolute; left: 50%; bottom: 0; width: 342px; height: 400px; transform-origin: 50% 100%; }
 .p { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 /* One large picture across the whole crowd, such as rain clouds. */
@@ -141,4 +159,8 @@ body:has([data-screen='share']) { background: radial-gradient(120% 80% at 50% 35
   .big.four { font-size: 80px; }
   .big.mid { font-size: 60px; }
   .big.small { font-size: 44px; }
+  .reveal .big { font-size: 88px; }
+  .reveal .big.four { font-size: 76px; }
+  .reveal .big.mid { font-size: 58px; }
+  .reveal .big.small { font-size: 42px; }
 }

@@ -83,10 +83,11 @@ export const idleCrowd = () =>
  */
 function realCrowd(people: number, look: (n: number) => Look, place?: number[]): Person[] {
   const looks = Array.from({ length: people }, (_, n) => look(n));
-  const height = 47 * Math.max(1, ...looks.map((l) => l.size ?? 1));
+  const size = Math.max(1, ...looks.map((l) => l.size ?? 1)), height = 47 * size;
+  const below = 6 * size; // some drawings, such as shoes, reach under the feet
   let best = { scale: 0, per: 1 };
   for (let per = 1; per <= people; per++) {
-    const scale = Math.min(342 / (per * 36), 400 / (Math.ceil(people / per) * height), 5);
+    const scale = Math.min(342 / (per * 36), 400 / (Math.ceil(people / per) * height + below), 5);
     if (scale >= best.scale) best = { scale, per };
   }
   const { scale } = best, lines = Math.ceil(people / best.per);
@@ -94,7 +95,7 @@ function realCrowd(people: number, look: (n: number) => Look, place?: number[]):
   const spots = Array.from({ length: lines }, (_, line) => {
     const inLine = Math.floor(((line + 1) * people) / lines) - Math.floor((line * people) / lines);
     return Array.from({ length: inLine }, (_, j) => ({
-      x: 171 + (j - inLine / 2) * 36 * scale + 1.5 * scale, y: 400 - (lines - 1 - line) * height * scale - 42 * scale,
+      x: 171 + (j - inLine / 2) * 36 * scale + 1.5 * scale, y: 400 - below * scale - (lines - 1 - line) * height * scale - 41 * scale,
     }));
   });
   const you = spots[Math.floor((lines - 1) / 2)], centre = you[Math.floor((you.length - 1) / 2)];

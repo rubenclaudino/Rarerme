@@ -64,7 +64,13 @@ export function Game() {
   const [confirm, setConfirm] = useState(false);
   const soundRef = useRef<Sound>(null);
   const sound = () => (soundRef.current ??= new Sound());
-  const heading = useRef<HTMLHeadingElement>(null);
+  const heading = useRef<HTMLHeadingElement & HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  /** How tall the question was, so that nothing moves when its result takes the place of the answers. */
+  const [hold, setHold] = useState(0);
+  /** When the current question or result appeared. A double tap must not reach what comes after it. */
+  const since = useRef(0);
+  const settled = (ms: number) => performance.now() - since.current > ms;
 
   const list = useMemo(() => (personalOk === false ? PLAY.filter((q) => !q.personal) : PLAY), [personalOk]);
   const text = TEXT[lang];
@@ -117,8 +123,9 @@ export function Game() {
     const from = screen === 'start' ? Math.max(0, open(answers, skipped)) : i;
     list.slice(from, from + 2).forEach((x) => sound().prepare(x.id));
   }, [i, screen === 'start', list, ready]);
-  // Keyboard and screen reader users land on each new question.
+  // Keyboard and screen reader users land on each new question, and on its result.
   useEffect(() => {
+    since.current = performance.now();
     if (screen !== 'start') heading.current?.focus({ preventScroll: true });
   }, [screen, i]);
 
@@ -175,12 +182,13 @@ export function Game() {
     setScreen('start');
   }
   const pick = (option: string) =>
-    attempt(async () => {
+    settled(400) && attempt(async () => {
       const mine = narrow(q, option, lang), k = optionIndex(mine, option), like = mine.scenes?.[k] ?? k;
       setPressed(k);
       sound().tap(q.id, like);
       const t = await api.answer(q.id, option);
       setAnswers((a) => ({ ...a, [q.id]: option }));
+      setHold(panel.current?.offsetHeight ?? 0);
       setTally(t);
       setOthers((o) => ({ ...o, [q.id]: t.total - 1 }));
       setScreen('show');
@@ -192,6 +200,7 @@ export function Game() {
     void pick(n);
   }
   function skip() {
+    if (!settled(400)) return;
     const next = answers[q.id] ? skipped : [...new Set([...skipped, q.id])];
     saved.set(SKIPPED, next.join(','));
     setSkipped(next);
@@ -316,6 +325,24 @@ export function Game() {
   }
   const next = left > 0 ? { label: text.more(more), go: playOn } : null;
   const inQuestion = screen === 'ask' || screen === 'show';
+  const onward = () => void (settled(600) && !busy && advance());
+  // While a result shows, a tap or click anywhere moves on, and so do Enter, space and the right arrow. Buttons keep their own job.
+  useEffect(() => {
+    if (screen !== 'show') return;
+    const onButton = (e: Event) => e.target instanceof Element && !!e.target.closest('button, a, input');
+    const click = (e: MouseEvent) => void (onButton(e) || onward());
+    const key = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !['Enter', ' ', 'ArrowRight'].includes(e.key) || (onButton(e) && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      onward();
+    };
+    document.addEventListener('click', click);
+    document.addEventListener('keydown', key);
+    return () => {
+      document.removeEventListener('click', click);
+      document.removeEventListener('keydown', key);
+    };
+  });
 
   return (
     <main className="stage" data-screen={screen}>
@@ -334,6 +361,7 @@ export function Game() {
           </span>}
         </div>
         <div className="tools">
+          {screen === 'show' && !last && answered >= MIN_ANSWERS && <button className="text" onClick={showResults} disabled={busy}>{text.myResult}</button>}
           {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>{text.skip}</button>}
           {['rank', 'wait', 'match', 'answers', 'share'].includes(screen) && <button className="text" onClick={() => setScreen('start')}>{text.back}</button>}
           {screen === 'start' && (
@@ -350,7 +378,7 @@ export function Game() {
         </CardPanel>
       ) : (
         <>
-          <section className="panel">
+          <section className="panel" ref={panel} style={screen === 'show' ? { minHeight: hold } : undefined}>
           {screen === 'start' && (
               <>
                 <h1 className="title">{text.how}</h1>
@@ -403,11 +431,26 @@ export function Game() {
                 <button className="light" onClick={() => consent(false)} disabled={busy}>{text.personalNo}</button>
               </>
             )}
-            {screen === 'ask' && (
+            {inQuestion && (
               <>
-                <h1 ref={heading} tabIndex={-1}>{q.text}</h1>
-                <p className="note who">{before === 0 ? text.firstToAnswer : few ? text.andOthers(before) : text.haveAnswered(before)}</p>
-                {isOpen(q) ? (
+                <h1 ref={screen === 'ask' ? heading : undefined} tabIndex={-1}>{q.text}</h1>
+                <p className="note who">
+                  {r && tally?.counts.length ? r.note : before === 0 ? text.firstToAnswer : few ? text.andOthers(before) : text.haveAnswered(before)}
+                </p>
+                {r ? (
+                  <div key={q.id} className="reveal">
+                    <Hero figure={act(sceneOf(q).o[k], k, RED, '#ffffff', 150)} sun={!!sceneOf(q).sun} ruler={!!sceneOf(q).ruler} />
+                    <div ref={heading} tabIndex={-1} className="result">
+                      <BigNumber lang={lang} text={r.big} />
+                      <span className="say">{r.line}</span>
+                    </div>
+                    {!tally?.counts.length && <p className="note">{r.note}</p>}
+                    <button className="cue" onClick={onward}>
+                      <span className="touch">{last ? text.tapResult : text.tapNext}</span>
+                      <span className="mouse">{last ? text.clickResult : text.clickNext}</span>
+                    </button>
+                  </div>
+                ) : isOpen(q) ? (
                   <form className="number" onSubmit={(e) => { e.preventDefault(); pickNumber(); }}>
                     <input inputMode="decimal" autoComplete="off" maxLength={14} aria-label={text.numberLabel} placeholder={text.numberHint}
                       value={number} onChange={(e) => { setNumber(e.target.value); setError(''); }} />
@@ -421,20 +464,6 @@ export function Game() {
                     ))}
                   </div>
                 )}
-              </>
-            )}
-            {screen === 'show' && r && (
-              <>
-                <Hero key={q.id} figure={act(sceneOf(q).o[k], k, RED, '#ffffff', 150)} sun={!!sceneOf(q).sun} ruler={!!sceneOf(q).ruler} />
-                <h1 ref={heading} tabIndex={-1} className="result">
-                  <BigNumber key={q.id} lang={lang} text={r.big} />
-                  <span className="say">{r.line}</span>
-                </h1>
-                <p className="note">{r.note}</p>
-                <div className="pair push">
-                  <button className="dark" onClick={() => advance()}>{last ? text.seeResult : text.next}</button>
-                  {!last && answered >= MIN_ANSWERS && <button className="light" onClick={showResults} disabled={busy}>{text.myResult}</button>}
-                </div>
               </>
             )}
             {screen === 'rank' && results && <RankPanel lang={lang} results={results} rarest={leading} play={next} toCard={showCard} next={showMatches} />}
