@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
-import { RED, askCrowd, showCrowd } from '@/lib/crowd';
+import { RED, askCrowd, matchCrowd, rankCrowd, shareCrowd, showCrowd } from '@/lib/crowd';
 import { QUESTIONS, narrow } from '@/lib/questions';
+import type { Results } from '@/lib/types';
 
 const FEW = 12, MANY = 400;
 
@@ -26,4 +27,22 @@ test('a typed number is drawn on your shirt', () => {
   expect(people.filter((p) => p.props[0]?.id === 'typed')).toHaveLength(25);
   const known = showCrowd(narrow(QUESTIONS.find((x) => x.id === 'q044')!, '7', 'en'), 0, { counts: [1, 3], total: 4 });
   expect(known.filter((p) => p.props[0]?.id === 'nu7')).toHaveLength(25);
+});
+
+test('with fewer than 100 players, one person stands for one player', () => {
+  const q = QUESTIONS[0], blue = '#1f43c4';
+  for (let players = 2; players < 100; players++) {
+    const row = { q, k: 0, me: '', count: Math.ceil(players / 3), total: players, pct: 33, survey: null };
+    const results = { players, steps: [{ question: q.id, left: 1 }] } as unknown as Results;
+    for (const [people, lit] of [[shareCrowd(row), row.count - 1], [matchCrowd(results, 0), players - 1], [matchCrowd(results, 1), 1]] as const) {
+      expect(people).toHaveLength(players);
+      expect(people.filter((p) => p.colour === RED)).toHaveLength(1);
+      expect(people.filter((p) => p.colour === blue)).toHaveLength(lit);
+      expect(people.every((p) => p.x >= -0.1 && p.x + 33 * p.scale <= 342.1 && p.y >= 0 && p.y + 41 * p.scale <= 400.1)).toBe(true);
+    }
+  }
+});
+
+test('the line-up lights exactly the share in the headline', () => {
+  for (let r = 1; r < 100; r++) expect(rankCrowd(r).filter((p) => p.colour === '#1f43c4')).toHaveLength(r >= 50 ? r : 100 - r);
 });

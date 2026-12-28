@@ -15,9 +15,12 @@ export function typedShirt(n: string): string {
   return PARTS.shirtN.replace(/\{\{ (\w+) \}\}/g, (_, k) => String(values[k]));
 }
 
+/** Tattoos take the colour of the eyes, because white ink cannot be seen on a white person. */
+const drawn = (id: string, { eyeL }: Figure) => (id.startsWith('ink') ? PARTS[id].replaceAll('#ffffff', eyeL) : (PARTS[id] ?? ''));
+
 /** One person with their drawings as plain SVG, for pictures that must stand on their own. */
 export function figureSvg(figure: Figure, colour: string, typed: string): string {
-  const props = figure.props.map((p) => `<g color="${p.colour}" opacity="${p.opacity}">${p.id === TYPED ? typedShirt(typed) : (PARTS[p.id] ?? '')}</g>`);
+  const props = figure.props.map((p) => `<g color="${p.colour}" opacity="${p.opacity}">${p.id === TYPED ? typedShirt(typed) : drawn(p.id, figure)}</g>`);
   return (
     `<g fill="${colour}" color="${colour}">${BODY}<circle cx="13" cy="10" r="1.4" fill="${figure.eyeL}"/><circle cx="19" cy="10" r="1.4" fill="${figure.eyeR}"/>` +
     `<g fill="currentColor">${props.join('')}</g></g>`

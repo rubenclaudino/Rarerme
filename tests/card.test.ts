@@ -27,7 +27,7 @@ test('the last words claim only what was counted', () => {
     return headline(stages(summary(a, r, lang), r, lang), r, lang);
   };
   expect(end({ cardSteps: [step('q001', 0)] })).toEqual({ title: 'Only me', line: 'Left-handed' });
-  expect(end({ cardSteps: [step('q001', 3), step('q036', 2)] })).toEqual({ title: '2 like me', line: 'Reaches for milk chocolate' });
+  expect(end({ cardSteps: [step('q001', 3), step('q036', 2)] })).toEqual({ title: '3 of us', line: 'Reaches for milk chocolate' });
   expect(end({}).title).toBe('Player 5');
   expect(end({ players: 1, number: 1 }, 'pt').title).toBe('Jogador 1');
 });

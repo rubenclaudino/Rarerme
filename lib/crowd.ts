@@ -1,5 +1,5 @@
 import scenesJson from '@/content/scenes.json';
-import { toHundred } from './compare';
+import { MIN_PLAYERS, toHundred } from './compare';
 import type { Question } from './questions';
 import type { Row, View } from './summary';
 import type { Results, Tally } from './types';
@@ -135,28 +135,54 @@ function splitCrowd(s: Scene, k: number, sizes: number[]): Person[] {
   });
 }
 
+/** Smaller than their place, so that a hat does not run into the person above in the same colour. */
+const roomy = (slot: number) => ({ scale: 0.88, x: (slot % 10) * 34.2 + 2, y: Math.floor(slot / 10) * 40 + 5 });
+
 /** The line-up runs from the most typical at the bottom left to the rarest at the top right. You walk to your place. */
 export function rankCrowd(r: number): Person[] {
-  const at = 99 - (Math.floor(r / 10) * 10 + (9 - (r % 10)));
+  const place = r >= 50 ? r : r - 1; // the blue people are exactly the share in the headline
+  const at = 99 - (Math.floor(place / 10) * 10 + (9 - (place % 10)));
   const height = (slot: number) => (9 - Math.floor(slot / 10)) * 10 + (slot % 10);
   return crowd((n, i) => {
-    if (n === 0) return { ...still(WHITE), slot: at, colour: RED, move: 'hop', delay: 900, z: 3 };
-    const slot = i === at ? YOU : i;
-    const h = height(slot);
-    if (!(r >= 50 ? h < r : h > r)) return { ...still(GROUND), slot, colour: GOLD };
-    return { ...still(WHITE), slot, colour: BLUE, move: 'hop', delay: 700 + (r >= 50 ? h : 99 - h) * 9 };
+    if (n === 0) return { ...still(WHITE), ...roomy(at), colour: RED, move: 'hop', delay: 900, z: 3 };
+    const slot = i === at ? YOU : i, h = height(slot);
+    if (!(r >= 50 ? h < place : h > place)) return { ...still(GROUND), ...roomy(slot), colour: GOLD };
+    return { ...still(WHITE), ...roomy(slot), colour: BLUE, move: 'hop', delay: 700 + (r >= 50 ? h : 99 - h) * 9 };
   });
 }
 
+/** With fewer than 100 players, one person stands for one player, as large as fits. You are in the middle. */
+function realCrowd(players: number, look: (n: number) => Look): Person[] {
+  let best = { scale: 0, per: 1 };
+  for (let per = 1; per <= players; per++) {
+    const scale = Math.min(342 / (per * 36), 400 / (Math.ceil(players / per) * 47), 3.4);
+    if (scale > best.scale) best = { scale, per };
+  }
+  const { scale, per } = best, lines = Math.ceil(players / per), middle = Math.floor((lines - 1) / 2) * per + Math.floor((Math.min(per, players) - 1) / 2);
+  return Array.from({ length: players }, (_, i) => {
+    const line = Math.floor(i / per), inLine = line === lines - 1 ? players - per * line : per;
+    const n = i === middle ? 0 : i < middle ? i + 1 : i;
+    return {
+      ...still(WHITE), scale, hat: n === 0 ? 0 : (i * 5 + 1) % 8, delay: 0, z: 1, opacity: 1, colour: BLUE,
+      x: 171 + ((i % per) - inLine / 2) * 36 * scale + 1.5 * scale, y: 400 - (lines - line) * 47 * scale + 5 * scale, ...look(n),
+    };
+  });
+}
+
+/** Every player so far, with those who share this answer acting it out. */
+export const shareCrowd = (row: Row): Person[] =>
+  realCrowd(row.total, (n) => (n < row.count ? member(sceneOf(row.q).o[row.k], n, row.count) : { colour: GOLD, eyeL: GROUND, eyeR: GROUND }));
+
 /** Everyone who still matches you is blue. The room empties step by step. */
 export function matchCrowd(r: Results, step: number): Person[] {
-  const others = r.players - 1;
+  const others = r.players - 1, few = r.players < MIN_PLAYERS;
   const left = step ? r.steps[step - 1].left : others;
-  const lit = Math.min(99, Math.ceil(left / Math.max(1, r.players / 100)));
-  return crowd((n) => {
-    if (n === 0) return { ...still(WHITE), colour: RED, z: 3, ...(step === r.steps.length ? { move: 'hop', size: 1.7, delay: 100 } : {}) };
+  const lit = few ? left : Math.min(99, Math.ceil(left / (r.players / 100)));
+  const look = (n: number): Look => {
+    if (n === 0) return { ...still(WHITE), colour: RED, z: 3, ...(step === r.steps.length ? { move: 'hop', size: few ? 1.15 : 1.7, delay: 100 } : {}) };
     return n <= lit ? { ...still(WHITE), colour: BLUE, z: 2 } : { ...still(GROUND), colour: GOLD };
-  });
+  };
+  return few ? realCrowd(r.players, look) : crowd((n, i) => ({ ...roomy(i), ...look(n) }));
 }
 
 export const waitCrowd = (players: number) =>

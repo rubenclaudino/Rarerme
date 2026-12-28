@@ -90,10 +90,18 @@ write('questions.json', questions);
 fs.writeFileSync('content/scenes.json', byLine(scenes));
 fs.writeFileSync('content/sounds.json', byLine(sounds));
 write('sound-levels.json', Object.fromEntries(Object.entries(kit.levels).filter(([k]) => ids.includes(k.split('.')[0]))));
+// Hair redrawn for the app, so that the face shows between the strands, also when the figure is small.
+const hair = (end) =>
+  `<path d="M3.5 11a12.5 12 0 0 1 25 0V${end - 3}q0 3 -3 3t-3 -3V12q-1 -5 -6.5 -6.5q-5.5 1.5 -6.5 6.5V${end - 3}q0 3 -3 3t-3 -3z" fill="currentColor" stroke="#3b1604" stroke-width=".9" stroke-linejoin="round"></path>`;
+Object.assign(kit.drawings, { hShoulder: hair(22), hStraight: hair(28), hLong: hair(35) });
+// In the crowd, hair has the colour of its owner. It is solid, or the gaps beside the neck look like a mistake.
+HATS[5] = '<path d="M6 10a10 10 0 0 1 20 0v11H6z"/>';
 write('drawings.json', {
   hats: HATS,
   over: Object.fromEntries([...over].sort().map((k) => [k, kit.over[k]])),
   parts: Object.fromEntries([...parts].sort().map((k) => [k, kit.drawings[k]])),
+  /** Where a drawing sits on a person, so that two never take the same place. "no": it fills the whole figure. */
+  spots: Object.fromEntries([...parts].sort().filter((k) => kit.spots[k]).map((k) => [k, kit.spots[k]])),
 });
 write('samples.json', [...used].sort());
 fs.copyFileSync(path.join(kitDir, 'movements.css'), 'content/movements.css');

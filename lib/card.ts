@@ -1,7 +1,9 @@
+import drawings from '@/content/drawings.json';
 import { MIN_PLAYERS } from './compare';
-import { act, sceneOf } from './crowd';
+import { TYPED, act, sceneOf } from './crowd';
 import { PEOPLE_HATS, escape, figureSvg } from './drawing';
 import { TEXT, thousands, type Lang } from './i18n';
+import { isOpen } from './questions';
 import type { Row } from './summary';
 import type { Results } from './types';
 
@@ -45,7 +47,7 @@ export function stages(rows: Row[], results: Results, lang: Lang): Stage[] {
 export function headline(list: Stage[], results: Results, lang: Lang): { title: string; line: string } {
   const t = TEXT[lang], last = list[list.length - 1];
   if (!last) return { title: t.playerNumber(results.number), line: results.players === 1 ? t.amongFirst : t.among(results.players) };
-  return { title: last.left ? `${thousands(last.left, lang)} ${t.likeMe}` : t.onlyMe, line: last.row.me };
+  return { title: last.left ? `${thousands(last.left + 1, lang)} ${t.ofUs}` : t.onlyMe, line: last.row.me };
 }
 
 /** The whole card in words, for people who cannot see it. */
@@ -53,9 +55,26 @@ export function inWords(rows: Row[], results: Results, lang: Lang): string {
   const t = TEXT[lang], list = stages(rows, results, lang), end = headline(list, results, lang);
   return [
     `${thousands(results.players, lang)} ${t.playersCount(results.players)}`,
-    ...list.slice(0, -1).map((s) => `${s.label}: ${thousands(s.left, lang)} ${t.likeMe}`),
+    ...list.slice(0, -1).map((s) => `${s.label}: ${thousands(s.left + 1, lang)} ${t.ofUs}`),
     `${end.line}: ${end.title}`,
   ].join('. ');
+}
+
+const SPOTS = drawings.spots as Record<string, string>;
+/** You with every answer on the card that can be drawn together. The last one always shows, because it singles you out. */
+function dressed(list: Stage[]): string {
+  const base = act({}, 0, RED, WHITE, 0);
+  const looks = [...list].reverse().map(({ row }) => ({ row, figure: act(sceneOf(row.q).o[row.k], 0, RED, WHITE, 0) }));
+  const taken = new Set<string>();
+  const worn = looks.flatMap(({ figure }, i) => {
+    const spots = figure.props.map((p) => (p.id === TYPED ? 'body' : (SPOTS[p.id] ?? 'no')));
+    if (i && spots.some((s) => s === 'no' || taken.has(s))) return [];
+    for (const s of spots) for (const x of s === 'no' ? ['body', 'arm', 'floor', 'top'] : [s]) taken.add(x);
+    return figure.props.map((prop, j) => ({ prop, hair: spots[j] === 'hair' }));
+  });
+  const props = [...worn.filter((w) => w.hair), ...worn.filter((w) => !w.hair)].map((w) => w.prop);
+  const number = list.find((s) => isOpen(s.row.q))?.row;
+  return figureSvg({ ...(looks[0]?.figure ?? base), props }, RED, number ? number.q.options[number.k].label : '');
 }
 
 /** Places `n` people as large as fits, in rows on the floor of the band. `space` is the room one of them takes. */
@@ -126,12 +145,12 @@ export function cardSvg(p: { lang: Lang; rows: Row[]; results: Results }, m: Mea
     const b = m.box(act1(row, RED, WHITE)), x = Math.min(0, b.x), top = Math.min(-2, b.y);
     const space = { x, y: top, width: Math.max(32, b.x + b.width) - x, height: 40 - top };
     const row1 = places(n, y + 50, y + between - 1, space, 1.5, 1.04).map((at, j, all) => use(j === mine(all) ? `m${i}` : `a${i}`, at));
-    return band(i + 1, y, between, back, caption(y, left, t.likeMe, label, ink) + row1.join(''));
+    return band(i + 1, y, between, back, caption(y, left + 1, t.ofUs, label, ink) + row1.join(''));
   });
 
   // You.
   const y = CARD.height - foot, last = list[list.length - 1], end = headline(list, results, lang);
-  const you = last ? act1(last.row, RED, WHITE) : figureSvg(act({}, 0, RED, WHITE, 0), RED, '');
+  const you = dressed(list);
   const b = m.box(you), scale = Math.min((foot + 8) / (40 - Math.min(0, b.y)), 128 / Math.max(32, b.width), 4);
   const edge = RIGHT + 4 - b.width * scale, room = edge - LEFT - 10;
   const big = Math.min(50, (50 * room) / m.text(end.title, 50, 800)), under = fitText(end.line, 18, 700, room, m);
@@ -145,8 +164,7 @@ export function cardSvg(p: { lang: Lang; rows: Row[]; results: Results }, m: Mea
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CARD.width} ${CARD.height}" font-family="'Baloo 2', 'Trebuchet MS', sans-serif">` +
     `<defs>${defs.join('')}<clipPath id="card-shape"><rect width="${CARD.width}" height="${CARD.height}" rx="34"/></clipPath></defs>` +
     `<g clip-path="url(#card-shape)"><rect width="${CARD.width}" height="${CARD.height}" fill="${YELLOW}"/>` +
-    text('RarerMe', LEFT, 43, 22, 800, INK) + text(badge, RIGHT, 42, 18, 800, INK, true) +
-    band(0, 56, first, YELLOW, caption(56, results.players, t.playersCount(results.players), '', INK) + crowd.join('')) +
+    band(0, 0, 56 + first, YELLOW, text('RarerMe', LEFT, 43, 22, 800, INK) + text(badge, RIGHT, 42, 18, 800, INK, true) + caption(56, results.players, t.playersCount(results.players), '', INK) + crowd.join('')) +
     `${rest.join('')}${band(middle.length + 1, y, foot, CREAM, me)}</g></svg>`
   );
 }

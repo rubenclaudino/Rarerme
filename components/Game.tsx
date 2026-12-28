@@ -1,9 +1,9 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '@/lib/api';
-import { MIN_ANSWERS } from '@/lib/compare';
+import { MIN_ANSWERS, MIN_PLAYERS } from '@/lib/compare';
 import { LANGUAGES, TEXT, type Lang } from '@/lib/i18n';
-import { RED, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, sceneOf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
+import { RED, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, shareCrowd, sceneOf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
 import { QUESTIONS, besideNumber, isOpen, narrow, optionIndex, translate, type Question } from '@/lib/questions';
 import { toNumber } from '@/lib/numbers';
 import { reveal } from '@/lib/reveal';
@@ -184,6 +184,8 @@ export function Game() {
 
   const rows = useMemo(() => (results ? summary(answers, results, lang) : []), [results, answers, lang]);
   const shown = rarest(rows, view);
+  /** With few players the first result is your rarest answer. Personal ones only if there is nothing else. */
+  const leading = results && results.players < MIN_PLAYERS ? (rows.find((x) => !x.q.personal) ?? rows[0]) : null;
   const showResults = () =>
     attempt(async () => {
       const r = await api.results();
@@ -219,6 +221,10 @@ export function Game() {
     const first = rarest(rows, v)[0];
     if (first) sound().row(first.q.id);
   }
+  function showCard() {
+    setScreen('share');
+    sound().self();
+  }
   const leave = (keep: boolean) =>
     attempt(async () => {
       await api.leave(keep);
@@ -246,7 +252,7 @@ export function Game() {
   const people = useMemo(() => {
     if (screen === 'ask') return askCrowd(q);
     if (screen === 'show' && r && tally) return showCrowd(q, k, tally);
-    if (screen === 'rank' && results?.rank != null) return rankCrowd(results.rank);
+    if (screen === 'rank' && results?.rank != null) return leading ? shareCrowd(leading) : rankCrowd(results.rank);
     if (screen === 'match' && results) return matchCrowd(results, step);
     if (screen === 'wait' && results) return waitCrowd(results.players);
     if (screen === 'answers' && shown[row]) return answerCrowd(shown[row], view);
@@ -369,16 +375,16 @@ export function Game() {
                 <button className="dark push" onClick={showResults} disabled={busy}>{text.seeRare}</button>
               </>
             )}
-            {screen === 'rank' && results && <RankPanel lang={lang} results={results} next={showMatches} />}
-            {screen === 'wait' && results && <WaitPanel lang={lang} results={results} answered={answered} next={() => showAnswers('players')} />}
-            {screen === 'match' && results && <MatchPanel lang={lang} results={results} answers={answers} step={step} next={() => showAnswers('players')} />}
+            {screen === 'rank' && results && <RankPanel lang={lang} results={results} rarest={leading} toCard={showCard} next={showMatches} />}
+            {screen === 'wait' && results && <WaitPanel lang={lang} results={results} answered={answered} toCard={showCard} next={() => showAnswers('players')} />}
+            {screen === 'match' && results && <MatchPanel lang={lang} results={results} answers={answers} step={step} toCard={showCard} next={() => showAnswers('players')} />}
             {screen === 'answers' && (
               <AnswersPanel
                 lang={lang}
                 rows={rows} shown={shown} view={view} selected={row}
                 select={(j) => { setRow(j); sound().row(shown[j].q.id); }}
                 change={(v) => { sound().turn(); showAnswers(v); }}
-                next={() => { setScreen('share'); sound().self(); }}
+                next={showCard}
               />
             )}
             {error && <p className="error" role="alert">{text[error]}</p>}

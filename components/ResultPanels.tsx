@@ -1,5 +1,5 @@
 'use client';
-import { MIN_ANSWERS, MIN_PLAYERS } from '@/lib/compare';
+import { MIN_ANSWERS } from '@/lib/compare';
 import { TEXT, percent, thousands, type Lang } from '@/lib/i18n';
 import { narrow, optionIndex, question, translate } from '@/lib/questions';
 import type { Row, View } from '@/lib/summary';
@@ -8,24 +8,42 @@ import { BigNumber } from './BigNumber';
 
 /* The results screens. The layout follows the prototype, which is still being reviewed. */
 
-export function RankPanel({ lang, results, next }: { lang: Lang; results: Results; next: () => void }) {
-  const t = TEXT[lang], r = results.rank!, rare = r >= 50, others = results.players - 1;
-  const many = results.players >= MIN_PLAYERS;
+/** The card is one tap away from every result, so nobody takes an earlier screen for the end. */
+function Onward({ lang, toCard, more, next }: { lang: Lang; toCard: () => void; more: string; next: () => void }) {
   return (
     <>
-      <div aria-live="polite" className="result">
-        <span className="say">{rare ? t.rarerThan : t.fitBetter}</span>
-        <BigNumber lang={lang} text={many ? `${rare ? r : 100 - r}%` : t.of(rare ? results.below : results.above, others)} ms={1300} />
-        <span className="say">{many ? t.ofPlayers : t.ofOthers(others)}</span>
-      </div>
-      <p className="note">{t.outOf(results.players)}</p>
-      <button className="dark push" onClick={next}>{t.whoElse}</button>
+      <button className="dark" onClick={toCard}>{TEXT[lang].meetSelf}</button>
+      <button className="light" onClick={next}>{more}</button>
+    </>
+  );
+}
+
+/** `rarest`: with few players a rank says little, so your rarest answer leads instead. */
+export function RankPanel({ lang, results, rarest, toCard, next }: { lang: Lang; results: Results; rarest: Row | null; toCard: () => void; next: () => void }) {
+  const t = TEXT[lang], r = results.rank!, rare = r >= 50;
+  return (
+    <>
+      {rarest ? (
+        <div aria-live="polite" className="result">
+          <span className="say">{t.rarestAnswer}</span>
+          <BigNumber lang={lang} text={t.of(rarest.count, rarest.total)} ms={1300} />
+          <span className="say">{rarest.me}</span>
+        </div>
+      ) : (
+        <div aria-live="polite" className="result">
+          <span className="say">{rare ? t.rarerThan : t.fitBetter}</span>
+          <BigNumber lang={lang} text={`${rare ? r : 100 - r}%`} ms={1300} />
+          <span className="say">{t.ofPlayers}</span>
+        </div>
+      )}
+      <p className="note">{rarest ? t.gaveIt(rarest.count, rarest.total) : t.outOf(results.players)}</p>
+      <div className="foot-note push"><Onward lang={lang} toCard={toCard} more={t.whoElse} next={next} /></div>
     </>
   );
 }
 
 /** Before a rank is possible: too few answers, or nobody to compare with. */
-export function WaitPanel({ lang, results, answered, next }: { lang: Lang; results: Results; answered: number; next: () => void }) {
+export function WaitPanel({ lang, results, answered, toCard, next }: { lang: Lang; results: Results; answered: number; toCard: () => void; next: () => void }) {
   const t = TEXT[lang], more = MIN_ANSWERS - answered;
   return (
     <>
@@ -34,12 +52,12 @@ export function WaitPanel({ lang, results, answered, next }: { lang: Lang; resul
         <BigNumber lang={lang} text={thousands(results.number, lang)} />
         <span className="say">{more > 0 ? t.answerMore(more) : results.players === 1 ? t.needOther : t.allEqual}</span>
       </div>
-      <button className="dark push" onClick={next}>{t.seeRarest}</button>
+      <div className="foot-note push"><Onward lang={lang} toCard={toCard} more={t.seeRarest} next={next} /></div>
     </>
   );
 }
 
-export function MatchPanel({ lang, results, answers, step, next }: { lang: Lang; results: Results; answers: Answers; step: number; next: () => void }) {
+export function MatchPanel({ lang, results, answers, step, toCard, next }: { lang: Lang; results: Results; answers: Answers; step: number; toCard: () => void; next: () => void }) {
   const t = TEXT[lang];
   const { steps, players } = results;
   const last = steps.length, left = step ? steps[step - 1].left : players - 1, end = step === last;
@@ -61,7 +79,7 @@ export function MatchPanel({ lang, results, answers, step, next }: { lang: Lang;
       </div>
       <div className="foot-note push">
         {each > 1 && <p className="note">{t.standsFor(each)}</p>}
-        <button className="dark" onClick={next}>{t.seeRarest}</button>
+        <Onward lang={lang} toCard={toCard} more={t.seeRarest} next={next} />
       </div>
     </>
   );
