@@ -7,6 +7,8 @@ export type Option = { id: string; label: string; /** How the answer reads about
 export type Question = {
   id: string;
   text: string;
+  /** 2 for the second round, offered once the first is done. Its questions come last. */
+  round?: number;
   /** Why the answer may be sensitive (health, ethnicity, religion), or null. These need the player's consent. */
   personal: string | null;
   options: Option[];
@@ -17,6 +19,8 @@ export type Question = {
 };
 
 export const QUESTIONS = data as Question[];
+/** How many of these questions are in the first round. Results are offered after it. */
+export const firstRound = (list: Question[]) => list.filter((q) => q.round !== 2).length;
 export const PERSONAL = QUESTIONS.filter((q) => q.personal);
 const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
 export const question = (id: string) => byId.get(id);
@@ -63,5 +67,5 @@ export function narrow(q: Question, id: string, lang: Lang): Question {
 /** The buttons under the number box, such as not having one. */
 export const besideNumber = (q: Question) => q.options.filter((o) => o.id !== UNKNOWN_NUMBER && toNumber(o.id) == null);
 /** Answers that say little about you, such as "Not sure" or "Something else". Between equally rare ones, the others go first. */
-export const saysLittle = (option: string) => /^(not_sure|other|another_.*|some(thing|where)_else|it_varies|no_fixed_time|no_preference|none_of_these|i_don_t_(care|want_to_know))$/.test(option);
+export const saysLittle = (option: string) => /^(not_sure|i_have_no_idea|other|another_.*|some(thing|where)_else|it_varies|no_fixed_time|no_preference|none_of_these|i_don_t_(care|want_to_know))$/.test(option);
 export const optionIndex = (q: Question, id: string) => q.options.findIndex((o) => o.id === id);

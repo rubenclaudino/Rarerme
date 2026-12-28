@@ -4,7 +4,7 @@ import { api } from '@/lib/api';
 import { MIN_ANSWERS, MIN_PLAYERS } from '@/lib/compare';
 import { LANGUAGES, TEXT, type Lang } from '@/lib/i18n';
 import { RED, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, shareCrowd, sceneOf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
-import { QUESTIONS, besideNumber, isOpen, narrow, optionIndex, translate, type Question } from '@/lib/questions';
+import { QUESTIONS, besideNumber, firstRound, isOpen, narrow, optionIndex, translate, type Question } from '@/lib/questions';
 import { toNumber } from '@/lib/numbers';
 import { reveal } from '@/lib/reveal';
 import { Sound } from '@/lib/sound';
@@ -66,6 +66,7 @@ export function Game() {
   // Once answered, an open question is your answer against all the others.
   const q = useMemo(() => (tally ? narrow(whole, answers[whole.id], lang) : whole), [whole, tally, answers, lang]);
   const answered = list.filter((x) => answers[x.id]).length;
+  const first = firstRound(list);
   const open = (a: Answers, s: string[]) => list.findIndex((x) => !a[x.id] && !s.includes(x.id));
 
   const load = useCallback(async () => {
@@ -146,10 +147,15 @@ export function Game() {
     setSkipped([]);
     ask(Math.max(0, open(answers, [])));
   }
-  function advance(skips = skipped) {
+  /** The question after this one, or null at the end of a round, where the results come first. */
+  function following(skips = skipped) {
     let at = i + 1;
     if (!again) while (at < list.length && (answers[list[at].id] || skips.includes(list[at].id))) at++;
-    if (at < list.length) return ask(at);
+    return at >= list.length || (!again && i < first && at >= first) ? null : at;
+  }
+  function advance(skips = skipped) {
+    const at = following(skips);
+    if (at != null) return ask(at);
     setTally(null);
     setScreen(answered ? 'done' : 'start');
   }
@@ -277,7 +283,9 @@ export function Game() {
 
   const typed = narrow(translate(QUESTIONS.find(isOpen)!, lang), answers[QUESTIONS.find(isOpen)!.id], lang).options[0].label;
   const left = list.length - answered;
-  const last = again ? i === list.length - 1 : !list.slice(i + 1).some((x) => !answers[x.id] && !skipped.includes(x.id));
+  const last = following() == null;
+  /** The first question still open, and how many there are. In the second round they are called new. */
+  const at = open(answers, skipped), waiting = list.filter((x) => !answers[x.id] && !skipped.includes(x.id)).length;
   const inQuestion = screen === 'ask' || screen === 'show';
 
   return (
@@ -292,7 +300,7 @@ export function Game() {
               <path d={muted ? 'M15 8.5l5 5M20 8.5l-5 5' : 'M14.5 8a4.2 4.2 0 0 1 0 6M17 5.5a7.8 7.8 0 0 1 0 11'} />
             </svg>
           </button>
-          {inQuestion && <span className="count">{text.place(i + 1, list.length)}</span>}
+          {inQuestion && <span className="count">{text.place(i + 1, i < first ? first : list.length)}</span>}
         </div>
         <div className="tools">
           {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>{text.skip}</button>}
@@ -325,8 +333,8 @@ export function Game() {
                   </>
                 ) : answered ? (
                   <>
-                    <p className="lead">{text.welcome(answered, list.length)}</p>
-                    {left > 0 && <button className="dark" onClick={() => begin(false)}>{text.carryOn}</button>}
+                    <p className="lead">{text.welcome(answered, at >= 0 && at < first ? first : list.length)}</p>
+                    {left > 0 && <button className="dark" onClick={() => begin(false)}>{at >= first ? text.newOnes(waiting) : text.carryOn}</button>}
                     <button className={left > 0 ? 'light' : 'dark'} onClick={showResults} disabled={busy}>{text.seeResult}</button>
                     <div className="links">
                       <button className="text" onClick={() => begin(true)}>{text.change}</button>
@@ -336,7 +344,7 @@ export function Game() {
                   </>
                 ) : (
                   <>
-                    <p className="lead">{text.intro(list.length)}</p>
+                    <p className="lead">{text.intro(first)}</p>
                     <button className="dark" onClick={() => begin(false)}>{text.findOut}</button>
                     <p className="note">{text.privacy}</p>
                   </>
@@ -390,6 +398,7 @@ export function Game() {
                 <h1 ref={heading} tabIndex={-1} className="title">{text.done(answered)}</h1>
                 <p className="lead">{text.whereYouStand}</p>
                 <button className="dark push" onClick={showResults} disabled={busy}>{text.seeRare}</button>
+                {at >= first && <button className="light" onClick={() => begin(false)}>{text.newOnes(waiting)}</button>}
               </>
             )}
             {screen === 'rank' && results && <RankPanel lang={lang} results={results} rarest={leading} toCard={showCard} next={showMatches} />}

@@ -43,7 +43,7 @@ const en = {
   // consent
   personal: 'Some questions are personal',
   personalWhy:
-    'Things like your hair, injuries or diet can hint at your ethnicity, health or religion. May we store those answers too? They are only used to count how rare you are, never shown with your name, and you can delete them at any time.',
+    'Things like your hair, injuries, diet or beliefs can hint at your ethnicity, health or religion. May we store those answers too? They are only used to count how rare you are, never shown with your name, and you can delete them at any time.',
   personalYes: 'Yes, include them',
   personalNo: 'No, leave those out',
   // who answered before you
@@ -64,6 +64,7 @@ const en = {
   done: (a: number) => `${a} answer${s(a)} done`,
   whereYouStand: 'Now see where you stand.',
   seeRare: 'See how rare you are',
+  newOnes: (x: number) => `${x} new question${s(x)}`,
   // rank
   rarerThan: 'You are rarer than',
   fitBetter: 'You fit in better than',
@@ -147,7 +148,7 @@ const pt: typeof en = {
   deleteNo: 'Manter',
   personal: 'Algumas perguntas são pessoais',
   personalWhy:
-    'Cabelo, lesões ou alimentação podem dar pistas sobre sua etnia, saúde ou religião. Podemos guardar essas respostas também? Elas só servem para calcular sua raridade, nunca aparecem com seu nome, e você pode apagá-las quando quiser.',
+    'Cabelo, lesões, alimentação ou crenças podem dar pistas sobre sua etnia, saúde ou religião. Podemos guardar essas respostas também? Elas só servem para calcular sua raridade, nunca aparecem com seu nome, e você pode apagá-las quando quiser.',
   personalYes: 'Sim, pode incluir',
   personalNo: 'Não, deixe de fora',
   firstToAnswer: 'Ninguém respondeu ainda. Comece você.',
@@ -166,6 +167,7 @@ const pt: typeof en = {
   done: (a) => (a === 1 ? '1 resposta dada' : `${a} respostas dadas`),
   whereYouStand: 'Agora veja como você se compara.',
   seeRare: 'Ver minha raridade',
+  newOnes: (x) => (x === 1 ? '1 pergunta nova' : `${x} perguntas novas`),
   rarerThan: 'Mais raridade que',
   fitBetter: 'Combina mais que',
   of: (x, of) => `${N(x)} de ${N(of)}`,

@@ -117,6 +117,22 @@ test('matches are counted player by player', async () => {
   ]);
 });
 
+test('questions that others were never asked do not set you apart', async () => {
+  const later = (k: number | null) => Array<number | null>(5).fill(k);
+  const before = await add([1, ...common.slice(1)]);
+  await add(common);
+  await add([...common.slice(0, 19), 1]);
+  const old = (await getResults(db, before))!;
+  await db.query('delete from players where id = $1', [before]);
+  const me = await add([1, ...common.slice(1), ...later(0)]);
+  const now = (await getResults(db, me))!;
+  expect({ rank: now.rank, steps: now.steps, cardSteps: now.cardSteps }).toEqual({ rank: old.rank, steps: old.steps, cardSteps: old.cardSteps });
+  // Once others have answered them, they count.
+  await db.query('delete from players where id <> $1', [me]);
+  for (let i = 0; i < 4; i++) await add([1, ...common.slice(1), ...later(1)]);
+  expect((await getResults(db, me))!.steps).toHaveLength(1);
+});
+
 test('singleOut stops when nothing tells you apart', () => {
   expect(singleOut([{ same: new Set([0]), players: 3 }], ['a'], [4])).toEqual([]);
   expect(singleOut([], ['a'], [1])).toEqual([]);

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Db } from './db';
 import { MIN_ANSWERS, shrink, singleOut } from './compare';
-import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question, saysLittle } from './questions';
+import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question, saysLittle, type Question } from './questions';
 import type { Answers, Me, Others, Results, Tally } from './types';
 
 /** Something the player's request got wrong, as opposed to a failure on our side. */
@@ -87,6 +87,26 @@ export async function forget(db: Db, id: string | null) {
 }
 
 /**
+ * The questions you can be compared on: those that nearly all comparable players answered too. Otherwise someone who
+ * was never asked a newer question would look different from you. At least ten stay, those with the most answers.
+ */
+async function shared(db: Db, id: string, answered: Question[]): Promise<Question[]> {
+  const ids = answered.map((q) => q.id);
+  const rows = await db.query(
+    `with others as (
+       select player_id from answers where question_id = any($1) and player_id <> $2 group by 1 having count(*) >= $3
+     )
+     select question_id, count(*)::int as n, (select count(*)::int from others) as players
+     from answers join others using (player_id) where question_id = any($1) group by 1`,
+    [ids, id, Math.min(MIN_ANSWERS, ids.length)],
+  );
+  const by = new Map(rows.map((r) => [r.question_id, r.n as number])), count = (q: Question) => by.get(q.id) ?? 0;
+  const tenth = answered.map(count).sort((a, b) => b - a)[Math.min(MIN_ANSWERS, ids.length) - 1];
+  const enough = Math.min(tenth, 0.8 * ((rows[0]?.players as number) ?? 0));
+  return answered.filter((q) => count(q) >= enough);
+}
+
+/**
  * How you compare. Only questions you answered count, and only players who answered enough of them.
  * Each answer scores log2(1/share), so one very rare answer counts for more than several slightly
  * unusual ones. This reads every player's answers: at tens of thousands of players, cache the scores.
@@ -94,11 +114,12 @@ export async function forget(db: Db, id: string | null) {
 export async function getResults(db: Db, id: string | null): Promise<Results | null> {
   const me = await getMe(db, id);
   if (!me) return null;
-  const mine = QUESTIONS.filter((q) => me.answers[q.id]);
-  if (!mine.length) return null;
+  const answered = QUESTIONS.filter((q) => me.answers[q.id]);
+  if (!answered.length) return null;
+  const all = await tallies(db, answered.map((q) => q.id), me.answers);
+  const mine = await shared(db, id!, answered);
   const ids = mine.map((q) => q.id);
   const needed = Math.min(MIN_ANSWERS, ids.length);
-  const all = await tallies(db, ids, me.answers);
 
   const rows = await db.query(
     `with mine as (

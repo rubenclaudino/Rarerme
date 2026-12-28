@@ -1,6 +1,6 @@
 // Brings a new batch of animated questions into the app.
 //   node scripts/import-kit.mjs <kit folder> <questions json>
-// Takes every question that is in the first bucket and has a scene and sounds in the kit, in bucket
+// Takes every question that is in the first or second bucket (the first and second round) and has a scene and sounds in the kit, in bucket
 // order, and rewrites content/ and public/sounds/. Made-up sample percentages are left out.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +10,19 @@ const [kitDir, questionsFile] = process.argv.slice(2);
 if (!questionsFile) throw new Error('Usage: node scripts/import-kit.mjs <kit folder> <questions json>');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(kitDir, f), 'utf8'));
 const kit = read('kit.json');
+// The kit was first drawn with its own name for 29 February. The bucket's id counts, and the question comes in once.
+const RENAMED = { leap: 'q020' };
+for (const [from, to] of Object.entries(RENAMED)) {
+  const rename = (o) => {
+    for (const k of Object.keys(o)) if (k === from || k.startsWith(`${from}.`)) {
+      o[to + k.slice(from.length)] ??= o[k];
+      delete o[k];
+    }
+  };
+  [kit.scenes, kit.sounds, kit.levels].forEach(rename);
+  if (kit.questions.some((q) => q.id === to)) kit.questions = kit.questions.filter((q) => q.id !== from);
+  else kit.questions.forEach((q) => { if (q.id === from) q.id = to; });
+}
 const { HATS } = createRequire(import.meta.url)(path.resolve(kitDir, 'drawings.js'));
 const bucket = JSON.parse(fs.readFileSync(questionsFile, 'utf8')).questions;
 const old = fs.existsSync('content/questions.json') ? JSON.parse(fs.readFileSync('content/questions.json', 'utf8')) : [];
@@ -17,8 +30,8 @@ const old = fs.existsSync('content/questions.json') ? JSON.parse(fs.readFileSync
 const errors = [];
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 const pairs = bucket
-  .filter((b) => b.bucket === 'first')
-  .sort((a, b) => a.order - b.order)
+  .filter((b) => b.bucket === 'first' || b.bucket === 'second')
+  .sort((a, b) => (a.bucket === b.bucket ? a.order - b.order : a.bucket === 'first' ? -1 : 1))
   .map((b) => [b, kit.questions.find((q) => q.id === b.id)])
   .filter(([b, q]) => q && kit.scenes[b.id] && kit.sounds[b.id]);
 
@@ -29,6 +42,7 @@ const questions = pairs.map(([b, q]) => {
   return {
     id: q.id,
     text: q.q,
+    ...(b.bucket === 'second' ? { round: 2 } : {}),
     personal: b.sensitive,
     options: q.o.map(([label, survey, me, madeUp]) => ({
       // An answer already in the app keeps its id, whatever the bucket calls it now.

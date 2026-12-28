@@ -43,6 +43,8 @@ The tests fail if a question or answer has no translation, so add those together
 - Favourite number is open: players type any number up to six digits and match whoever typed the same one.
 - The card for sharing leaves out personal answers in its list and its claims. It uses at most three of the others, picked so that the crowd shrinks in stages.
 - Made-up sample percentages from the design are never imported.
+- There are two rounds. Results are offered after the first, and players who finished it are only asked the new questions.
+- You are compared on questions that at least 80% of comparable players answered, so a new question does not set you apart from people who were never asked it.
 - A rank needs 10 answers and one other comparable player. Under 100 players it is a count, such as "3 of 4", and a percentage after that. Each answer scores log2(1/share). Matches are counted player by player.
 
 ## Privacy
