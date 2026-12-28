@@ -1,17 +1,22 @@
 import { MIN_PLAYERS } from './compare';
 import { act, sceneOf } from './crowd';
-import { escape, figureSvg } from './drawing';
-import { TEXT, percent, type Lang } from './i18n';
-import { print } from './print';
+import { PEOPLE_HATS, escape, figureSvg } from './drawing';
+import { TEXT, thousands, type Lang } from './i18n';
 import type { Row } from './summary';
 import type { Results } from './types';
 
-/* The card at the end, as one SVG string. The same string is shown on screen and saved as a picture. */
+/* The card at the end: everyone who has played, shrinking answer by answer until only you are left. It is one SVG
+   string, shown on screen and saved as a picture. Every number on it is counted from real players. */
 
 export const CARD = { width: 400, height: 540 };
 export type Box = { x: number; y: number; width: number; height: number };
 /** What only the browser knows: how wide text is, and how much room a drawing takes. */
 export type Measure = { text: (t: string, size: number, weight: number) => number; box: (svg: string) => Box };
+
+const RED = '#c81e1e', BLUE = '#1f43c4', ORANGE = '#e8590c', INK = '#3b1604', CREAM = '#fff6dc', YELLOW = '#ffc42e', WHITE = '#ffffff';
+const LEFT = 26, RIGHT = 374, ROOM = RIGHT - LEFT;
+/** More people than this are too small to see, so the crowd stops growing. The number beside it does not. */
+const MOST = 400, MOST_ACTING = 120;
 
 /** Splits text over at most two lines, as evenly as it can, and says at what size it fits. */
 export function fitText(t: string, size: number, weight: number, room: number, m: Measure): { lines: string[]; size: number } {
@@ -27,64 +32,121 @@ export function fitText(t: string, size: number, weight: number, room: number, m
   return { lines: best, size: Math.min(size, (size * room) / width) };
 }
 
-/** The answers on the card: those that single you out, then your rarest. Personal ones stay off, because the card is for sharing. */
-export function cardRows(rows: Row[], results: Results): Row[] {
-  const free = rows.filter((r) => !r.q.personal);
-  const steps = results.cardSteps.length <= 3 ? results.cardSteps.flatMap((s) => free.find((r) => r.q.id === s.question) ?? []) : [];
-  return [...steps, ...free.filter((r) => !steps.includes(r))].slice(0, 3).sort((a, b) => a.pct - b.pct);
+export type Stage = { row: Row; left: number; label: string };
+/** Your answers on the card, in the order they shrink the crowd. */
+export function stages(rows: Row[], results: Results, lang: Lang): Stage[] {
+  return results.cardSteps.flatMap((s) => {
+    const row = rows.find((r) => r.q.id === s.question && !r.q.personal);
+    return row ? [{ row, left: s.left }] : [];
+  }).map((s, i) => ({ ...s, label: i ? TEXT[lang].and(s.row.me) : s.row.me }));
 }
 
-/** Nobody else gave the same answers. Said only when it was counted. */
-const alone = (steps: Results['steps']) => steps.length > 0 && steps[steps.length - 1].left === 0;
+/** The last words on the card. */
+export function headline(list: Stage[], results: Results, lang: Lang): { title: string; line: string } {
+  const t = TEXT[lang], last = list[list.length - 1];
+  if (!last) return { title: t.playerNumber(results.number), line: results.players === 1 ? t.amongFirst : t.among(results.players) };
+  return { title: last.left ? `${thousands(last.left, lang)} ${t.likeMe}` : t.onlyMe, line: last.row.me };
+}
 
-export function headline(results: Results, lang: Lang): { title: string; line: string } {
-  const t = TEXT[lang], { players, steps, cardSteps } = results;
-  if (alone(cardSteps) && cardSteps.length <= 3) return { title: t.oneOfOne, line: t.onlyWithMix(players) };
-  if (alone(steps)) return { title: t.oneOfOne, line: t.setApart(steps.length, players) };
-  return { title: t.playerNumber(results.number), line: players === 1 ? t.amongFirst : t.among(players) };
+/** The whole card in words, for people who cannot see it. */
+export function inWords(rows: Row[], results: Results, lang: Lang): string {
+  const t = TEXT[lang], list = stages(rows, results, lang), end = headline(list, results, lang);
+  return [
+    `${thousands(results.players, lang)} ${t.playersCount(results.players)}`,
+    ...list.slice(0, -1).map((s) => `${s.label}: ${thousands(s.left, lang)} ${t.likeMe}`),
+    `${end.line}: ${end.title}`,
+  ].join('. ');
+}
+
+/** Places `n` people as large as fits, in rows on the floor of the band. `space` is the room one of them takes. */
+export function places(n: number, top: number, floor: number, space: Box, largest: number, overlap: number): { x: number; y: number; scale: number }[] {
+  const tall = 40 - space.y, height = floor - top;
+  let scale = largest, per = n, lines = 1;
+  for (; scale > 0.1; scale -= 0.01) {
+    per = Math.max(1, Math.floor(ROOM / (space.width * scale)));
+    lines = Math.ceil(n / per);
+    if (tall * scale * (1 + (lines - 1) * overlap) <= height) break;
+  }
+  per = Math.min(n, Math.ceil(n / lines));
+  const used = lines > 1 ? ROOM : Math.min(ROOM, n * space.width * scale * 1.25);
+  const cell = used / per;
+  return Array.from({ length: n }, (_, i) => {
+    const line = Math.floor(i / per), x = LEFT + (ROOM - used) / 2 + ((i % per) + 0.5) * cell;
+    return { x: x - (space.x + space.width / 2) * scale, y: floor - (lines - 1 - line) * tall * overlap * scale - 40 * scale, scale };
+  });
 }
 
 export function cardSvg(p: { lang: Lang; rows: Row[]; results: Results }, m: Measure): string {
-  const t = TEXT[p.lang], { results } = p;
-  const { title, line } = headline(results, p.lang);
-  const text = (s: string, x: number, y: number, size: number, weight: number, extra = '') =>
-    `<text x="${x}" y="${y}" font-size="${size.toFixed(1)}" font-weight="${weight}" ${extra}>${escape(s)}</text>`;
-  const middle = 'text-anchor="middle"', end = 'text-anchor="end"';
-  const big = Math.min(50, (50 * 340) / m.text(title, 50, 800));
-  const under = fitText(line, 16, 600, 340, m);
-  const badge = results.rank != null && results.rank >= 50 && results.players >= MIN_PLAYERS ? t.top(100 - results.rank) : t.edition(results.number);
-
-  const listed = cardRows(p.rows, results);
-  const list = listed.map((row, i) => {
-    const y = 384 + i * 49;
-    const figure = figureSvg(act(sceneOf(row.q).o[row.k], 0, '#c81e1e', '#ffffff', 0), '#c81e1e', row.q.options[row.k].label);
-    const b = m.box(figure), scale = Math.min(36 / (b.width + 2), 36 / (b.height + 2));
-    const share = row.total >= MIN_PLAYERS ? percent(row.pct, p.lang) : t.of(row.count, row.total);
-    const room = 292 - m.text(share, 18, 800) - 14;
-    const label = fitText(row.me, 17, 700, room, m);
-    const step = label.size * 1.08, first = y + 20 + label.size * 0.34 - ((label.lines.length - 1) * step) / 2;
+  const t = TEXT[p.lang], { results, lang } = { ...p }, list = stages(p.rows, results, lang);
+  const text = (s: string, x: number, y: number, size: number, weight: number, fill: string, end = false) =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${size.toFixed(1)}" font-weight="${weight}" fill="${fill}"${end ? ' text-anchor="end"' : ''}>${escape(s)}</text>`;
+  const use = (id: string, at: { x: number; y: number; scale: number }, colour = '') =>
+    `<use href="#card-${id}" transform="translate(${at.x.toFixed(1)} ${at.y.toFixed(1)}) scale(${at.scale.toFixed(3)})"${colour && ` color="${colour}"`}/>`;
+  const defs: string[] = [];
+  const middle = list.slice(0, -1).slice(0, 2);
+  const [first, between, foot] = [[270, 0, 214], [196, 144, 144], [152, 112, 108]][middle.length];
+  const band = (i: number, y: number, h: number, colour: string, inner: string) =>
+    `<g class="band" style="--n:${i}"><rect y="${y}" width="${CARD.width}" height="${h + 1}" fill="${colour}"/>${inner}</g>`;
+  /** A large number with a word, and an answer at the other end of the line. */
+  const caption = (y: number, n: number, word: string, answer: string, ink: string) => {
+    const number = thousands(n, lang), wide = m.text(number, 34, 800);
+    const from = LEFT + wide + 9 + m.text(word, 18, 700) + 18;
+    const fit = answer ? fitText(answer, 18, 700, RIGHT - from, m) : { lines: [], size: 0 };
+    const size = fit.lines.length > 1 ? Math.min(16, fit.size) : fit.size;
     return (
-      (i ? `<path d="M80 ${y - 4.5}H372" stroke="#3b1604" stroke-opacity=".14"/>` : '') +
-      `<rect x="28" y="${y}" width="40" height="40" rx="12" fill="#ffd56a"/>` +
-      `<g transform="translate(${(48 - (b.x + b.width / 2) * scale).toFixed(2)} ${(y + 20 - (b.y + b.height / 2) * scale).toFixed(2)}) scale(${scale.toFixed(3)})">${figure}</g>` +
-      label.lines.map((l, j) => text(l, 80, first + j * step, label.size, 700, 'fill="#3b1604"')).join('') +
-      text(share, 372, y + 26.5, 18, 800, `${end} fill="#c81e1e"`)
+      text(number, LEFT, y + 36, 34, 800, ink) + text(word, LEFT + wide + 9, y + 35, 18, 700, ink) +
+      fit.lines.map((l, i) => text(l, RIGHT, y + (fit.lines.length > 1 ? 25 + i * size * 1.05 : 35), size, 700, ink, true)).join('')
     );
+  };
+  /** You stand near the middle. */
+  const mine = (at: { x: number; y: number }[]) => {
+    const x = CARD.width / 2 - 8, y = (at[0].y + at[at.length - 1].y) / 2, off = (q: { x: number; y: number }) => Math.abs(q.x - x) + Math.abs(q.y - y) * 2;
+    return at.reduce((best, q, i) => (off(q) < off(at[best]) ? i : best), 0);
+  };
+
+  // Everyone who has played.
+  PEOPLE_HATS.forEach((hat, i) => defs.push(
+    `<g id="card-p${i}"><g fill="currentColor"><path d="M3 40V29a13 12 0 0 1 26 0v11z"/><circle cx="16" cy="10" r="8.5"/>${hat}</g><circle cx="13" cy="10" r="1.4" fill="${WHITE}"/><circle cx="19" cy="10" r="1.4" fill="${WHITE}"/></g>`,
+    `<g id="card-q${i}"><use href="#card-p${i}"/><circle cx="13" cy="10" r="1.6" fill="${INK}"/><circle cx="19" cy="10" r="1.6" fill="${INK}"/></g>`,
+  ));
+  const people = Math.min(results.players, MOST);
+  const crowd = places(people, 104, 56 + first - 3, { x: 0, y: -4, width: 32, height: 44 }, 2.6, 0.72)
+    .map((at, i, all) => {
+      if (i === mine(all)) return use('p0', at, RED);
+      const colour = (i * 7 + Math.floor(i / 34)) % 4;
+      return use(`${colour ? 'p' : 'q'}${(i * 5 + Math.floor(i / 10) * 3) % 8}`, at, [WHITE, BLUE, ORANGE, INK][colour]);
+    });
+
+  // Those who are still like you after each answer, acting it out.
+  const looks = [{ back: ORANGE, ink: WHITE }, { back: BLUE, ink: WHITE }];
+  const act1 = (row: Row, colour: string, eye: string) => figureSvg(act(sceneOf(row.q).o[row.k], 0, colour, eye, 0), colour, row.q.options[row.k].label);
+  const rest = middle.map(({ row, left, label }, i) => {
+    const y = 56 + first + i * between, { back, ink } = looks[i], n = Math.min(left + 1, MOST_ACTING);
+    defs.push(`<g id="card-a${i}">${act1(row, WHITE, back)}</g>`, `<g id="card-m${i}">${act1(row, RED, WHITE)}</g>`);
+    const b = m.box(act1(row, RED, WHITE)), x = Math.min(0, b.x), top = Math.min(-2, b.y);
+    const space = { x, y: top, width: Math.max(32, b.x + b.width) - x, height: 40 - top };
+    const row1 = places(n, y + 50, y + between - 1, space, 1.5, 1.04).map((at, j, all) => use(j === mine(all) ? `m${i}` : `a${i}`, at));
+    return band(i + 1, y, between, back, caption(y, left, t.likeMe, label, ink) + row1.join(''));
   });
 
+  // You.
+  const y = CARD.height - foot, last = list[list.length - 1], end = headline(list, results, lang);
+  const you = last ? act1(last.row, RED, WHITE) : figureSvg(act({}, 0, RED, WHITE, 0), RED, '');
+  const b = m.box(you), scale = Math.min((foot + 8) / (40 - Math.min(0, b.y)), 128 / Math.max(32, b.width), 4);
+  const edge = RIGHT + 4 - b.width * scale, room = edge - LEFT - 10;
+  const big = Math.min(50, (50 * room) / m.text(end.title, 50, 800)), under = fitText(end.line, 18, 700, room, m);
+  const start = y + foot / 2 - (under.lines.length > 1 ? 6 : -2);
+  const me =
+    text(end.title, LEFT, start, big, 800, RED) + under.lines.map((l, i) => text(l, LEFT, start + 25 + i * under.size * 1.08, under.size, 700, INK)).join('') +
+    `<g transform="translate(${(edge - b.x * scale).toFixed(1)} ${(CARD.height - 40 * scale).toFixed(1)}) scale(${scale.toFixed(3)})">${you}</g>`;
+
+  const badge = results.rank != null && results.rank >= 50 && results.players >= MIN_PLAYERS ? t.top(100 - results.rank) : t.edition(results.number);
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CARD.width} ${CARD.height}" font-family="'Baloo 2', 'Trebuchet MS', sans-serif">` +
-    '<defs><radialGradient id="night" gradientUnits="userSpaceOnUse" cx="200" cy="150" r="230"><stop stop-color="#7d2a16"/><stop offset="1" stop-color="#260904"/></radialGradient>' +
-    '<linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".22" stop-color="#d9931a"/><stop offset=".45" stop-color="#ffe08a"/><stop offset=".7" stop-color="#b9720c"/><stop offset="1" stop-color="#ffe7a3"/></linearGradient>' +
-    '<clipPath id="window"><path d="M7 296V35A28 28 0 0 1 35 7H365A28 28 0 0 1 393 35V296z"/></clipPath></defs>' +
-    `<rect width="${CARD.width}" height="${CARD.height}" rx="34" fill="url(#foil)"/>` +
-    '<rect x="6" y="6" width="388" height="528" rx="29" fill="#fff6dc"/>' +
-    `<g clip-path="url(#window)"><path d="M0 0H400V300H0z" fill="url(#night)"/>${print(p.rows, listed)}</g>` +
-    '<path d="M7 296H393" stroke="url(#foil)" stroke-width="5"/>' +
-    text('RarerMe', 26, 40, 21, 800, 'fill="#fff6dc" letter-spacing="-.4"') +
-    text(badge, 374, 39, 17, 700, `${end} fill="#ffd56a"`) +
-    text(title, 200, 340, big, 800, `${middle} fill="#c81e1e" letter-spacing="-1.2"`) +
-    under.lines.map((l, i) => text(l, 200, under.lines.length > 1 ? 357 + i * 15 : 363, under.lines.length > 1 ? Math.min(14, under.size) : under.size, 600, `${middle} fill="#3b1604"`)).join('') +
-    `${list.join('')}</svg>`
+    `<defs>${defs.join('')}<clipPath id="card-shape"><rect width="${CARD.width}" height="${CARD.height}" rx="34"/></clipPath></defs>` +
+    `<g clip-path="url(#card-shape)"><rect width="${CARD.width}" height="${CARD.height}" fill="${YELLOW}"/>` +
+    text('RarerMe', LEFT, 43, 22, 800, INK) + text(badge, RIGHT, 42, 18, 800, INK, true) +
+    band(0, 56, first, YELLOW, caption(56, results.players, t.playersCount(results.players), '', INK) + crowd.join('')) +
+    `${rest.join('')}${band(middle.length + 1, y, foot, CREAM, me)}</g></svg>`
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
-import { CARD, cardSvg, headline, type Box, type Measure } from '@/lib/card';
+import { CARD, cardSvg, inWords, type Box, type Measure } from '@/lib/card';
 import { TEXT, type Lang } from '@/lib/i18n';
 import type { Row } from '@/lib/summary';
 import type { Results } from '@/lib/types';
@@ -127,10 +127,9 @@ export function CardPanel({ lang, rows, results, children }: { lang: Lang; rows:
       if ((e as Error).name !== 'AbortError') save();
     }
   }
-  const { title, line } = headline(results, lang);
   return (
     <section className="finale">
-      <div className="card" role="img" aria-label={`${title}. ${line}`}>
+      <div className="card" role="img" aria-label={inWords(rows, results, lang)}>
         <div className="face" dangerouslySetInnerHTML={{ __html: svg }} />
         {svg && <span className="glint" aria-hidden="true" />}
       </div>

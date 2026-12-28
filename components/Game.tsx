@@ -369,7 +369,7 @@ export function Game() {
                 <button className="dark push" onClick={showResults} disabled={busy}>{text.seeRare}</button>
               </>
             )}
-            {screen === 'rank' && results && <RankPanel lang={lang} results={results} answers={answers} next={showMatches} />}
+            {screen === 'rank' && results && <RankPanel lang={lang} results={results} next={showMatches} />}
             {screen === 'wait' && results && <WaitPanel lang={lang} results={results} answered={answered} next={() => showAnswers('players')} />}
             {screen === 'match' && results && <MatchPanel lang={lang} results={results} answers={answers} step={step} next={() => showAnswers('players')} />}
             {screen === 'answers' && (

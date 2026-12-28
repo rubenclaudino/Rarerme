@@ -1,21 +1,18 @@
 'use client';
-import { useMemo } from 'react';
 import { MIN_ANSWERS, MIN_PLAYERS } from '@/lib/compare';
 import { TEXT, percent, thousands, type Lang } from '@/lib/i18n';
 import { narrow, optionIndex, question, translate } from '@/lib/questions';
-import { summary, type Row, type View } from '@/lib/summary';
+import type { Row, View } from '@/lib/summary';
 import type { Answers, Results } from '@/lib/types';
 import { BigNumber } from './BigNumber';
-import { Medal } from './People';
 
 /* The results screens. The layout follows the prototype, which is still being reviewed. */
 
-export function RankPanel({ lang, results, answers, next }: { lang: Lang; results: Results; answers: Answers; next: () => void }) {
+export function RankPanel({ lang, results, next }: { lang: Lang; results: Results; next: () => void }) {
   const t = TEXT[lang], r = results.rank!, rare = r >= 50, others = results.players - 1;
   const many = results.players >= MIN_PLAYERS;
   return (
     <>
-      <Medal rows={useMemo(() => summary(answers, results), [answers, results])} />
       <div aria-live="polite" className="result">
         <span className="say">{rare ? t.rarerThan : t.fitBetter}</span>
         <BigNumber lang={lang} text={many ? `${rare ? r : 100 - r}%` : t.of(rare ? results.below : results.above, others)} ms={1300} />

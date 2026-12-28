@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Db } from './db';
-import { MIN_ANSWERS, singleOut } from './compare';
+import { MIN_ANSWERS, shrink, singleOut } from './compare';
 import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question } from './questions';
 import type { Answers, Me, Results, Tally } from './types';
 
@@ -127,7 +127,7 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
     below,
     above,
     steps: singleOut(groups, ids, shares),
-    cardSteps: singleOut(groups, ids, shares, mine.map((q) => !q.personal)),
+    cardSteps: shrink(groups, ids, mine.map((q) => !q.personal)),
     tallies: all,
   };
 }

@@ -11,16 +11,15 @@ const size = (groups: Group[]) => groups.reduce((n, g) => n + g.players, 0);
 
 /**
  * The fewest of your answers that single you out. Counted player by player, never by multiplying
- * percentages. `others` excludes you; `shares[i]` is how many players gave your answer i,
- * and `allowed` can leave answers out.
+ * percentages. `others` excludes you; `shares[i]` is how many players gave your answer i.
  */
-export function singleOut(others: Group[], ids: string[], shares: number[], allowed?: boolean[]): Step[] {
+export function singleOut(others: Group[], ids: string[], shares: number[]): Step[] {
   const used: number[] = [];
   let left = others;
   while (left.length) {
     let best: { i: number; left: Group[]; n: number } | null = null;
     for (let i = 0; i < ids.length; i++) {
-      if (used.includes(i) || allowed?.[i] === false) continue;
+      if (used.includes(i)) continue;
       const kept = left.filter((g) => g.same.has(i));
       const n = size(kept);
       if (kept.length < left.length && (!best || n < best.n)) best = { i, left: kept, n };
@@ -39,6 +38,53 @@ export function singleOut(others: Group[], ids: string[], shares: number[], allo
     rest = kept;
   }
   return steps;
+}
+
+/**
+ * At most three of your answers that shrink the crowd to you in stages, for the card. The fewest possible would
+ * often go from everyone to nobody in one step. Every step leaves fewer players, and is counted, never estimated.
+ */
+export function shrink(others: Group[], ids: string[], allowed: boolean[]): Step[] {
+  const all = size(others);
+  type Kept = { i: number; left: Group[]; n: number };
+  const after = (from: Group[], used: number[]): Kept[] => {
+    const now = size(from);
+    return ids
+      .flatMap((_, i) => (allowed[i] && !used.includes(i) ? [{ i, left: from.filter((g) => g.same.has(i)) }] : []))
+      .map((k) => ({ ...k, n: size(k.left) }))
+      .filter((k) => k.n < now);
+  };
+  const like = ids.map((_, i) => size(others.filter((g) => g.same.has(i))));
+  /** Of answers that leave equally few, the rarest is the most telling. */
+  const smallest = (list: Kept[]) => list.reduce<Kept | null>((a, b) => (!a || b.n < a.n || (b.n === a.n && like[b.i] < like[a.i]) ? b : a), null);
+  const near = (list: Kept[], goal: number) =>
+    list.filter((k) => k.n > 0).sort((a, b) => Math.abs(Math.log(a.n / goal)) - Math.abs(Math.log(b.n / goal))).slice(0, 5);
+  const steps = (path: Kept[]) => path.map((k) => ({ question: ids[k.i], left: k.n }));
+  const end = (path: Kept[]) => path[path.length - 1].n;
+
+  // The most direct way, in case a gradual one ends with more players.
+  const direct: Kept[] = [];
+  for (let from = others; from.length && direct.length < 3; from = direct[direct.length - 1].left) {
+    const next = smallest(after(from, direct.map((k) => k.i)));
+    if (!next) break;
+    direct.push(next);
+  }
+  if (!direct.length) return [];
+
+  let best = direct;
+  const better = (path: Kept[]) => {
+    if (end(path) < end(best) || (end(path) === end(best) && path.length > best.length)) best = path;
+  };
+  for (const first of near(after(others, []), all ** (2 / 3))) {
+    for (const second of near(after(first.left, [first.i]), all ** (1 / 3))) {
+      const third = smallest(after(second.left, [first.i, second.i]));
+      better(third ? [first, second, third] : [first, second]);
+      if (best.length === 3 && end(best) === 0 && best !== direct) return steps(best);
+    }
+    const last = smallest(after(first.left, [first.i]));
+    if (last) better([first, last]);
+  }
+  return steps(best);
 }
 
 /** Percentages for a crowd of 100, always adding up to 100, with at least one person for `keep`. */

@@ -78,18 +78,17 @@ body:has([data-screen='share']) { background: radial-gradient(120% 80% at 50% 35
 .finale { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
 .card { position: relative; width: min(100%, max(270px, (100dvh - 152px) * .7407)); aspect-ratio: 400 / 540; border-radius: 8.5% / 6.3%; overflow: hidden; box-shadow: 0 10px 40px rgb(0 0 0 / .45); animation: rise .7s cubic-bezier(.2, .9, .3, 1.15) both; }
 .face svg { width: 100%; height: auto; }
-.glint { position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 44%, rgb(255 255 255 / .5) 50%, transparent 56%); transform: translateX(-60%); animation: glint 1.1s 1.3s ease-in-out both; pointer-events: none; }
-.face .ridge { animation: ridge .5s calc(.25s + var(--n) * 55ms) ease-out both; }
-@keyframes ridge { from { opacity: 0; } }
+.glint { position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 44%, rgb(255 255 255 / .5) 50%, transparent 56%); transform: translateX(-60%); animation: glint 1.1s 2s ease-in-out both; pointer-events: none; }
+.face .band { animation: band .5s calc(.3s + var(--n) * .45s) cubic-bezier(.2, .9, .3, 1.1) both; }
+@keyframes band { from { opacity: 0; transform: translateY(24px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.92) rotate(-2deg); } }
 @keyframes glint { to { transform: translateX(60%); } }
-@media (prefers-reduced-motion: reduce) { .card, .face .ridge { animation: none; } .glint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .face .band { animation: none; } .glint { display: none; } }
 .actions { position: relative; z-index: 1; display: flex; gap: 10px; width: 100%; max-width: 342px; }
 .gold { flex: 1; min-height: 54px; border-radius: 27px; background: linear-gradient(#ffd96f, #f3ae24); color: var(--ink); font-size: 19px; font-weight: 800; }
 .gold:disabled { opacity: .7; }
 .round { width: 54px; height: 54px; border-radius: 27px; display: grid; place-items: center; background: rgb(255 246 220 / .14); color: var(--cream); }
 .finale .links { width: 100%; max-width: 342px; justify-content: center; margin: -8px 0 0; }
-.medal { position: absolute; right: 0; top: 52px; width: 112px; height: 112px; }
 
 .number { display: grid; gap: 12px; }
 .number input { font: inherit; box-sizing: border-box; width: 100%; height: 84px; border: 0; border-radius: 28px; background: var(--cream); color: var(--red); text-align: center; font-size: 44px; font-weight: 800; }

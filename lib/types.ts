@@ -16,7 +16,7 @@ export type Results = {
   above: number;
   /** The fewest of your answers that single you out, commonest first, with how many others are left after each. */
   steps: Step[];
-  /** The same without personal answers, for the card you can share. */
+  /** For the card you can share: up to three answers that shrink the crowd in stages. Never personal ones. */
   cardSteps: Step[];
   tallies: Record<string, Tally>;
 };

@@ -162,7 +162,8 @@ test('the card is singled out without personal answers', async () => {
   await add(pick());
   await add(pick(open[1]));
   const r = (await getResults(db, me))!;
-  expect(r.cardSteps).toEqual([{ question: QUESTIONS[open[0]].id, left: 0 }]);
+  expect(r.cardSteps.at(-1)).toEqual({ question: QUESTIONS[open[0]].id, left: 0 });
+  expect(r.cardSteps.some((x) => QUESTIONS.find((q) => q.id === x.question)!.personal)).toBe(false);
   // Someone who differs only in a personal answer: the card must not claim that you are the only one.
   await add(pick(open[0]));
   const again = (await getResults(db, me))!;

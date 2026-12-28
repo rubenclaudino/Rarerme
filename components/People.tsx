@@ -3,8 +3,6 @@ import { memo, useEffect, useRef, useState } from 'react';
 import drawings from '@/content/drawings.json';
 import { TYPED, type Figure, type Person, type Prop } from '@/lib/crowd';
 import { PARTS, typedShirt } from '@/lib/drawing';
-import { print } from '@/lib/print';
-import type { Row } from '@/lib/summary';
 
 const OVER = drawings.over as Record<string, string>;
 const SPRITE =
@@ -103,14 +101,5 @@ export function Hero({ figure, sun, ruler }: { figure: Figure; sun: boolean; rul
         </div>
       </div>
     </div>
-  );
-}
-
-/** Your print as a small medal. */
-export function Medal({ rows }: { rows: Row[] }) {
-  return (
-    <svg className="medal" viewBox="50 1 300 300" aria-hidden="true" dangerouslySetInnerHTML={{
-      __html: `<circle cx="200" cy="151" r="150" fill="#3b1604"/><circle cx="200" cy="151" r="142" fill="none" stroke="#f3b63a" stroke-width="3"/>${print(rows, rows.filter((r) => !r.q.personal).slice(0, 3))}`,
-    }} />
   );
 }

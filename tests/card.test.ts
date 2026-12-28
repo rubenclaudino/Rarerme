@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { cardRows, cardSvg, headline, type Measure } from '@/lib/card';
-import { print } from '@/lib/print';
+import { cardSvg, headline, places, stages, type Measure } from '@/lib/card';
+import { shrink } from '@/lib/compare';
 import { QUESTIONS } from '@/lib/questions';
 import { summary } from '@/lib/summary';
 import type { Answers, Results } from '@/lib/types';
@@ -12,38 +12,56 @@ const results = (a: Answers, more: Partial<Results> = {}): Results => ({
   tallies: Object.fromEntries(QUESTIONS.filter((q) => a[q.id]).map((q) => [q.id, { counts: q.id === 'q044' ? [1, 4] : q.options.map(() => 1), total: 5 }])),
 });
 
+const step = (question: string, left: number) => ({ question, left });
+const drawn = (a: Answers, r: Results, lang: 'en' | 'pt' = 'en') => cardSvg({ lang, rows: summary(a, r, lang), results: r }, m);
+
 test('personal answers never reach the card', () => {
-  for (let k = 0; k < 12; k++) {
-    const a = answers(k), r = results(a);
-    const shown = cardRows(summary(a, r), r);
-    expect(shown).toHaveLength(3);
-    expect(shown.every((row) => !row.q.personal)).toBe(true);
+  const a = answers(1), personal = QUESTIONS.find((q) => q.personal)!;
+  const r = results(a, { cardSteps: [step(personal.id, 0)] });
+  expect(stages(summary(a, r), r, 'en')).toEqual([]);
+});
+
+test('the last words claim only what was counted', () => {
+  const a = answers(0), end = (more: Partial<Results>, lang: 'en' | 'pt' = 'en') => {
+    const r = results(a, more);
+    return headline(stages(summary(a, r, lang), r, lang), r, lang);
+  };
+  expect(end({ cardSteps: [step('q001', 0)] })).toEqual({ title: 'Only me', line: 'Left-handed' });
+  expect(end({ cardSteps: [step('q001', 3), step('q036', 2)] })).toEqual({ title: '2 like me', line: 'Reaches for milk chocolate' });
+  expect(end({}).title).toBe('Player 5');
+  expect(end({ players: 1, number: 1 }, 'pt').title).toBe('Jogador 1');
+});
+
+test('the card is one safe picture in both languages, for any number of players', () => {
+  const all = [step('q001', 300), step('q036', 40), step('q044', 0)];
+  for (const lang of ['en', 'pt'] as const) for (const players of [1, 2, 5, 341, 12_345]) for (let k = 0; k <= 3; k++) {
+    const a = answers(k), r = results(a, { players, cardSteps: players === 1 ? [] : all.slice(3 - k) }), svg = drawn(a, r, lang);
+    expect(svg).not.toMatch(/undefined|NaN|Infinity|<42/);
+    expect(svg).not.toMatch(/href="[^#]/);
+    expect(svg.match(/color="#c81e1e"/g)!.length).toBeGreaterThan(0);
+  }
+  const r = results(answers(1), { players: 37, cardSteps: all });
+  // Everyone who has played is really there: 37 in the crowd, one of them you.
+  expect(drawn(answers(1), r).match(/#card-[pq]\d" transform/g)).toHaveLength(37);
+});
+
+test('people fit in their band and stay inside the card', () => {
+  for (const n of [1, 2, 7, 38, 120, 400]) for (const width of [32, 60]) {
+    const at = places(n, 100, 200, { x: 0, y: -10, width, height: 50 }, 2.6, 0.72);
+    expect(at).toHaveLength(n);
+    for (const p of at) {
+      expect(p.x).toBeGreaterThanOrEqual(25.9);
+      expect(p.x + width * p.scale).toBeLessThanOrEqual(374.1);
+      expect(p.y - 10 * p.scale).toBeGreaterThanOrEqual(99.9);
+    }
   }
 });
 
-test('the headline claims only what was counted', () => {
-  const a = answers(0), step = (left: number) => [{ question: 'q001', left }];
-  expect(headline(results(a, { steps: step(0), cardSteps: step(0) }), 'en')).toEqual({ title: 'One of one', line: 'The only one of 5 players with this mix' });
-  expect(headline(results(a, { steps: step(0), cardSteps: step(1) }), 'en').line).toBe('1 answers set me apart from 4 other players'.replace('1 answers', '1 answer'));
-  expect(headline(results(a, { steps: step(2), cardSteps: step(2) }), 'en').title).toBe('Player 5');
-  expect(headline(results(a, { players: 1, number: 1 }), 'pt').title).toBe('Jogador 1');
-});
-
-test('the card is one safe picture in both languages', () => {
-  for (const lang of ['en', 'pt'] as const) {
-    const a = answers(1), svg = cardSvg({ lang, rows: summary(a, results(a), lang), results: results(a) }, m);
-    expect(svg).not.toMatch(/undefined|NaN|<42/);
-    expect(svg).not.toContain('href=');
-  }
-});
-
-test('the print has a ridge for every question that is not personal, and differs when one answer does', () => {
-  const draw = (a: Answers) => { const r = results(a), rows = summary(a, r); return print(rows, cardRows(rows, r)); };
-  const a = answers(1), svg = draw(a), open = QUESTIONS.filter((q) => !q.personal), personal = QUESTIONS.find((q) => q.personal)!;
-  expect(svg.match(/<path/g)).toHaveLength(open.length);
-  expect(svg.match(/#ff5038/g)).toHaveLength(3);
-  expect(draw(a)).toBe(svg);
-  expect(draw({ ...a, [open[0].id]: open[0].options[0].id })).not.toBe(svg);
-  expect(draw({ ...a, [personal.id]: personal.options[0].id })).toBe(svg);
-  expect(draw({ q001: 'left' })).not.toMatch(/undefined|NaN/);
+test('the crowd shrinks in stages, and ends as small as three answers can make it', () => {
+  // 100 others. Answer d alone rules out everyone, a and b do it gradually, and p is personal.
+  const others = Array.from({ length: 100 }, (_, i) => ({ same: new Set([...(i < 25 ? [0] : []), ...(i < 5 ? [1] : []), 3]), players: 1 }));
+  const steps = shrink(others, ['a', 'b', 'd', 'p'], [true, true, true, false]);
+  expect(steps).toEqual([{ question: 'a', left: 25 }, { question: 'b', left: 5 }, { question: 'd', left: 0 }]);
+  expect(shrink([], ['a'], [true])).toEqual([]);
+  expect(shrink([{ same: new Set([0]), players: 4 }], ['a'], [true])).toEqual([]);
 });

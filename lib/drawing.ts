@@ -3,6 +3,8 @@ import { TYPED, type Figure } from './crowd';
 import { shirt } from './numbers';
 
 export const PARTS = drawings.parts as Record<string, string>;
+/** The eight heads in the crowd, the first without a hat. */
+export const PEOPLE_HATS = drawings.hats;
 const BODY = '<path d="M3 40V29a13 12 0 0 1 26 0v11z"/><circle cx="16" cy="10" r="8.5"/>';
 
 export const escape = (t: string) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
