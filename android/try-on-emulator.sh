@@ -29,8 +29,26 @@ open_app() { # name, extra browser flag
   echo "::notice::$1: address bar $(grep -c 'rarerme-w3ul.onrender.com' "shots/$1.xml"), texts: $(grep -oE '(text|content-desc)="[^"]+"' "shots/$1.xml" | head -12 | tr '\n' ' ')"
 }
 
-open_app as-is ''
-grep -q 'rarerme-w3ul.onrender.com' shots/as-is.xml || fail "as-is: no address bar found, so the next check proves nothing"
-open_app full-screen "--disable-digital-asset-link-verification-for-url=\"$site\""
-grep -q 'rarerme-w3ul.onrender.com' shots/full-screen.xml && fail "full-screen: the address bar still shows"
+why() { # what Android says about the app and the browser, when a check failed
+  echo "::warning::$1: $(sed -n '/START u0.*com.rarerme.app/,$p' "shots/$1.log" \
+    | grep -E ' (ActivityManager|ActivityTaskManager|AndroidRuntime|RarerMe|lowmemorykiller|DEBUG|cr_[A-Za-z]*|chromium|am_[a-z_]*) *:' \
+    | grep -E 'rarerme|RarerMe|chrome|AndroidRuntime|lowmemory|FATAL|cr_' | grep -v 'START u0.*from uid 2000' \
+    | cut -c7-240 | head -30 | sed ':a;N;$!ba;s/\n/%0A/g')"
+}
+
+# Each kind of opening is tried more than once, because a fault here can come and go.
+for try in 1 2; do
+  before=$failed; failed=0
+  open_app as-is-$try ''
+  grep -q 'rarerme-w3ul.onrender.com' shots/as-is-$try.xml || fail "as-is-$try: no address bar found"
+  [ $failed = 0 ] || why as-is-$try
+  [ $before = 0 ] || failed=1
+done
+for try in 1 2 3; do
+  before=$failed; failed=0
+  open_app full-screen-$try "--disable-digital-asset-link-verification-for-url=\"$site\""
+  grep -q 'rarerme-w3ul.onrender.com' shots/full-screen-$try.xml && fail "full-screen-$try: the address bar still shows"
+  [ $failed = 0 ] || why full-screen-$try
+  [ $before = 0 ] || failed=1
+done
 exit $failed
