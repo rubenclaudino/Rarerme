@@ -4,18 +4,18 @@ import { api } from '@/lib/api';
 import { MIN_ANSWERS, MIN_PLAYERS } from '@/lib/compare';
 import { LANGUAGES, TEXT, type Lang } from '@/lib/i18n';
 import { RED, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, shareCrowd, sceneOf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
-import { QUESTIONS, besideNumber, firstRound, isOpen, narrow, optionIndex, translate, type Question } from '@/lib/questions';
+import { PLAY, QUESTIONS, SESSION, besideNumber, isOpen, narrow, optionIndex, translate, type Question } from '@/lib/questions';
 import { toNumber } from '@/lib/numbers';
 import { reveal } from '@/lib/reveal';
 import { Sound } from '@/lib/sound';
-import { rarest, summary, type View } from '@/lib/summary';
+import { headline, rarest, summary, type View } from '@/lib/summary';
 import type { Answers, Others, Results, Tally } from '@/lib/types';
 import { BigNumber, calm } from './BigNumber';
 import { CardPanel } from './Card';
 import { Crowd, Hero, Sprite } from './People';
 import { AnswersPanel, MatchPanel, RankPanel, WaitPanel } from './ResultPanels';
 
-type Screen = 'start' | 'consent' | 'ask' | 'show' | 'done' | 'rank' | 'match' | 'wait' | 'answers' | 'share';
+type Screen = 'start' | 'consent' | 'ask' | 'show' | 'rank' | 'match' | 'wait' | 'answers' | 'share';
 const SKIPPED = 'rarerme-skipped', MUTED = 'rarerme-muted', LANGUAGE = 'rarerme-language';
 
 /** Storage can be blocked by the browser. The game works without it. */
@@ -60,13 +60,12 @@ export function Game() {
   const sound = () => (soundRef.current ??= new Sound());
   const heading = useRef<HTMLHeadingElement>(null);
 
-  const list = useMemo(() => (personalOk === false ? QUESTIONS.filter((q) => !q.personal) : QUESTIONS), [personalOk]);
+  const list = useMemo(() => (personalOk === false ? PLAY.filter((q) => !q.personal) : PLAY), [personalOk]);
   const text = TEXT[lang];
   const whole = translate(list[Math.min(i, list.length - 1)], lang);
   // Once answered, an open question is your answer against all the others.
   const q = useMemo(() => (tally ? narrow(whole, answers[whole.id], lang) : whole), [whole, tally, answers, lang]);
   const answered = list.filter((x) => answers[x.id]).length;
-  const first = firstRound(list);
   const open = (a: Answers, s: string[]) => list.findIndex((x) => !a[x.id] && !s.includes(x.id));
 
   const load = useCallback(async () => {
@@ -147,17 +146,19 @@ export function Game() {
     setSkipped([]);
     ask(Math.max(0, open(answers, [])));
   }
-  /** The question after this one, or null at the end of a round, where the results come first. */
+  /** The question after this one, or null at the end of a session, where the result comes first. */
   function following(skips = skipped) {
+    if (!again && tally && answered % SESSION === 0) return null;
     let at = i + 1;
     if (!again) while (at < list.length && (answers[list[at].id] || skips.includes(list[at].id))) at++;
-    return at >= list.length || (!again && i < first && at >= first) ? null : at;
+    return at < list.length ? at : null;
   }
   function advance(skips = skipped) {
     const at = following(skips);
     if (at != null) return ask(at);
+    if (answered) return void showResults();
     setTally(null);
-    setScreen(answered ? 'done' : 'start');
+    setScreen('start');
   }
   const pick = (option: string) =>
     attempt(async () => {
@@ -188,10 +189,10 @@ export function Game() {
       setPersonalOk(ok);
       if (ok) return ask(i, true);
       // The list is about to lose its personal questions, so find the same place in the shorter one.
-      const rest = QUESTIONS.filter((x) => !x.personal);
-      const after = QUESTIONS.slice(QUESTIONS.findIndex((x) => x.id === q.id));
+      const rest = PLAY.filter((x) => !x.personal);
+      const after = PLAY.slice(PLAY.findIndex((x) => x.id === q.id));
       const at = rest.findIndex((x) => after.includes(x) && (again || (!answers[x.id] && !skipped.includes(x.id))));
-      if (at < 0) return setScreen(answered ? 'done' : 'start');
+      if (at < 0) return setScreen('start');
       setI(at);
       sound().ask(rest[at].id);
       setScreen('ask');
@@ -199,8 +200,8 @@ export function Game() {
 
   const rows = useMemo(() => (results ? summary(answers, results, lang) : []), [results, answers, lang]);
   const shown = rarest(rows, view);
-  /** With few players the first result is your rarest answer. Personal ones only if there is nothing else. */
-  const leading = results && results.players < MIN_PLAYERS ? (rows.find((x) => !x.q.personal) ?? rows[0]) : null;
+  /** With few players the first result is your rarest answer. */
+  const leading = results && results.players < MIN_PLAYERS ? headline(rows) : null;
   const showResults = () =>
     attempt(async () => {
       const r = await api.results();
@@ -284,8 +285,12 @@ export function Game() {
   const typed = narrow(translate(QUESTIONS.find(isOpen)!, lang), answers[QUESTIONS.find(isOpen)!.id], lang).options[0].label;
   const left = list.length - answered;
   const last = following() == null;
-  /** The first question still open, and how many there are. In the second round they are called new. */
-  const at = open(answers, skipped), waiting = list.filter((x) => !answers[x.id] && !skipped.includes(x.id)).length;
+  const waiting = list.filter((x) => !answers[x.id] && !skipped.includes(x.id)).length;
+  /** Answers in the current session. It follows from the total, so a player who comes back carries on in the same one. */
+  const inSession = screen === 'show' ? ((answered - 1) % SESSION) + 1 : answered % SESSION;
+  /** How many questions the next session has. Skipped ones come back once nothing else is left. */
+  const more = Math.min(SESSION - (answered % SESSION), waiting || left);
+  const next = left > 0 ? { label: text.more(more), go: () => begin(false) } : null;
   const inQuestion = screen === 'ask' || screen === 'show';
 
   return (
@@ -300,7 +305,10 @@ export function Game() {
               <path d={muted ? 'M15 8.5l5 5M20 8.5l-5 5' : 'M14.5 8a4.2 4.2 0 0 1 0 6M17 5.5a7.8 7.8 0 0 1 0 11'} />
             </svg>
           </button>
-          {inQuestion && <span className="count">{text.place(i + 1, i < first ? first : list.length)}</span>}
+          {inQuestion && <span className="count">
+            {again ? text.place(i + 1, list.length) : text.place(inSession + (screen === 'ask' ? 1 : 0), Math.min(SESSION, inSession + Math.max(waiting, screen === 'ask' ? 1 : 0)))}
+            <small>{text.number(whole.number)}</small>
+          </span>}
         </div>
         <div className="tools">
           {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>{text.skip}</button>}
@@ -315,7 +323,7 @@ export function Game() {
 
       {screen === 'share' ? (
         <CardPanel lang={lang} rows={rows} results={results!}>
-          {left > 0 && <button className="text" onClick={() => begin(false)}>{text.more(left)}</button>}
+          {next && <button className="text" onClick={next.go}>{next.label}</button>}
         </CardPanel>
       ) : (
         <>
@@ -333,8 +341,8 @@ export function Game() {
                   </>
                 ) : answered ? (
                   <>
-                    <p className="lead">{text.welcome(answered, at >= 0 && at < first ? first : list.length)}</p>
-                    {left > 0 && <button className="dark" onClick={() => begin(false)}>{at >= first ? text.newOnes(waiting) : text.carryOn}</button>}
+                    <p className="lead">{text.welcome(answered, list.length)}</p>
+                    {left > 0 && <button className="dark" onClick={() => begin(false)}>{answered % SESSION ? text.carryOn : text.more(more)}</button>}
                     <button className={left > 0 ? 'light' : 'dark'} onClick={showResults} disabled={busy}>{text.seeResult}</button>
                     <div className="links">
                       <button className="text" onClick={() => begin(true)}>{text.change}</button>
@@ -344,7 +352,7 @@ export function Game() {
                   </>
                 ) : (
                   <>
-                    <p className="lead">{text.intro(first)}</p>
+                    <p className="lead">{text.intro(SESSION)}</p>
                     <button className="dark" onClick={() => begin(false)}>{text.findOut}</button>
                     <p className="note">{text.privacy}</p>
                   </>
@@ -393,17 +401,9 @@ export function Game() {
                 </div>
               </>
             )}
-            {screen === 'done' && (
-              <>
-                <h1 ref={heading} tabIndex={-1} className="title">{text.done(answered)}</h1>
-                <p className="lead">{text.whereYouStand}</p>
-                <button className="dark push" onClick={showResults} disabled={busy}>{text.seeRare}</button>
-                {at >= first && <button className="light" onClick={() => begin(false)}>{text.newOnes(waiting)}</button>}
-              </>
-            )}
-            {screen === 'rank' && results && <RankPanel lang={lang} results={results} rarest={leading} toCard={showCard} next={showMatches} />}
-            {screen === 'wait' && results && <WaitPanel lang={lang} results={results} answered={answered} toCard={showCard} next={() => showAnswers('players')} />}
-            {screen === 'match' && results && <MatchPanel lang={lang} results={results} answers={answers} step={step} toCard={showCard} next={() => showAnswers('players')} />}
+            {screen === 'rank' && results && <RankPanel lang={lang} results={results} rarest={leading} play={next} toCard={showCard} next={showMatches} />}
+            {screen === 'wait' && results && <WaitPanel lang={lang} results={results} answered={answered} play={next} toCard={showCard} next={() => showAnswers('players')} />}
+            {screen === 'match' && results && <MatchPanel lang={lang} results={results} answers={answers} step={step} play={next} toCard={showCard} next={() => showAnswers('players')} />}
             {screen === 'answers' && (
               <AnswersPanel
                 lang={lang}

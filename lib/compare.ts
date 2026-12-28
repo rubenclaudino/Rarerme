@@ -4,13 +4,20 @@ import type { Step } from './types';
 export const MIN_PLAYERS = 100;
 export const MIN_ANSWERS = 10;
 
-/** Players grouped by which of your answers they share. `same` holds the positions of those answers. */
-export type Group = { same: Set<number>; players: number };
+/** Other players need this many answers to the same questions as you to be compared with you. */
+export const MIN_SHARED = 5;
+
+/**
+ * Players grouped by how they answered your questions. `same` and `other` hold the positions where they gave your
+ * answer or another one. A position in neither is a question they have not answered yet.
+ */
+export type Group = { same: Set<number>; other: Set<number>; players: number };
 
 const size = (groups: Group[]) => groups.reduce((n, g) => n + g.players, 0);
 
 /**
- * The fewest of your answers that single you out. Counted player by player, never by multiplying
+ * The fewest of your answers that single you out. Only a different answer rules a player out: someone who has not
+ * reached a question may still be like you. Counted player by player, never by multiplying
  * percentages. `others` excludes you; `shares[i]` is how many players gave your answer i.
  */
 export function singleOut(others: Group[], ids: string[], shares: number[]): Step[] {
@@ -20,7 +27,7 @@ export function singleOut(others: Group[], ids: string[], shares: number[]): Ste
     let best: { i: number; left: Group[]; n: number } | null = null;
     for (let i = 0; i < ids.length; i++) {
       if (used.includes(i)) continue;
-      const kept = left.filter((g) => g.same.has(i));
+      const kept = left.filter((g) => !g.other.has(i));
       const n = size(kept);
       if (kept.length < left.length && (!best || n < best.n)) best = { i, left: kept, n };
     }
@@ -32,7 +39,7 @@ export function singleOut(others: Group[], ids: string[], shares: number[]): Ste
   const steps: Step[] = [];
   let rest = others;
   for (const i of used) {
-    const kept = rest.filter((g) => g.same.has(i));
+    const kept = rest.filter((g) => !g.other.has(i));
     // In this order an answer may no longer rule anyone out. Then it is not worth a step.
     if (kept.length < rest.length) steps.push({ question: ids[i], left: size(kept) });
     rest = kept;
@@ -42,7 +49,8 @@ export function singleOut(others: Group[], ids: string[], shares: number[]): Ste
 
 /**
  * At most three of your answers that shrink the crowd to you in stages, for the card. The fewest possible would
- * often go from everyone to nobody in one step. Every step leaves fewer players, and is counted, never estimated.
+ * often go from everyone to nobody in one step. Every step leaves fewer players, and is counted, never estimated. The
+ * card says that everyone left gave this answer, so nearly all of them must have: at most 5% may not have answered yet.
  */
 export function shrink(others: Group[], ids: string[], allowed: boolean[], dull: boolean[] = []): Step[] {
   const all = size(others);
@@ -50,9 +58,9 @@ export function shrink(others: Group[], ids: string[], allowed: boolean[], dull:
   const after = (from: Group[], used: number[]): Kept[] => {
     const now = size(from);
     return ids
-      .flatMap((_, i) => (allowed[i] && !used.includes(i) ? [{ i, left: from.filter((g) => g.same.has(i)) }] : []))
+      .flatMap((_, i) => (allowed[i] && !used.includes(i) ? [{ i, left: from.filter((g) => !g.other.has(i)) }] : []))
       .map((k) => ({ ...k, n: size(k.left) }))
-      .filter((k) => k.n < now);
+      .filter((k) => k.n < now && size(k.left.filter((g) => !g.same.has(k.i))) <= k.n * 0.05);
   };
   const like = ids.map((_, i) => size(others.filter((g) => g.same.has(i))));
   /** Of answers that leave equally few, the rarest is the most telling. `dull` answers lose a tie. */

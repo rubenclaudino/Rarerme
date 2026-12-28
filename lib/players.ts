@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Db } from './db';
-import { MIN_ANSWERS, shrink, singleOut } from './compare';
-import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question, saysLittle, type Question } from './questions';
+import { MIN_ANSWERS, MIN_SHARED, shrink, singleOut } from './compare';
+import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question, saysLittle } from './questions';
 import type { Answers, Me, Others, Results, Tally } from './types';
 
 /** Something the player's request got wrong, as opposed to a failure on our side. */
@@ -87,39 +87,18 @@ export async function forget(db: Db, id: string | null) {
 }
 
 /**
- * The questions you can be compared on: those that nearly all comparable players answered too. Otherwise someone who
- * was never asked a newer question would look different from you. At least ten stay, those with the most answers.
- */
-async function shared(db: Db, id: string, answered: Question[]): Promise<Question[]> {
-  const ids = answered.map((q) => q.id);
-  const rows = await db.query(
-    `with others as (
-       select player_id from answers where question_id = any($1) and player_id <> $2 group by 1 having count(*) >= $3
-     )
-     select question_id, count(*)::int as n, (select count(*)::int from others) as players
-     from answers join others using (player_id) where question_id = any($1) group by 1`,
-    [ids, id, Math.min(MIN_ANSWERS, ids.length)],
-  );
-  const by = new Map(rows.map((r) => [r.question_id, r.n as number])), count = (q: Question) => by.get(q.id) ?? 0;
-  const tenth = answered.map(count).sort((a, b) => b - a)[Math.min(MIN_ANSWERS, ids.length) - 1];
-  const enough = Math.min(tenth, 0.8 * ((rows[0]?.players as number) ?? 0));
-  return answered.filter((q) => count(q) >= enough);
-}
-
-/**
- * How you compare. Only questions you answered count, and only players who answered enough of them.
+ * How you compare. You and another player are compared only on the questions that you both answered, so nobody counts
+ * as different, rarer or more typical because of a question they have not reached.
  * Each answer scores log2(1/share), so one very rare answer counts for more than several slightly
  * unusual ones. This reads every player's answers: at tens of thousands of players, cache the scores.
  */
 export async function getResults(db: Db, id: string | null): Promise<Results | null> {
   const me = await getMe(db, id);
   if (!me) return null;
-  const answered = QUESTIONS.filter((q) => me.answers[q.id]);
-  if (!answered.length) return null;
-  const all = await tallies(db, answered.map((q) => q.id), me.answers);
-  const mine = await shared(db, id!, answered);
+  const mine = QUESTIONS.filter((q) => me.answers[q.id]);
+  if (!mine.length) return null;
   const ids = mine.map((q) => q.id);
-  const needed = Math.min(MIN_ANSWERS, ids.length);
+  const all = await tallies(db, ids, me.answers);
 
   const rows = await db.query(
     `with mine as (
@@ -130,21 +109,25 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
      ), scored as (
        select a.player_id,
               avg(-ln(s.share)) as score,
-              array_agg((m.i - 1)::int order by m.i) filter (where a.option_id = m.option_id) as same_as_you
+              avg(-ln(own.share)) as mine,
+              array_agg((m.i - 1)::int order by m.i) filter (where a.option_id = m.option_id) as same_as_you,
+              array_agg((m.i - 1)::int order by m.i) filter (where a.option_id <> m.option_id) as unlike_you
        from answers a join mine m using (question_id) join shares s on s.question_id = a.question_id and s.option_id = a.option_id
+            join shares own on own.question_id = m.question_id and own.option_id = m.option_id
+       where a.player_id <> $3
        group by 1 having count(*) >= $4
-     ), you as (select score as mine from scored where player_id = $3)
-     select same_as_you, count(*)::int as n,
+     )
+     select same_as_you, unlike_you, count(*)::int as n,
             count(*) filter (where score < mine - 1e-9)::int as below,
             count(*) filter (where abs(score - mine) <= 1e-9)::int as same
-     from scored, you where player_id <> $3 group by 1`,
-    [ids, ids.map((q) => me.answers[q]), id, needed],
+     from scored group by 1, 2`,
+    [ids, ids.map((q) => me.answers[q]), id, Math.min(MIN_SHARED, ids.length)],
   );
   const sum = (k: string) => rows.reduce((n, r) => n + (r[k] as number), 0);
   const others = sum('n');
   const below = sum('below'), above = others - below - sum('same');
   const ranked = below + above > 0 && ids.length >= MIN_ANSWERS;
-  const groups = rows.map((r) => ({ same: new Set(r.same_as_you as number[] | null), players: r.n as number }));
+  const groups = rows.map((r) => ({ same: new Set(r.same_as_you as number[] | null), other: new Set(r.unlike_you as number[] | null), players: r.n as number }));
   const shares = mine.map((q) => all[q.id].counts[optionIndex(narrow(q, me.answers[q.id], 'en'), me.answers[q.id])]);
   const [{ n: number }] = await db.query(
     'select count(*)::int as n from players p join players y on y.id = $1 where (p.created_at, p.id) <= (y.created_at, y.id)',

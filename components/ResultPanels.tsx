@@ -8,18 +8,31 @@ import { BigNumber } from './BigNumber';
 
 /* The results screens. The layout follows the prototype, which is still being reviewed. */
 
-/** The card is one tap away from every result, so nobody takes an earlier screen for the end. */
-function Onward({ lang, toCard, more, next }: { lang: Lang; toCard: () => void; more: string; next: () => void }) {
+/** What the player can do next, until every question is answered. */
+type Play = { label: string; go: () => void } | null;
+
+/** Another session first, then the card and the next result. The card is one tap away from every result. */
+function Onward({ lang, play, toCard, more, next }: { lang: Lang; play: Play; toCard: () => void; more: string; next: () => void }) {
+  if (!play)
+    return (
+      <>
+        <button className="dark" onClick={toCard}>{TEXT[lang].meetSelf}</button>
+        <button className="light" onClick={next}>{more}</button>
+      </>
+    );
   return (
     <>
-      <button className="dark" onClick={toCard}>{TEXT[lang].meetSelf}</button>
-      <button className="light" onClick={next}>{more}</button>
+      <button className="dark" onClick={play.go}>{play.label}</button>
+      <div className="half">
+        <button className="light" onClick={toCard}>{TEXT[lang].meetSelf}</button>
+        <button className="light" onClick={next}>{more}</button>
+      </div>
     </>
   );
 }
 
 /** `rarest`: with few players a rank says little, so your rarest answer leads instead. */
-export function RankPanel({ lang, results, rarest, toCard, next }: { lang: Lang; results: Results; rarest: Row | null; toCard: () => void; next: () => void }) {
+export function RankPanel({ lang, results, rarest, play, toCard, next }: { lang: Lang; results: Results; rarest: Row | null; play: Play; toCard: () => void; next: () => void }) {
   const t = TEXT[lang], r = results.rank!, rare = r >= 50;
   return (
     <>
@@ -37,13 +50,13 @@ export function RankPanel({ lang, results, rarest, toCard, next }: { lang: Lang;
         </div>
       )}
       <p className="note">{rarest ? t.gaveIt(rarest.count, rarest.total) : t.outOf(results.players)}</p>
-      <div className="foot-note push"><Onward lang={lang} toCard={toCard} more={t.whoElse} next={next} /></div>
+      <div className="foot-note push"><Onward lang={lang} play={play} toCard={toCard} more={t.whoElse} next={next} /></div>
     </>
   );
 }
 
 /** Before a rank is possible: too few answers, or nobody to compare with. */
-export function WaitPanel({ lang, results, answered, toCard, next }: { lang: Lang; results: Results; answered: number; toCard: () => void; next: () => void }) {
+export function WaitPanel({ lang, results, answered, play, toCard, next }: { lang: Lang; results: Results; answered: number; play: Play; toCard: () => void; next: () => void }) {
   const t = TEXT[lang], more = MIN_ANSWERS - answered;
   return (
     <>
@@ -52,12 +65,12 @@ export function WaitPanel({ lang, results, answered, toCard, next }: { lang: Lan
         <BigNumber lang={lang} text={thousands(results.number, lang)} />
         <span className="say">{more > 0 ? t.answerMore(more) : results.players === 1 ? t.needOther : t.allEqual}</span>
       </div>
-      <div className="foot-note push"><Onward lang={lang} toCard={toCard} more={t.seeRarest} next={next} /></div>
+      <div className="foot-note push"><Onward lang={lang} play={play} toCard={toCard} more={t.seeRarest} next={next} /></div>
     </>
   );
 }
 
-export function MatchPanel({ lang, results, answers, step, toCard, next }: { lang: Lang; results: Results; answers: Answers; step: number; toCard: () => void; next: () => void }) {
+export function MatchPanel({ lang, results, answers, step, play, toCard, next }: { lang: Lang; results: Results; answers: Answers; step: number; play: Play; toCard: () => void; next: () => void }) {
   const t = TEXT[lang];
   const { steps, players } = results;
   const last = steps.length, left = step ? steps[step - 1].left : players - 1, end = step === last;
@@ -79,7 +92,7 @@ export function MatchPanel({ lang, results, answers, step, toCard, next }: { lan
       </div>
       <div className="foot-note push">
         {each > 1 && <p className="note">{t.standsFor(each)}</p>}
-        <Onward lang={lang} toCard={toCard} more={t.seeRarest} next={next} />
+        <Onward lang={lang} play={play} toCard={toCard} more={t.seeRarest} next={next} />
       </div>
     </>
   );

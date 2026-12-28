@@ -7,20 +7,31 @@ export type Option = { id: string; label: string; /** How the answer reads about
 export type Question = {
   id: string;
   text: string;
-  /** 2 for the second round, offered once the first is done. Its questions come last. */
-  round?: number;
+  /** The question's place in the bucket. Permanent, and the same for everyone. */
+  number: number;
+  section: string;
   /** Why the answer may be sensitive (health, ethnicity, religion), or null. These need the player's consent. */
   personal: string | null;
   options: Option[];
   /** A published figure. `place` says who it is about: never call a one-country survey the world. */
-  survey: { place: string; note: string; url: string } | null;
+  survey: { place: string; note: string; url: string | null } | null;
   /** Set once an open question is narrowed to your answer: which of its scenes and sounds each option uses. */
   scenes?: number[];
 };
 
 export const QUESTIONS = data as Question[];
-/** How many of these questions are in the first round. Results are offered after it. */
-export const firstRound = (list: Question[]) => list.filter((q) => q.round !== 2).length;
+/** Players answer this many questions, see their result, and choose whether to do more. */
+export const SESSION = 10;
+/**
+ * The order of play, the same for everyone so that players can be compared after one session. Every section is spread
+ * evenly over the whole bucket, so each session mixes basic and playful questions, and the basics of a section come first.
+ */
+export const PLAY = (() => {
+  const sections = new Map<string, Question[]>();
+  for (const q of QUESTIONS) sections.set(q.section, [...(sections.get(q.section) ?? []), q]);
+  const spread = [...sections.values()].flatMap((list) => list.map((q, i) => ({ q, at: (i + 0.5) / list.length })));
+  return spread.sort((a, b) => a.at - b.at || a.q.number - b.q.number).map((x) => x.q);
+})();
 export const PERSONAL = QUESTIONS.filter((q) => q.personal);
 const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
 export const question = (id: string) => byId.get(id);

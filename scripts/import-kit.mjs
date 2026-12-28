@@ -1,6 +1,6 @@
 // Brings a new batch of animated questions into the app.
 //   node scripts/import-kit.mjs <kit folder> <questions json>
-// Takes every question that is in the first or second bucket (the first and second round) and has a scene and sounds in the kit, in bucket
+// Takes every question that is in the first or second bucket and has a scene and sounds in the kit, in bucket
 // order, and rewrites content/ and public/sounds/. Made-up sample percentages are left out.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,13 +36,15 @@ const pairs = bucket
   .filter(([b, q]) => q && kit.scenes[b.id] && kit.sounds[b.id]);
 
 const questions = pairs.map(([b, q]) => {
-  if (!q.sample && !b.seed_source?.url) errors.push(`${q.id}: published figure without a source link`);
+  // Only a figure that follows from the calendar has no page to link to.
+  if (!q.sample && !b.seed_source?.url && b.seed_source?.name !== 'Calendar arithmetic') errors.push(`${q.id}: published figure without a source link`);
   for (const [what, n] of [['scenes', kit.scenes[q.id].o.length], ['sounds', kit.sounds[q.id].show.length]])
     if (n !== q.o.length) errors.push(`${q.id}: ${q.o.length} answers but ${n} ${what}`);
   return {
     id: q.id,
     text: q.q,
-    ...(b.bucket === 'second' ? { round: 2 } : {}),
+    number: b.order,
+    section: b.section,
     personal: b.sensitive,
     options: q.o.map(([label, survey, me, madeUp]) => ({
       // An answer already in the app keeps its id, whatever the bucket calls it now.
@@ -51,13 +53,14 @@ const questions = pairs.map(([b, q]) => {
       me,
       ...(q.sample || madeUp || survey == null ? {} : { survey }),
     })),
-    survey: q.sample ? null : { place: q.place, note: q.src, url: b.seed_source?.url },
+    survey: q.sample ? null : { place: q.place, note: q.src, url: b.seed_source?.url ?? null },
   };
 });
 // Stored answers point at these ids, so an id must never disappear once the app is live.
 for (const was of old) {
   const now = questions.find((q) => q.id === was.id);
   if (!now) errors.push(`${was.id}: was in the app and is now missing`);
+  else if (was.number && now.number !== was.number) errors.push(`${was.id}: its number changed from ${was.number} to ${now.number}`);
   else for (const o of was.options) if (!now.options.some((x) => x.id === o.id)) errors.push(`${was.id}: answer id "${o.id}" is gone`);
 }
 

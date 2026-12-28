@@ -16,6 +16,7 @@ header { position: relative; z-index: 5; flex: none; height: 44px; display: flex
 .brand { display: flex; align-items: center; }
 .tools { display: flex; align-items: center; gap: 6px; }
 .count { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.count small { margin-left: 6px; font-size: 14px; }
 .languages { display: flex; border-radius: 20px; background: var(--gold); }
 .languages button { min-height: 40px; padding: 0 12px; border-radius: 20px; background: none; font-size: 15px; font-weight: 700; }
 .languages [aria-pressed='true'] { background: var(--ink); color: var(--cream); }
@@ -35,6 +36,8 @@ h1 { font-size: 34px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px
 .light { background: var(--cream); }
 .pair { display: flex; flex-direction: row-reverse; gap: 10px; }
 .pair .dark { flex: 1; }
+.half { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.half button { font-size: 17px; padding: 0 10px; text-wrap: balance; }
 .pressed { background: #fff; box-shadow: inset 0 0 0 3px var(--ink); }
 .text { min-height: 44px; padding: 0 8px; background: none; font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .links { display: flex; justify-content: space-between; margin: -8px -8px 0; }

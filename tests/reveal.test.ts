@@ -1,8 +1,10 @@
 import { expect, test } from 'vitest';
 import portuguese from '@/content/pt-BR.json';
 import { percent } from '@/lib/i18n';
-import { QUESTIONS, translate } from '@/lib/questions';
+import { PLAY, translate, QUESTIONS } from '@/lib/questions';
 import { reveal } from '@/lib/reveal';
+import { headline, summary } from '@/lib/summary';
+import type { Results } from '@/lib/types';
 
 const hand = QUESTIONS.find((q) => q.id === 'q001')!; // has a survey
 const hair = QUESTIONS.find((q) => q.id === 'q002')!; // has none
@@ -39,4 +41,14 @@ test('every question and answer has a Portuguese text', () => {
     }
     if (q.survey) expect(t.place && t.note, q.id).toBeTruthy();
   }
+});
+
+test('each session leads with a new answer when several are equally rare', () => {
+  const after = (n: number) => {
+    const played = PLAY.slice(0, n);
+    const tallies = Object.fromEntries(played.map((q) => [q.id, { counts: q.options.map((_, i) => (i ? 0 : 1)), total: 5 }]));
+    return headline(summary(Object.fromEntries(played.map((q) => [q.id, q.options[0].id])), { tallies } as unknown as Results))!.q;
+  };
+  expect(after(10).personal).toBeNull();
+  expect(after(20).id).not.toBe(after(10).id);
 });

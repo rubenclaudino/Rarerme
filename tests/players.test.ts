@@ -5,7 +5,7 @@ import { singleOut, toHundred } from '@/lib/compare';
 import { BadRequest, countOthers, forget, getMe, getResults, saveAnswer, setConsent } from '@/lib/players';
 import samples from '@/content/samples.json';
 import { numberSound, toNumber } from '@/lib/numbers';
-import { PERSONAL, QUESTIONS } from '@/lib/questions';
+import { PERSONAL, PLAY, QUESTIONS, SESSION } from '@/lib/questions';
 
 let db: Db;
 beforeAll(async () => {
@@ -26,6 +26,8 @@ async function add(picks: (number | null)[]) {
     ]);
   return id;
 }
+/** Players who answered everything: whatever is not the same is different. */
+const group = (same: number[], players: number) => ({ same: new Set(same), other: new Set([0, 1, 2].filter((i) => !same.includes(i))), players });
 const common = Array<number>(20).fill(0);
 
 test('a first answer creates a player and counts it', async () => {
@@ -117,32 +119,40 @@ test('matches are counted player by player', async () => {
   ]);
 });
 
-test('questions that others were never asked do not set you apart', async () => {
-  const later = (k: number | null) => Array<number | null>(5).fill(k);
-  const before = await add([1, ...common.slice(1)]);
+test('questions that others have not reached do not set you apart', async () => {
+  const me = await add([1, ...common.slice(1), 0, 0, 0, 0, 0]);
   await add(common);
   await add([...common.slice(0, 19), 1]);
-  const old = (await getResults(db, before))!;
-  await db.query('delete from players where id = $1', [before]);
-  const me = await add([1, ...common.slice(1), ...later(0)]);
-  const now = (await getResults(db, me))!;
-  expect({ rank: now.rank, steps: now.steps, cardSteps: now.cardSteps }).toEqual({ rank: old.rank, steps: old.steps, cardSteps: old.cardSteps });
-  // Once others have answered them, they count.
-  await db.query('delete from players where id <> $1', [me]);
-  for (let i = 0; i < 4; i++) await add([1, ...common.slice(1), ...later(1)]);
-  expect((await getResults(db, me))!.steps).toHaveLength(1);
+  const before = (await getResults(db, me))!;
+  expect(before).toMatchObject({ players: 3, below: 1, above: 0 });
+  expect(before.steps.map((x) => x.question)).toEqual(['q001']);
+  // A twin who has only played six questions still matches you, and cannot be claimed on the card for the others.
+  await add([1, ...common.slice(1, 6)]);
+  const after = (await getResults(db, me))!;
+  expect(after.steps.at(-1)!.left).toBe(1);
+  expect(after.cardSteps.at(-1)!.left).toBe(1);
+  // Once they answer another question differently, they do not.
+  await add([1, ...common.slice(1, 6), 1]);
+  expect((await getResults(db, me))!.steps.at(-1)!.left).toBe(1);
+});
+
+test('every session mixes sections, and everyone plays the same order', () => {
+  expect(new Set(PLAY)).toEqual(new Set(QUESTIONS));
+  expect(new Set(QUESTIONS.map((q) => q.number)).size).toBe(QUESTIONS.length);
+  for (let i = 0; i + SESSION <= PLAY.length; i += SESSION)
+    expect(new Set(PLAY.slice(i, i + SESSION).map((q) => q.section)).size, `session ${i / SESSION + 1}`).toBeGreaterThanOrEqual(4);
 });
 
 test('singleOut stops when nothing tells you apart', () => {
-  expect(singleOut([{ same: new Set([0]), players: 3 }], ['a'], [4])).toEqual([]);
+  expect(singleOut([group([0], 3)], ['a'], [4])).toEqual([]);
   expect(singleOut([], ['a'], [1])).toEqual([]);
 });
 
 test('singleOut leaves out steps that rule nobody out', () => {
   // The first pick (c) keeps 1 player, then b removes them. Commonest first, a is never needed.
   const others = [
-    { same: new Set([0, 1]), players: 5 },
-    { same: new Set([0, 2]), players: 1 },
+    group([0, 1], 5),
+    group([0, 2], 1),
   ];
   expect(singleOut(others, ['a', 'b', 'c'], [7, 6, 2])).toEqual([
     { question: 'b', left: 5 },

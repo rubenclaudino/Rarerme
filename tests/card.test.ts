@@ -57,12 +57,15 @@ test('people fit in their band and stay inside the card', () => {
   }
 });
 
+/** Players who answered everything: whatever is not the same is different. */
+const group = (same: number[], players: number) => ({ same: new Set(same), other: new Set([0, 1, 2, 3].filter((i) => !same.includes(i))), players });
+
 test('the crowd shrinks in stages, and ends as small as three answers can make it', () => {
   // 100 others. Answer d alone rules out everyone, a and b do it gradually, and p is personal.
-  const others = Array.from({ length: 100 }, (_, i) => ({ same: new Set([...(i < 25 ? [0] : []), ...(i < 5 ? [1] : []), 3]), players: 1 }));
+  const others = Array.from({ length: 100 }, (_, i) => (group([...(i < 25 ? [0] : []), ...(i < 5 ? [1] : []), 3], 1)));
   const steps = shrink(others, ['a', 'b', 'd', 'p'], [true, true, true, false]);
   expect(steps).toEqual([{ question: 'a', left: 25 }, { question: 'b', left: 5 }, { question: 'd', left: 0 }]);
   expect(shrink([], ['a'], [true])).toEqual([]);
-  expect(shrink([{ same: new Set(), players: 4 }], ['a', 'b'], [true, true], [true, false])).toEqual([{ question: 'b', left: 0 }]);
-  expect(shrink([{ same: new Set([0]), players: 4 }], ['a'], [true])).toEqual([]);
+  expect(shrink([group([], 4)], ['a', 'b'], [true, true], [true, false])).toEqual([{ question: 'b', left: 0 }]);
+  expect(shrink([group([0], 4)], ['a'], [true])).toEqual([]);
 });
