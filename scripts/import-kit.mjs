@@ -51,7 +51,7 @@ const pick = (o) => Object.fromEntries(ids.map((id) => [id, o[id]]));
 const scenes = pick(kit.scenes);
 const sounds = pick(kit.sounds);
 
-const parts = new Set(['hShort', 'hShoulder', 'hLong']); // used by the rare self
+const parts = new Set();
 JSON.stringify(scenes, (_, v) => (typeof v === 'string' && kit.drawings[v] ? (parts.add(v), v) : v));
 
 const over = new Set(Object.values(scenes).flatMap((s) => s.o.flatMap((a) => (a.over ? [a.over[0]] : []))));
@@ -90,7 +90,6 @@ write('drawings.json', {
   hats: HATS,
   over: Object.fromEntries([...over].sort().map((k) => [k, kit.over[k]])),
   parts: Object.fromEntries([...parts].sort().map((k) => [k, kit.drawings[k]])),
-  spots: Object.fromEntries([...parts].sort().map((k) => [k, kit.spots[k] ?? 'no'])),
 });
 write('samples.json', [...used].sort());
 fs.copyFileSync(path.join(kitDir, 'movements.css'), 'content/movements.css');

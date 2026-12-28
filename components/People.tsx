@@ -1,22 +1,23 @@
 'use client';
-import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import drawings from '@/content/drawings.json';
-import type { Figure, Person, Prop, Self } from '@/lib/crowd';
+import { TYPED, type Figure, type Person, type Prop } from '@/lib/crowd';
+import { PARTS, typedShirt } from '@/lib/drawing';
+import { portrait, portraitDefs } from '@/lib/portrait';
+import type { Answers } from '@/lib/types';
 
-const PARTS = drawings.parts as Record<string, string>;
 const OVER = drawings.over as Record<string, string>;
 const SPRITE =
   '<g id="bod"><path d="M3 40V29a13 12 0 0 1 26 0v11z"/><circle cx="16" cy="10" r="8.5"/></g>' +
   drawings.hats.map((h, i) => `<g id="hat${i}">${h}</g>`).join('') +
   Object.entries(PARTS).map(([id, svg]) => `<g id="${id}">${svg}</g>`).join('') +
-  Object.entries(OVER).map(([id, svg]) => `<g id="over-${id}">${svg}</g>`).join('') +
-  (PARTS.bar ? '<g id="barbell" transform="translate(0 17)"><use href="#bar"/></g>' : '');
+  Object.entries(OVER).map(([id, svg]) => `<g id="over-${id}">${svg}</g>`).join('');
 
 /** Every drawing, defined once and reused by each person. The content is our own, from content/drawings.json. */
-export const Sprite = memo(function Sprite() {
+export const Sprite = memo(function Sprite({ typed }: { typed: string }) {
   return (
     <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
-      <defs dangerouslySetInnerHTML={{ __html: SPRITE }} />
+      <defs dangerouslySetInnerHTML={{ __html: `${SPRITE}<g id="${TYPED}">${typedShirt(typed)}</g>` }} />
     </svg>
   );
 });
@@ -105,15 +106,12 @@ export function Hero({ figure, sun, ruler }: { figure: Figure; sun: boolean; rul
   );
 }
 
-/** You, wearing your rarest answers. */
-export function RareSelf({ self, className, style, label }: { self: Self; className: string; style?: CSSProperties; label?: string }) {
+/** Your portrait as a small medal. */
+export function Medal({ answers }: { answers: Answers }) {
   return (
-    <div className={className} style={style} aria-hidden={label ? undefined : true}>
-      <svg viewBox="0 0 32 40" fill="currentColor" className="foot" role={label ? 'img' : undefined} aria-label={label} style={{ transform: `scale(${self.size})` }}>
-        <Props list={self.behind} />
-        <Body hat={0} eyeL={self.eye} eyeR={self.eye} />
-        <Props list={self.front} />
-      </svg>
-    </div>
+    <svg className="medal" viewBox="84 24 232 232" aria-hidden="true" dangerouslySetInnerHTML={{
+      __html: `<defs>${portraitDefs(answers)}<clipPath id="medal"><circle cx="200" cy="140" r="108"/></clipPath></defs>` +
+        `<circle cx="200" cy="140" r="115" fill="#3b1604"/><circle cx="200" cy="140" r="108" fill="url(#halo)"/><g clip-path="url(#medal)">${portrait(answers)}</g>`,
+    }} />
   );
 }

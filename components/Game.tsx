@@ -3,15 +3,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '@/lib/api';
 import { MIN_ANSWERS } from '@/lib/compare';
 import { LANGUAGES, TEXT, type Lang } from '@/lib/i18n';
-import { RED, SCENES, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, rareSelf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
-import { QUESTIONS, optionIndex, translate, type Question } from '@/lib/questions';
+import { RED, act, askCrowd, idleCrowd, matchCrowd, rankCrowd, sceneOf, answerCrowd, showCrowd, waitCrowd } from '@/lib/crowd';
+import { QUESTIONS, besideNumber, isOpen, narrow, optionIndex, toNumber, translate, type Question } from '@/lib/questions';
 import { reveal } from '@/lib/reveal';
 import { Sound } from '@/lib/sound';
 import { rarest, summary, type View } from '@/lib/summary';
 import type { Answers, Results, Tally } from '@/lib/types';
 import { BigNumber, calm } from './BigNumber';
-import { Crowd, Hero, RareSelf, Sprite } from './People';
-import { AnswersPanel, MatchPanel, RankPanel, SharePanel, WaitPanel } from './ResultPanels';
+import { CardPanel } from './Card';
+import { Crowd, Hero, Sprite } from './People';
+import { AnswersPanel, MatchPanel, RankPanel, WaitPanel } from './ResultPanels';
 
 type Screen = 'start' | 'consent' | 'ask' | 'show' | 'done' | 'rank' | 'match' | 'wait' | 'answers' | 'share';
 const SKIPPED = 'rarerme-skipped', MUTED = 'rarerme-muted', LANGUAGE = 'rarerme-language';
@@ -47,7 +48,8 @@ export function Game() {
   const [muted, setMuted] = useState(false);
   const [pressed, setPressed] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<'' | 'unreachable' | 'failed'>('');
+  const [error, setError] = useState<'' | 'unreachable' | 'failed' | 'numberWrong'>('');
+  const [number, setNumber] = useState('');
   const [confirm, setConfirm] = useState(false);
   const soundRef = useRef<Sound>(null);
   const sound = () => (soundRef.current ??= new Sound());
@@ -55,7 +57,9 @@ export function Game() {
 
   const list = useMemo(() => (personalOk === false ? QUESTIONS.filter((q) => !q.personal) : QUESTIONS), [personalOk]);
   const text = TEXT[lang];
-  const q = translate(list[Math.min(i, list.length - 1)], lang);
+  const whole = translate(list[Math.min(i, list.length - 1)], lang);
+  // Once answered, an open question is your answer against all the others.
+  const q = useMemo(() => (tally ? narrow(whole, answers[whole.id], lang) : whole), [whole, tally, answers, lang]);
   const answered = list.filter((x) => answers[x.id]).length;
   const open = (a: Answers, s: string[]) => list.findIndex((x) => !a[x.id] && !s.includes(x.id));
 
@@ -117,6 +121,8 @@ export function Game() {
   function ask(at: number, ok = personalOk) {
     setI(at);
     setTally(null);
+    setNumber(toNumber(answers[list[at].id] ?? '') ?? '');
+    setError('');
     if (list[at].personal && ok == null) return setScreen('consent');
     sound().ask(list[at].id);
     setScreen('ask');
@@ -137,16 +143,22 @@ export function Game() {
     setTally(null);
     setScreen(answered ? 'done' : 'start');
   }
-  const pick = (k: number) =>
+  const pick = (option: string) =>
     attempt(async () => {
+      const mine = narrow(q, option, lang), k = optionIndex(mine, option), like = mine.scenes?.[k] ?? k;
       setPressed(k);
-      sound().tap(q.id, k);
-      const t = await api.answer(q.id, q.options[k].id);
-      setAnswers((a) => ({ ...a, [q.id]: q.options[k].id }));
+      sound().tap(q.id, like);
+      const t = await api.answer(q.id, option);
+      setAnswers((a) => ({ ...a, [q.id]: option }));
       setTally(t);
       setScreen('show');
-      sound().show(q.id, k, reveal(q, k, t, lang).pct);
+      sound().show(q.id, like, reveal(mine, k, t, lang).pct);
     });
+  function pickNumber() {
+    const n = toNumber(number);
+    if (n == null) return setError('numberWrong');
+    void pick(n);
+  }
   function skip() {
     const next = answers[q.id] ? skipped : [...new Set([...skipped, q.id])];
     saved.set(SKIPPED, next.join(','));
@@ -238,15 +250,15 @@ export function Game() {
     if (screen === 'answers' && shown[row]) return answerCrowd(shown[row], view);
     return idleCrowd();
   }, [screen, q, tally, results, step, view, row, rows]);
-  const self = useMemo(() => rareSelf(rows, answers, screen === 'share'), [rows, answers, screen]);
 
+  const typed = narrow(translate(QUESTIONS.find(isOpen)!, lang), answers[QUESTIONS.find(isOpen)!.id], lang).options[0].label;
   const left = list.length - answered;
   const last = again ? i === list.length - 1 : !list.slice(i + 1).some((x) => !answers[x.id] && !skipped.includes(x.id));
   const inQuestion = screen === 'ask' || screen === 'show';
 
   return (
     <main className="stage" data-screen={screen}>
-      <Sprite />
+      <Sprite typed={typed} />
       <header>
         <div className="brand">
           <span className="logo">RarerMe</span>
@@ -260,6 +272,7 @@ export function Game() {
         </div>
         <div className="tools">
           {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>{text.skip}</button>}
+          {screen === 'share' && <button className="text" onClick={() => setScreen('start')}>{text.back}</button>}
           {screen === 'start' && (
             <div className="languages" role="group" aria-label={text.language}>
               {LANGUAGES.map((l) => <button key={l.id} lang={l.tag} aria-pressed={l.id === lang} onClick={() => choose(l.id)}>{l.name}</button>)}
@@ -269,14 +282,13 @@ export function Game() {
       </header>
 
       {screen === 'share' ? (
-        <SharePanel lang={lang} rows={rows} results={results!} self={self}>
-          {left > 0 && <button className="dark" onClick={() => begin(false)}>{text.more(left)}</button>}
-          <button className={left > 0 ? 'text' : 'dark'} onClick={() => setScreen('start')}>{text.back}</button>
-        </SharePanel>
+        <CardPanel lang={lang} rows={rows} results={results!} answers={answers}>
+          {left > 0 && <button className="text" onClick={() => begin(false)}>{text.more(left)}</button>}
+        </CardPanel>
       ) : (
         <>
           <section className="panel">
-            {screen === 'start' && (
+          {screen === 'start' && (
               <>
                 <h1 className="title">{text.how}</h1>
                 {!ready ? (
@@ -318,16 +330,25 @@ export function Game() {
             {screen === 'ask' && (
               <>
                 <h1 ref={heading} tabIndex={-1}>{q.text}</h1>
-                <div className={`options ${optionLayout(q)}`} style={{ '--h': q.options.length > 6 ? '46px' : '54px' } as React.CSSProperties}>
-                  {q.options.map((o, j) => (
-                    <button key={`${q.id}.${o.id}`} className={pressed === j ? 'light pressed' : 'light'} onClick={() => pick(j)} disabled={busy}>{o.label}</button>
-                  ))}
-                </div>
+                {isOpen(q) ? (
+                  <form className="number" onSubmit={(e) => { e.preventDefault(); pickNumber(); }}>
+                    <input inputMode="decimal" autoComplete="off" maxLength={12} aria-label={text.numberLabel} placeholder={text.numberHint}
+                      value={number} onChange={(e) => { setNumber(e.target.value); setError(''); }} />
+                    <button className="dark" disabled={busy || !number.trim()}>{text.numberGo}</button>
+                    {besideNumber(q).map((o) => <button key={o.id} type="button" className="light" onClick={() => pick(o.id)} disabled={busy}>{o.label}</button>)}
+                  </form>
+                ) : (
+                  <div className={`options ${optionLayout(q)}`} style={{ '--h': q.options.length > 6 ? '46px' : '54px' } as React.CSSProperties}>
+                    {q.options.map((o, j) => (
+                      <button key={`${q.id}.${o.id}`} className={pressed === j ? 'light pressed' : 'light'} onClick={() => pick(o.id)} disabled={busy}>{o.label}</button>
+                    ))}
+                  </div>
+                )}
               </>
             )}
             {screen === 'show' && r && (
               <>
-                <Hero key={q.id} figure={act(SCENES[q.id].o[k], k, RED, '#ffffff', 150)} sun={!!SCENES[q.id].sun} ruler={!!SCENES[q.id].ruler} />
+                <Hero key={q.id} figure={act(sceneOf(q).o[k], k, RED, '#ffffff', 150)} sun={!!sceneOf(q).sun} ruler={!!sceneOf(q).ruler} />
                 <h1 ref={heading} tabIndex={-1} className="result">
                   <BigNumber key={q.id} lang={lang} text={r.big} />
                   <span className="say">{r.line}</span>
@@ -346,7 +367,7 @@ export function Game() {
                 <button className="dark push" onClick={showResults} disabled={busy}>{text.seeRare}</button>
               </>
             )}
-            {screen === 'rank' && results && <RankPanel lang={lang} results={results} self={self} next={showMatches} />}
+            {screen === 'rank' && results && <RankPanel lang={lang} results={results} answers={answers} next={showMatches} />}
             {screen === 'wait' && results && <WaitPanel lang={lang} results={results} answered={answered} next={() => showAnswers('players')} />}
             {screen === 'match' && results && <MatchPanel lang={lang} results={results} answers={answers} step={step} next={() => showAnswers('players')} />}
             {screen === 'answers' && (
@@ -361,7 +382,7 @@ export function Game() {
             {error && <p className="error" role="alert">{text[error]}</p>}
           </section>
           <Crowd people={people} scene={`${screen}-${inQuestion ? q.id : ''}-${screen === 'answers' ? view + row : ''}`} loop={screen === 'ask'}
-            over={screen === 'show' && k >= 0 ? SCENES[q.id].o[k].over : undefined} />
+            over={screen === 'show' && k >= 0 ? sceneOf(q).o[k].over : undefined} />
         </>
       )}
     </main>

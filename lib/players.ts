@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { Db } from './db';
 import { MIN_ANSWERS, singleOut } from './compare';
-import { PERSONAL, QUESTIONS, optionIndex, question } from './questions';
+import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question } from './questions';
 import type { Answers, Me, Results, Tally } from './types';
 
 /** Something the player's request got wrong, as opposed to a failure on our side. */
@@ -16,7 +16,7 @@ export async function getMe(db: Db, id: string | null): Promise<Me | null> {
   for (const r of rows) {
     const q = question(r.question_id as string);
     // A retired question or answer stays in the database but is no longer shown.
-    if (q && optionIndex(q, r.option_id as string) >= 0) answers[q.id] = r.option_id as string;
+    if (q && isAnswer(q, r.option_id as string)) answers[q.id] = r.option_id as string;
   }
   return { answers, personalOk: player.personal_ok as boolean | null };
 }
@@ -29,16 +29,19 @@ async function ensurePlayer(db: Db, id: string | null): Promise<string> {
   return fresh;
 }
 
-export async function tallies(db: Db, ids: string[]): Promise<Record<string, Tally>> {
+/** Counts for each question. An open one is counted as your answer against all the others. */
+export async function tallies(db: Db, ids: string[], mine: Answers): Promise<Record<string, Tally>> {
   const rows = await db.query(
     'select question_id, option_id, count(*)::int as n from answers where question_id = any($1) group by 1, 2',
     [ids],
   );
   const out: Record<string, Tally> = {};
   for (const id of ids) {
-    const counts = question(id)!.options.map(
-      (o) => (rows.find((r) => r.question_id === id && r.option_id === o.id)?.n as number) ?? 0,
-    );
+    const q = question(id)!, own = rows.filter((r) => r.question_id === id);
+    const count = (option: string) => (own.find((r) => r.option_id === option)?.n as number) ?? 0;
+    const counts = isOpen(q)
+      ? [count(mine[id]), own.reduce((n, r) => n + (r.n as number), 0) - count(mine[id])]
+      : q.options.map((o) => count(o.id));
     out[id] = { counts, total: counts.reduce((a, b) => a + b, 0) };
   }
   return out;
@@ -46,7 +49,7 @@ export async function tallies(db: Db, ids: string[]): Promise<Record<string, Tal
 
 export async function saveAnswer(db: Db, id: string | null, questionId: unknown, optionId: unknown) {
   const q = typeof questionId === 'string' ? question(questionId) : undefined;
-  if (!q || typeof optionId !== 'string' || optionIndex(q, optionId) < 0) throw new BadRequest('Unknown answer');
+  if (!q || typeof optionId !== 'string' || !isAnswer(q, optionId)) throw new BadRequest('Unknown answer');
   if (q.personal && (await getMe(db, id))?.personalOk !== true) throw new BadRequest('This answer needs consent first');
   const player = await ensurePlayer(db, id);
   await db.query(
@@ -54,7 +57,7 @@ export async function saveAnswer(db: Db, id: string | null, questionId: unknown,
      on conflict (player_id, question_id) do update set option_id = excluded.option_id, answered_at = now()`,
     [player, q.id, optionId],
   );
-  return { player, tally: (await tallies(db, [q.id]))[q.id] };
+  return { player, tally: (await tallies(db, [q.id], { [q.id]: optionId }))[q.id] };
 }
 
 /** Declining also removes personal answers that were stored earlier. */
@@ -86,7 +89,7 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
   if (!mine.length) return null;
   const ids = mine.map((q) => q.id);
   const needed = Math.min(MIN_ANSWERS, ids.length);
-  const all = await tallies(db, ids);
+  const all = await tallies(db, ids, me.answers);
 
   const rows = await db.query(
     `with mine as (
@@ -111,6 +114,8 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
   const others = sum('n');
   const below = sum('below'), above = others - below - sum('same');
   const ranked = below + above > 0 && ids.length >= MIN_ANSWERS;
+  const groups = rows.map((r) => ({ same: new Set(r.same_as_you as number[] | null), players: r.n as number }));
+  const shares = mine.map((q) => all[q.id].counts[optionIndex(narrow(q, me.answers[q.id], 'en'), me.answers[q.id])]);
   const [{ n: number }] = await db.query(
     'select count(*)::int as n from players p join players y on y.id = $1 where (p.created_at, p.id) <= (y.created_at, y.id)',
     [id],
@@ -121,11 +126,8 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
     rank: ranked ? Math.max(1, Math.min(99, Math.floor((100 * (below + sum('same') / 2)) / others))) : null,
     below,
     above,
-    steps: singleOut(
-      rows.map((r) => ({ same: new Set(r.same_as_you as number[] | null), players: r.n as number })),
-      ids,
-      mine.map((q) => all[q.id].counts[optionIndex(q, me.answers[q.id])]),
-    ),
+    steps: singleOut(groups, ids, shares),
+    cardSteps: singleOut(groups, ids, shares, mine.map((q) => !q.personal)),
     tallies: all,
   };
 }

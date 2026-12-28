@@ -1,8 +1,6 @@
 import { expect, test } from 'vitest';
-import { RED, SCENES, askCrowd, rareSelf, showCrowd } from '@/lib/crowd';
-import { QUESTIONS } from '@/lib/questions';
-import drawings from '@/content/drawings.json';
-import { summary } from '@/lib/summary';
+import { RED, askCrowd, showCrowd } from '@/lib/crowd';
+import { QUESTIONS, narrow } from '@/lib/questions';
 
 const FEW = 12, MANY = 400;
 
@@ -22,15 +20,10 @@ test('every answer can be drawn, with you in the crowd exactly once', () => {
   }
 });
 
-test('the rare self wears at most four answers beyond the face', () => {
-  const spots = drawings.spots as Record<string, string>;
-  const answers = Object.fromEntries(QUESTIONS.map((q) => [q.id, q.options[0].id]));
-  const tallies = Object.fromEntries(QUESTIONS.map((q) => [q.id, { counts: q.options.map(() => 1), total: q.options.length }]));
-  const rows = summary(answers, { players: 1, number: 1, rank: null, below: 0, above: 0, steps: [], tallies });
-  const self = rareSelf(rows, answers, true);
-  const worn = [...self.behind, ...self.front].map((p) => (p.id === 'barbell' ? 'bar' : p.id));
-  const extras = worn.filter((id) => ['body', 'arm', 'top', 'air', 'floor'].includes(spots[id]));
-  const from = new Set(extras.map((id) => rows.find((r) => JSON.stringify(SCENES[r.q.id].o[r.k]).includes(`"${id}"`))!.q.id));
-  expect(from.size).toBeGreaterThan(0);
-  expect(from.size).toBeLessThanOrEqual(4);
+test('a typed number is drawn on your shirt', () => {
+  const q = narrow(QUESTIONS.find((x) => x.id === 'q044')!, '42', 'en');
+  const people = showCrowd(q, 0, { counts: [1, 3], total: 4 });
+  expect(people.filter((p) => p.props[0]?.id === 'typed')).toHaveLength(25);
+  const known = showCrowd(narrow(QUESTIONS.find((x) => x.id === 'q044')!, '7', 'en'), 0, { counts: [1, 3], total: 4 });
+  expect(known.filter((p) => p.props[0]?.id === 'nu7')).toHaveLength(25);
 });

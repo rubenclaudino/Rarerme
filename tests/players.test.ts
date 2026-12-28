@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { local, type Db } from '@/lib/db';
 import { singleOut, toHundred } from '@/lib/compare';
 import { BadRequest, forget, getMe, getResults, saveAnswer, setConsent } from '@/lib/players';
-import { PERSONAL, QUESTIONS } from '@/lib/questions';
+import { PERSONAL, QUESTIONS, toNumber } from '@/lib/questions';
 
 let db: Db;
 beforeAll(async () => {
@@ -127,4 +127,40 @@ test('singleOut leaves out steps that rule nobody out', () => {
 test('toHundred always adds up and keeps your answer visible', () => {
   expect(toHundred([1, 1, 1], 0)).toEqual([34, 33, 33]);
   expect(toHundred([999, 1], 1)).toEqual([99, 1]);
+});
+
+test('favourite numbers match whoever typed the same one, however they wrote it', async () => {
+  expect(['7', '07', '7.0', ' 7 ', '3,14', '-0', '-12', '999999'].map(toNumber)).toEqual(['7', '7', '7', '7', '3.14', '0', '-12', '999999']);
+  expect(['', 'seven', '1e3', '07700900123', '1.2.3', '-'].map(toNumber)).toEqual(Array(6).fill(null));
+  await saveAnswer(db, null, 'q044', '7');
+  await saveAnswer(db, null, 'q044', '42');
+  const me = await saveAnswer(db, null, 'q044', '42');
+  expect(me.tally).toEqual({ counts: [2, 1], total: 3 });
+  expect((await getMe(db, me.player))!.answers.q044).toBe('42');
+  await expect(saveAnswer(db, null, 'q044', '042')).rejects.toThrow(BadRequest);
+  await expect(saveAnswer(db, null, 'q001', '7')).rejects.toThrow(BadRequest);
+});
+
+test('an old "another number" answer stays counted but is asked again', async () => {
+  const id = randomUUID();
+  await db.query('insert into players (id) values ($1)', [id]);
+  await db.query("insert into answers (player_id, question_id, option_id) values ($1, 'q044', 'another_number')", [id]);
+  expect((await getMe(db, id))!.answers).toEqual({});
+  expect((await saveAnswer(db, null, 'q044', '42')).tally).toEqual({ counts: [1, 1], total: 2 });
+});
+
+test('the card is singled out without personal answers', async () => {
+  const personal = QUESTIONS.findIndex((q) => q.personal);
+  const open = QUESTIONS.slice(0, 20).flatMap((q, i) => (q.personal ? [] : [i]));
+  const pick = (...changed: number[]) => common.map((_, i) => (changed.includes(i) ? 1 : 0));
+  const me = await add(pick(personal, open[0]));
+  await add(pick());
+  await add(pick(open[1]));
+  const r = (await getResults(db, me))!;
+  expect(r.cardSteps).toEqual([{ question: QUESTIONS[open[0]].id, left: 0 }]);
+  // Someone who differs only in a personal answer: the card must not claim that you are the only one.
+  await add(pick(open[0]));
+  const again = (await getResults(db, me))!;
+  expect(again.steps.at(-1)!.left).toBe(0);
+  expect(again.cardSteps.at(-1)!.left).toBe(1);
 });

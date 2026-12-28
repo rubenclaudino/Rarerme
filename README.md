@@ -40,6 +40,8 @@ The tests fail if a question or answer has no translation, so add those together
 
 - Percentages are counted from stored answers, one per player per question, from the first player on. The number of players is always shown beside them.
 - Published surveys appear only in the Surveys tab of the results, naming who they are about.
+- Favourite number is open: players type any number up to six digits and match whoever typed the same one.
+- The card for sharing leaves out personal answers in its list and its claims. The portrait does show hair, eyes and glasses.
 - Made-up sample percentages from the design are never imported.
 - A rank needs 10 answers and one other comparable player. Under 100 players it is a count, such as "3 of 4", and a percentage after that. Each answer scores log2(1/share). Matches are counted player by player.
 
@@ -56,6 +58,7 @@ The tests fail if a question or answer has no translation, so add those together
 | `lib/players.ts` | Storing answers, percentages and results |
 | `lib/crowd.ts`, `lib/sound.ts` | What the crowd does and what you hear, ported from the design |
 | `components/Game.tsx` | The flow from question to question |
-| `components/ResultPanels.tsx` | The results screens, still being reviewed |
+| `components/ResultPanels.tsx` | The results screens |
+| `lib/card.ts`, `lib/portrait.ts` | The card at the end, one SVG that is both shown and saved as a picture |
 
 All sounds are CC0. The font is Baloo 2 (SIL Open Font License).

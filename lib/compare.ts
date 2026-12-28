@@ -11,15 +11,16 @@ const size = (groups: Group[]) => groups.reduce((n, g) => n + g.players, 0);
 
 /**
  * The fewest of your answers that single you out. Counted player by player, never by multiplying
- * percentages. `others` excludes you; `shares[i]` is how many players gave your answer i.
+ * percentages. `others` excludes you; `shares[i]` is how many players gave your answer i,
+ * and `allowed` can leave answers out.
  */
-export function singleOut(others: Group[], ids: string[], shares: number[]): Step[] {
+export function singleOut(others: Group[], ids: string[], shares: number[], allowed?: boolean[]): Step[] {
   const used: number[] = [];
   let left = others;
   while (left.length) {
     let best: { i: number; left: Group[]; n: number } | null = null;
     for (let i = 0; i < ids.length; i++) {
-      if (used.includes(i)) continue;
+      if (used.includes(i) || allowed?.[i] === false) continue;
       const kept = left.filter((g) => g.same.has(i));
       const n = size(kept);
       if (kept.length < left.length && (!best || n < best.n)) best = { i, left: kept, n };
