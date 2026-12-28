@@ -19,14 +19,16 @@ const size = (groups: Group[]) => groups.reduce((n, g) => n + g.players, 0);
  * The fewest of your answers that single you out. Only a different answer rules a player out: someone who has not
  * reached a question may still be like you. Counted player by player, never by multiplying
  * percentages. `others` excludes you; `shares[i]` is how many players gave your answer i.
+ * Personal answers are not `allowed`: whoever knows some of a friend's answers could give the same ones, and find out a
+ * personal one from who is left.
  */
-export function singleOut(others: Group[], ids: string[], shares: number[]): Step[] {
+export function singleOut(others: Group[], ids: string[], shares: number[], allowed = ids.map(() => true)): Step[] {
   const used: number[] = [];
   let left = others;
   while (left.length) {
     let best: { i: number; left: Group[]; n: number } | null = null;
     for (let i = 0; i < ids.length; i++) {
-      if (used.includes(i)) continue;
+      if (!allowed[i] || used.includes(i)) continue;
       const kept = left.filter((g) => !g.other.has(i));
       const n = size(kept);
       if (kept.length < left.length && (!best || n < best.n)) best = { i, left: kept, n };

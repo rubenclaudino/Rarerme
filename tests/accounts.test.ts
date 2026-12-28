@@ -1,7 +1,7 @@
 import { beforeAll, beforeEach, expect, test } from 'vitest';
 import { emailKey, googleKey, isSignedIn, newCode, signIn, toEmail, useCode, ways } from '@/lib/accounts';
 import { local, type Db } from '@/lib/db';
-import { keysFrom } from '@/lib/google';
+import { keyFrom } from '@/lib/google';
 import { BadRequest, forget, getMe, saveAnswer, setConsent } from '@/lib/players';
 import { PERSONAL } from '@/lib/questions';
 
@@ -70,6 +70,13 @@ test('deleting removes the sign-in too, and no address is ever stored', async ()
   expect(await count('logins')).toBe(0);
 });
 
+test('only the day of playing is kept', async () => {
+  const id = await signIn(db, await guest('q001', 'left'), [mine]);
+  await saveAnswer(db, id, 'q001', 'right');
+  for (const [t, at] of [['players', 'created_at'], ['answers', 'answered_at']])
+    expect(await db.query(`select 1 from ${t} where ${at} <> date_trunc('day', now())`)).toEqual([]);
+});
+
 test('a code works once, only for its address, and only the latest one', async () => {
   const first = await newCode(db, 'me@example.com');
   let code = await newCode(db, 'me@example.com');
@@ -100,12 +107,10 @@ test('addresses are checked and written the same way', () => {
 test('what Google says is only accepted for this app and this visit', () => {
   process.env.GOOGLE_CLIENT_ID = 'app';
   const now = 1_000_000_000_000;
-  const good = { iss: 'https://accounts.google.com', aud: 'app', exp: now / 1000 + 60, nonce: 'n', sub: '123', email: 'Me@gmail.com', email_verified: true };
-  expect(keysFrom(good, 'n', now)).toEqual([googleKey('123'), emailKey('me@gmail.com')]);
-  // Google does not vouch for an address it does not host.
-  expect(keysFrom({ ...good, email: 'me@example.com' }, 'n', now)).toEqual([googleKey('123')]);
+  const good = { iss: 'https://accounts.google.com', aud: 'app', exp: now / 1000 + 60, nonce: 'n', sub: '123' };
+  expect(keyFrom(good, 'n', now)).toBe(googleKey('123'));
   for (const bad of [{ iss: 'https://evil.example' }, { aud: 'other' }, { exp: now / 1000 - 1 }, { nonce: 'm' }, { sub: undefined }])
-    expect(() => keysFrom({ ...good, ...bad }, 'n', now)).toThrow();
+    expect(() => keyFrom({ ...good, ...bad }, 'n', now)).toThrow();
 });
 
 test('without settings only guest play is offered', () => {

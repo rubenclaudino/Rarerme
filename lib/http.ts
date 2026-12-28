@@ -32,12 +32,15 @@ export async function body(req: Request): Promise<Record<string, unknown>> {
   return v as Record<string, unknown>;
 }
 
+/** Only what went wrong and where. A database error can also carry the values it was given, such as a player's id. */
+export const report = (e: unknown) => console.error(e instanceof Error ? e.stack : 'Unknown error');
+
 export async function reply(work: () => Promise<unknown>): Promise<Response> {
   try {
     return Response.json(await work(), { headers: { 'Cache-Control': 'no-store' } });
   } catch (e) {
     if (e instanceof BadRequest) return Response.json({ error: e.message }, { status: 400 });
-    console.error(e);
+    report(e);
     return Response.json({ error: 'Something went wrong' }, { status: 500 });
   }
 }

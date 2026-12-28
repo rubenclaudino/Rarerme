@@ -109,13 +109,15 @@ test('players who barely started are not compared with you, but their answers st
 });
 
 test('matches are counted player by player', async () => {
-  const me = await add([0, 0, ...common.slice(2)]);
-  await add([0, 1, ...common.slice(2)]);
-  await add([0, 1, ...common.slice(2)]);
-  await add([1, 0, ...common.slice(2)]);
+  const second = QUESTIONS.findIndex((q, i) => i && !q.personal);
+  const pick = (...changed: number[]) => common.map((_, i) => (changed.includes(i) ? 1 : 0));
+  const me = await add(pick());
+  await add(pick(second));
+  await add(pick(second));
+  await add(pick(0));
   expect((await getResults(db, me))!.steps).toEqual([
     { question: 'q001', left: 2 },
-    { question: 'q002', left: 0 },
+    { question: QUESTIONS[second].id, left: 0 },
   ]);
 });
 
@@ -146,6 +148,11 @@ test('every session mixes sections, and everyone plays the same order', () => {
 test('singleOut stops when nothing tells you apart', () => {
   expect(singleOut([group([0], 3)], ['a'], [4])).toEqual([]);
   expect(singleOut([], ['a'], [1])).toEqual([]);
+});
+
+test('singleOut never uses an answer that is not allowed', () => {
+  const others = [group([0], 3), group([1], 1)];
+  expect(singleOut(others, ['a', 'personal'], [4, 2], [true, false]).map((x) => x.question)).toEqual(['a']);
 });
 
 test('singleOut leaves out steps that rule nobody out', () => {
@@ -188,7 +195,7 @@ test('an old "another number" answer stays counted but is asked again', async ()
   expect((await saveAnswer(db, null, 'q044', '42')).tally).toEqual({ counts: [1, 1], total: 2 });
 });
 
-test('the card is singled out without personal answers', async () => {
+test('you are singled out without personal answers', async () => {
   const personal = QUESTIONS.findIndex((q) => q.personal);
   const open = QUESTIONS.slice(0, 20).flatMap((q, i) => (q.personal ? [] : [i]));
   const pick = (...changed: number[]) => common.map((_, i) => (changed.includes(i) ? 1 : 0));
@@ -198,10 +205,10 @@ test('the card is singled out without personal answers', async () => {
   const r = (await getResults(db, me))!;
   expect(r.cardSteps.at(-1)).toEqual({ question: QUESTIONS[open[0]].id, left: 0 });
   expect(r.cardSteps.some((x) => QUESTIONS.find((q) => q.id === x.question)!.personal)).toBe(false);
-  // Someone who differs only in a personal answer: the card must not claim that you are the only one.
+  // Someone who differs only in a personal answer: you must not learn that, or be told that you are the only one.
   await add(pick(open[0]));
   const again = (await getResults(db, me))!;
-  expect(again.steps.at(-1)!.left).toBe(0);
+  expect(again.steps.at(-1)!.left).toBe(1);
   expect(again.cardSteps.at(-1)!.left).toBe(1);
 });
 

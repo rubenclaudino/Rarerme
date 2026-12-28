@@ -12,14 +12,14 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; back: strin
       {
         title: 'What we store',
         text: [
-          'Your answers, when you gave them, when you first played, and whether you agreed to the personal questions. They are kept under a random number, not your name.',
+          'Your answers, the day you gave each one, the day you first played, and whether you agreed to the personal questions. They are kept under a random number, with no name or address.',
           'That number is also in a cookie on your device, so that you can come back to your answers. It lasts for a year. Your device also remembers your language, your sound setting and which questions you skipped.',
         ],
       },
       {
         title: 'What we do with it',
         text: [
-          'We count how many people gave each answer, to show how rare yours are. Other players only see totals, never who gave an answer. While few people have played, someone who knows you might still guess that an answer is yours.',
+          'We count how many people gave each answer, to show how rare yours are. Other players only see totals, never who gave an answer. While few people have played, someone who knows you might still guess that an answer is yours. The result that finds players like you never uses the personal questions.',
           'We do not show adverts, sell your answers or use tracking tools.',
         ],
       },
@@ -33,7 +33,8 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; back: strin
       {
         title: 'If you sign in with Google',
         text: [
-          'You can play without signing in. If you do sign in, Google gives us your email address and account number. We turn them into a scrambled key that recognises you next time, and do not store the address, the number or your name. We cannot see anything else in your Google account.',
+          'You can play without signing in. If you do sign in, Google tells us your account number and email address, but not your name. We ignore the address. We turn the number into a scrambled key that recognises you next time, and store only that key.',
+          'The key connects your Google account to your answers. That is what lets you carry on from another device, and it means that your answers are not fully anonymous once you sign in.',
         ],
       },
       {
@@ -67,14 +68,14 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; back: strin
       {
         title: 'O que guardamos',
         text: [
-          'Suas respostas, quando você respondeu, quando jogou pela primeira vez e se aceitou as perguntas pessoais. Tudo fica ligado a um número aleatório, não ao seu nome.',
+          'Suas respostas, o dia de cada uma, o dia em que você jogou pela primeira vez e se aceitou as perguntas pessoais. Tudo fica ligado a um número aleatório, sem nome nem endereço.',
           'Esse número também fica em um cookie no seu aparelho, para você poder voltar às suas respostas. Ele dura um ano. Seu aparelho também lembra o idioma, o som e as perguntas que você pulou.',
         ],
       },
       {
         title: 'O que fazemos com isso',
         text: [
-          'Contamos quantas pessoas deram cada resposta, para mostrar a raridade das suas. As outras pessoas só veem totais, nunca quem respondeu. Enquanto pouca gente tiver jogado, alguém que conhece você ainda pode adivinhar que uma resposta é sua.',
+          'Contamos quantas pessoas deram cada resposta, para mostrar a raridade das suas. As outras pessoas só veem totais, nunca quem respondeu. Enquanto pouca gente tiver jogado, alguém que conhece você ainda pode adivinhar que uma resposta é sua. O resultado que procura pessoas como você nunca usa as perguntas pessoais.',
           'Não mostramos anúncios, não vendemos suas respostas e não usamos ferramentas de rastreamento.',
         ],
       },
@@ -88,7 +89,8 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; back: strin
       {
         title: 'Se você entrar com o Google',
         text: [
-          'Você pode jogar sem entrar. Se entrar, o Google nos informa seu e-mail e o número da sua conta. Nós os transformamos em uma chave embaralhada, que reconhece você da próxima vez, e não guardamos o e-mail, o número nem o seu nome. Não vemos mais nada da sua conta do Google.',
+          'Você pode jogar sem entrar. Se entrar, o Google nos informa o número da sua conta e seu e-mail, mas não seu nome. Ignoramos o e-mail. Transformamos o número em uma chave embaralhada, que reconhece você da próxima vez, e guardamos só essa chave.',
+          'A chave liga sua conta do Google às suas respostas. É ela que permite continuar em outro aparelho, e por isso suas respostas não são totalmente anônimas depois que você entra.',
         ],
       },
       {

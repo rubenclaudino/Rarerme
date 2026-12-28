@@ -63,7 +63,7 @@ export async function saveAnswer(db: Db, id: string | null, questionId: unknown,
   const player = await ensurePlayer(db, id);
   await db.query(
     `insert into answers (player_id, question_id, option_id) values ($1, $2, $3)
-     on conflict (player_id, question_id) do update set option_id = excluded.option_id, answered_at = now()`,
+     on conflict (player_id, question_id) do update set option_id = excluded.option_id, answered_at = excluded.answered_at`,
     [player, q.id, optionId],
   );
   return { player, tally: (await tallies(db, [q.id], { [q.id]: optionId }))[q.id] };
@@ -130,7 +130,7 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
   const groups = rows.map((r) => ({ same: new Set(r.same_as_you as number[] | null), other: new Set(r.unlike_you as number[] | null), players: r.n as number }));
   const shares = mine.map((q) => all[q.id].counts[optionIndex(narrow(q, me.answers[q.id], 'en'), me.answers[q.id])]);
   const [{ n: number }] = await db.query(
-    'select count(*)::int as n from players p join players y on y.id = $1 where (p.created_at, p.id) <= (y.created_at, y.id)',
+    'select count(*)::int as n from players p join players y on y.id = $1 where p.joined <= y.joined',
     [id],
   );
   return {
@@ -139,7 +139,7 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
     rank: ranked ? Math.max(1, Math.min(99, Math.floor((100 * (below + sum('same') / 2)) / others))) : null,
     below,
     above,
-    steps: singleOut(groups, ids, shares),
+    steps: singleOut(groups, ids, shares, mine.map((q) => !q.personal)),
     cardSteps: shrink(groups, ids, mine.map((q) => !q.personal), mine.map((q) => saysLittle(me.answers[q.id]))),
     tallies: all,
   };

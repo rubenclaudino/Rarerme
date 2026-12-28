@@ -61,7 +61,7 @@ The tests fail if a question or answer has no translation, so add those together
 ## Privacy
 
 - A player is a random id in a cookie. Playing needs no account, and the app does not store IP addresses.
-- Signing in stores a keyed hash of the email address or Google account number, never the address or a name. The app can recognise a returning player but cannot look up or contact anyone.
+- Signing in stores a keyed hash of the Google account number or email address, never the number, the address or a name. Google also sends the address, because it does not allow asking for the number alone. The app ignores it. The app can recognise a returning player but cannot look up or contact anyone.
 - A guest who signs in keeps their answers. If the account already had answers, the two are joined and counted as one player, and the latest answer to a question wins.
 - Questions that may hint at health, ethnicity or religion are only asked after consent, and the server refuses to store them without it.
 - Players can delete everything from the start screen.

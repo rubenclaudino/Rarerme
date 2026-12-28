@@ -77,11 +77,12 @@ export async function signIn(db: Db, id: string | null, keys: string[]): Promise
   return player;
 }
 
-/** Moves a guest's answers to `player` and removes the guest, in one statement. The latest answer to a question wins. */
+/** Moves a guest's answers to `player` and removes the guest, in one statement. The latest answer to a
+ * question wins. Only the day is known, so on the same day it is the guest's, who has just been playing. */
 async function merge(db: Db, guest: string, player: string) {
   await db.query(
     `with target as (
-       select coalesce(p.personal_ok, g.personal_ok) as ok, least(p.created_at, g.created_at) as since
+       select coalesce(p.personal_ok, g.personal_ok) as ok, least(p.created_at, g.created_at) as since, least(p.joined, g.joined) as joined
        from players p join players g on g.id = $1 where p.id = $2
      ), moved as (
        insert into answers (player_id, question_id, option_id, answered_at)
@@ -89,9 +90,9 @@ async function merge(db: Db, guest: string, player: string) {
        where a.player_id = $1 and (target.ok or not a.question_id = any($3))
        on conflict (player_id, question_id) do update
          set option_id = excluded.option_id, answered_at = excluded.answered_at
-         where excluded.answered_at > answers.answered_at
+         where excluded.answered_at >= answers.answered_at
      ), kept as (
-       update players set personal_ok = target.ok, created_at = target.since from target where id = $2
+       update players set personal_ok = target.ok, created_at = target.since, joined = target.joined from target where id = $2
      )
      delete from players where id = $1 and exists (select 1 from target)`,
     [guest, player, PERSONAL.map((q) => q.id)],
