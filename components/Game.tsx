@@ -15,6 +15,7 @@ import { BoardPanel } from './Board';
 import { CardPanel } from './Card';
 import { Crowd, Hero, Sprite } from './People';
 import { AnswersPanel, MatchPanel, RankPanel, WaitPanel } from './ResultPanels';
+import { Logo } from './Logo';
 import { SignIn } from './SignIn';
 import { Icon, Sheet, StartTiles, type SheetView } from './Start';
 
@@ -368,7 +369,7 @@ export function Game() {
       <Sprite typed={typed} />
       <header>
         <div className="brand">
-          <span className="logo">RarerMe</span>
+          <Logo />
           {screen !== 'start' && soundButton}
           {inQuestion && <span className="count">
             {again ? text.place(i + 1, list.length) : text.place(inSession + (screen === 'ask' ? 1 : 0), Math.min(SESSION, inSession + Math.max(waiting, screen === 'ask' ? 1 : 0)))}

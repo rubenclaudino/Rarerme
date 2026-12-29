@@ -1,3 +1,4 @@
+import { Logo } from '@/components/Logo';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { ways } from '@/lib/accounts';
@@ -22,7 +23,7 @@ export default async function Privacy(props: Props) {
   return (
     <main className="reading" lang={LANGUAGES.find((l) => l.id === lang)!.tag}>
       <header>
-        <a className="logo" href="/">RarerMe</a>
+        <a href="/"><Logo /></a>
         <nav className="languages">
           {LANGUAGES.map((l) => <a key={l.id} lang={l.tag} href={`/privacy?lang=${l.id}`} aria-current={l.id === lang ? 'page' : undefined}>{l.name}</a>)}
         </nav>
