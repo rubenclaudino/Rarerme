@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import { getBoard } from './board';
 import type { Db } from './db';
-import { MIN_ANSWERS, MIN_PERSONAL, MIN_SHARED, shrink, singleOut, type Group } from './compare';
+import { MIN_ANSWERS, MIN_PERSONAL, MIN_PLAYERS, MIN_SHARED, shrink, singleOut, type Group } from './compare';
 import { PERSONAL, QUESTIONS, isAnswer, isOpen, narrow, optionIndex, question, saysLittle } from './questions';
 import type { Answers, Me, Others, Results, Tally } from './types';
 
@@ -90,8 +91,9 @@ export async function forget(db: Db, id: string | null) {
 /**
  * How you compare. You and another player are compared only on the questions that you both answered, so nobody counts
  * as different, rarer or more typical because of a question they have not reached.
- * Each answer scores log2(1/share), so one very rare answer counts for more than several slightly
- * unusual ones. This reads every player's answers: at tens of thousands of players, cache the scores.
+ * Each answer is as rare as the share of players who did not give it, and a player is as rare as their answers on average,
+ * as on the leaderboard. Once you have a place there among enough players, your rank is that place, so the two agree.
+ * This reads every player's answers: at tens of thousands of players, cache the scores.
  */
 export async function getResults(db: Db, id: string | null): Promise<Results | null> {
   const me = await getMe(db, id);
@@ -111,8 +113,8 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
      ), scored as (
        select a.player_id,
               count(*) < $4 as thin,
-              avg(-ln(s.share)) as score,
-              avg(-ln(own.share)) as mine,
+              avg(1 - s.share) as score,
+              avg(1 - own.share) as mine,
               array_agg((m.i - 1)::int order by m.i) filter (where a.option_id = m.option_id) as same_as_you,
               array_agg((m.i - 1)::int order by m.i) filter (where a.option_id <> m.option_id) as unlike_you
        from answers a join mine m using (question_id) join shares s on s.question_id = a.question_id and s.option_id = a.option_id
@@ -143,11 +145,15 @@ export async function getResults(db: Db, id: string | null): Promise<Results | n
   const unmet = (players as number) - 1 - rows.reduce((n, r) => n + (r.n as number), 0);
   if (unmet > 0) groups.push({ same: new Set(), other: new Set(), players: unmet, thin: true });
   const open = mine.map((q) => !q.personal), steps = singleOut(groups, ids, shares, open);
+  const board = await getBoard(db, id);
+  const on = board.you && board.players >= MIN_PLAYERS ? { ...board.you, others: board.players - 1 } : null;
+  const share = (rarer: number, same: number, of: number) => Math.max(1, Math.min(99, Math.floor((100 * (rarer + same / 2)) / of)));
   return {
     players: players as number,
     compared: others + 1,
     number: number as number,
-    rank: ranked ? Math.max(1, Math.min(99, Math.floor((100 * (below + sum('same') / 2)) / others))) : null,
+    rank: on ? share(on.others - on.same - on.place + 1, on.same, on.others) : ranked ? share(below, sum('same'), others) : null,
+    board: on && on.others,
     below,
     above,
     steps,

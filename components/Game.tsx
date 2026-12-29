@@ -9,15 +9,16 @@ import { toNumber } from '@/lib/numbers';
 import { reveal } from '@/lib/reveal';
 import { Sound } from '@/lib/sound';
 import { headline, rarest, summary, type View } from '@/lib/summary';
-import type { Answers, Others, Results, Tally, Way } from '@/lib/types';
+import type { Answers, Board, Others, Results, Tally, Way } from '@/lib/types';
 import { BigNumber, calm } from './BigNumber';
+import { BoardPanel } from './Board';
 import { CardPanel } from './Card';
 import { Crowd, Hero, Sprite } from './People';
 import { AnswersPanel, MatchPanel, RankPanel, WaitPanel } from './ResultPanels';
 import { SignIn } from './SignIn';
 import { Icon, Sheet, StartTiles, type SheetView } from './Start';
 
-type Screen = 'start' | 'sign' | 'consent' | 'ask' | 'show' | 'rank' | 'match' | 'wait' | 'answers' | 'share';
+type Screen = 'start' | 'sign' | 'consent' | 'ask' | 'show' | 'rank' | 'match' | 'wait' | 'answers' | 'share' | 'board';
 const SKIPPED = 'rarerme-skipped', MUTED = 'rarerme-muted', LANGUAGE = 'rarerme-language', OFFERED = 'rarerme-offered';
 
 /** Storage can be blocked by the browser. The game works without it. */
@@ -53,6 +54,7 @@ export function Game() {
   const [turn, setTurn] = useState(0);
   const [tally, setTally] = useState<Tally | null>(null);
   const [results, setResults] = useState<Results | null>(null);
+  const [board, setBoard] = useState<Board | null>(null);
   const [step, setStep] = useState(0);
   const [view, setView] = useState<View>('players');
   const [row, setRow] = useState(0);
@@ -261,6 +263,13 @@ export function Game() {
     const first = rarest(rows, v)[0];
     if (first) sound().row(first.q.id);
   }
+  const showBoard = () =>
+    attempt(async () => {
+      setBoard(await api.board());
+      setScreen('board');
+      window.scrollTo(0, 0);
+      sound().turn();
+    });
   function showCard() {
     setScreen('share');
     sound().self();
@@ -368,15 +377,21 @@ export function Game() {
         <div className="tools">
           {screen === 'show' && !last && answered >= MIN_ANSWERS && <button className="text" onClick={showResults} disabled={busy}>{text.myResult}</button>}
           {screen === 'ask' && <button className="text" onClick={skip} disabled={busy}>{text.skip}</button>}
-          {['rank', 'wait', 'match', 'answers', 'share'].includes(screen) && <button className="text" onClick={() => setScreen('start')}>{text.back}</button>}
+          {['rank', 'wait', 'match', 'answers', 'share', 'board'].includes(screen) && <button className="text" onClick={() => setScreen('start')}>{text.back}</button>}
           {screen === 'start' && soundButton}
           {screen === 'start' && ready && <button className="icon round-icon" onClick={() => setSheet('menu')} aria-label={text.menu} aria-haspopup="dialog"><Icon name="menu" /></button>}
         </div>
       </header>
 
-      {screen === 'share' ? (
+      {screen === 'board' ? (
+        <>
+          <BoardPanel lang={lang} board={board!} heading={heading} busy={busy} play={next} result={showResults} />
+          {error && <p className="error" role="alert">{text[error]}</p>}
+        </>
+      ) : screen === 'share' ? (
         <CardPanel lang={lang} rows={rows} results={results!}>
           {next && <button className="text" onClick={next.go}>{next.label}</button>}
+          <button className="text" onClick={showBoard} disabled={busy}>{text.leaderboard}</button>
         </CardPanel>
       ) : (
         <>
@@ -455,7 +470,7 @@ export function Game() {
             over={screen === 'show' && k >= 0 ? sceneOf(q).o[k].over : undefined} />
           {screen === 'start' && ready && (
             <StartTiles lang={lang} answered={answered} total={list.length} play={answered % SESSION ? text.carryOn : text.more(more)} busy={busy} signedIn={signedIn} canSign={canSign}
-              begin={() => begin(false)} result={showResults} change={() => begin(true)} sign={() => setScreen('sign')} leave={() => (signedIn ? leave(true) : setSheet('leave'))} />
+              begin={() => begin(false)} result={showResults} leaderboard={showBoard} change={() => begin(true)} sign={() => setScreen('sign')} leave={() => (signedIn ? leave(true) : setSheet('leave'))} />
           )}
           {inQuestion && <p className="which">{text.number(whole.number)}</p>}
         </>

@@ -56,7 +56,9 @@ The tests fail if a question or answer has no translation, so add those together
 - Made-up sample percentages from the design are never imported.
 - The bucket holds every question. Each has a permanent number, the same for everyone. Players answer them in sessions of 10 (`SESSION`), see their result, and choose whether to do more. The order of play mixes the sections and is the same for everyone.
 - You and another player are compared only on questions you both answered, at least 5. A question someone has not reached never counts as a difference.
-- A rank needs 10 answers and one other comparable player. Under 100 players it is a count, such as "3 of 4", and a percentage after that. Each answer scores log2(1/share). Matches are counted player by player.
+- An answer is as rare as the share of players who did not give it: if 10% give it, it is 90% rare. A player is as rare as all their answers on average. The rank and the leaderboard both use this.
+- The leaderboard gives a place to everyone with at least 30 answers (`MIN_BOARD`). Personal questions count there once 20 players have answered them. It never shows names or answers. From 100 players on it, the rank of someone who has a place is that place, so the two agree.
+- A rank needs 10 answers and one other comparable player. Under 100 players it is a count, such as "3 of 4", and a percentage after that. Matches are counted player by player.
 
 ## Privacy
 
@@ -73,6 +75,7 @@ The tests fail if a question or answer has no translation, so add those together
 | Folder | What it holds |
 |---|---|
 | `lib/players.ts` | Storing answers, percentages and results |
+| `lib/board.ts`, `components/Board.tsx` | The leaderboard |
 | `lib/crowd.ts`, `lib/sound.ts` | What the crowd does and what you hear, ported from the design |
 | `components/Game.tsx` | The flow from question to question |
 | `components/ResultPanels.tsx` | The results screens |
