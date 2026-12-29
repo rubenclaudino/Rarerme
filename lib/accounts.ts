@@ -79,7 +79,7 @@ export async function signIn(db: Db, id: string | null, keys: string[]): Promise
 
 /** Moves a guest's answers to `player` and removes the guest, in one statement. The latest answer to a
  * question wins. Only the day is known, so on the same day it is the guest's, who has just been playing. */
-async function merge(db: Db, guest: string, player: string) {
+export async function merge(db: Db, guest: string, player: string) {
   await db.query(
     `with target as (
        select coalesce(p.personal_ok, g.personal_ok) as ok, least(p.created_at, g.created_at) as since, least(p.joined, g.joined) as joined

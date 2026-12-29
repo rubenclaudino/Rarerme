@@ -27,7 +27,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Wake the site
-        run: curl -sf -o /dev/null --retry 5 --retry-all-errors -m 120 https://rarerme-w3ul.onrender.com/
+        run: curl -sf -o /dev/null --retry 5 --retry-all-errors -m 120 https://rarerme.com/
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}

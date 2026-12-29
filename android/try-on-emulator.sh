@@ -2,7 +2,7 @@
 # Installs the app on the running emulator, opens it, and checks what the browser shows:
 # with an address bar while the site does not vouch for the app, full screen once it does.
 set -uo pipefail
-site=https://rarerme-w3ul.onrender.com
+site=https://rarerme.com
 mkdir -p shots; failed=0
 fail() { echo "::error::$1"; failed=1; }
 
@@ -26,7 +26,7 @@ open_app() { # name, extra browser flag
   grep -q com.android.chrome "shots/$1.txt" || fail "$1: the browser is not in front: $(cat shots/$1.txt)"
   grep -q 'browser session: true' "shots/$1.log" || fail "$1: the browser gave no session"
   grep -A3 'FATAL EXCEPTION' "shots/$1.log" | grep -q com.rarerme.app && fail "$1: the app crashed"
-  echo "::notice::$1: address bar $(grep -c 'rarerme-w3ul.onrender.com' "shots/$1.xml"), texts: $(grep -oE '(text|content-desc)="[^"]+"' "shots/$1.xml" | head -12 | tr '\n' ' ')"
+  echo "::notice::$1: address bar $(grep -c 'rarerme.com' "shots/$1.xml"), texts: $(grep -oE '(text|content-desc)="[^"]+"' "shots/$1.xml" | head -12 | tr '\n' ' ')"
 }
 
 why() { # what Android says about the app and the browser, when a check failed
@@ -40,14 +40,14 @@ why() { # what Android says about the app and the browser, when a check failed
 for try in 1 2; do
   before=$failed; failed=0
   open_app as-is-$try ''
-  grep -q 'rarerme-w3ul.onrender.com' shots/as-is-$try.xml || fail "as-is-$try: no address bar found"
+  grep -q 'rarerme.com' shots/as-is-$try.xml || fail "as-is-$try: no address bar found"
   [ $failed = 0 ] || why as-is-$try
   [ $before = 0 ] || failed=1
 done
 for try in 1 2 3; do
   before=$failed; failed=0
   open_app full-screen-$try "--disable-digital-asset-link-verification-for-url=\"$site\""
-  grep -q 'rarerme-w3ul.onrender.com' shots/full-screen-$try.xml && fail "full-screen-$try: the address bar still shows"
+  grep -q 'rarerme.com' shots/full-screen-$try.xml && fail "full-screen-$try: the address bar still shows"
   [ $failed = 0 ] || why full-screen-$try
   [ $before = 0 ] || failed=1
 done
