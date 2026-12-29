@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.rarerme.app",
+      "sha256_cert_fingerprints": ["FF:02:2C:0F:6B:FD:60:EE:69:EA:65:5B:BE:E4:96:23:6A:D3:4E:5F:62:D7:0D:7A:FC:02:F3:C8:94:45:92:9A"]
+    }
+  }
+]

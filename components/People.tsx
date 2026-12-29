@@ -1,22 +1,21 @@
 'use client';
-import { memo, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import drawings from '@/content/drawings.json';
-import type { Figure, Person, Prop, Self } from '@/lib/crowd';
+import { TYPED, type Figure, type Person, type Prop } from '@/lib/crowd';
+import { PARTS, typedShirt } from '@/lib/drawing';
 
-const PARTS = drawings.parts as Record<string, string>;
 const OVER = drawings.over as Record<string, string>;
 const SPRITE =
   '<g id="bod"><path d="M3 40V29a13 12 0 0 1 26 0v11z"/><circle cx="16" cy="10" r="8.5"/></g>' +
   drawings.hats.map((h, i) => `<g id="hat${i}">${h}</g>`).join('') +
-  Object.entries(PARTS).map(([id, svg]) => `<g id="${id}">${svg}</g>`).join('') +
-  Object.entries(OVER).map(([id, svg]) => `<g id="over-${id}">${svg}</g>`).join('') +
-  (PARTS.bar ? '<g id="barbell" transform="translate(0 17)"><use href="#bar"/></g>' : '');
+  Object.entries(PARTS).filter(([id]) => id !== 'shirtN').map(([id, svg]) => `<g id="${id}">${svg}</g>`).join('') +
+  Object.entries(OVER).map(([id, svg]) => `<g id="over-${id}">${svg}</g>`).join('');
 
 /** Every drawing, defined once and reused by each person. The content is our own, from content/drawings.json. */
-export const Sprite = memo(function Sprite() {
+export const Sprite = memo(function Sprite({ typed }: { typed: string }) {
   return (
     <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}>
-      <defs dangerouslySetInnerHTML={{ __html: SPRITE }} />
+      <defs dangerouslySetInnerHTML={{ __html: `${SPRITE}<g id="${TYPED}">${typedShirt(typed)}</g>` }} />
     </svg>
   );
 });
@@ -37,23 +36,29 @@ const Body = ({ hat, eyeL, eyeR }: { hat: number; eyeL: string; eyeR: string }) 
   </>
 );
 
-/** The crowd of 100. Changing `scene` restarts the movements while people keep their place and colour. */
-export function Crowd({ people, scene, loop, over }: { people: Person[]; scene: string; loop: boolean; over?: [name: string, move: string] }) {
+/** The crowd of 100. Changing `scene` restarts the movements while people keep their place and colour.
+ * `standing`: they fill the width, and only the whole lines that fit are seen, around you, with their feet on what is below. */
+export function Crowd({ people, scene, loop, over, standing = false }: { people: Person[]; scene: string; loop: boolean; standing?: boolean; over?: [name: string, move: string] }) {
   const box = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState<number | null>(null);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   useEffect(() => {
     const el = box.current!;
-    const fit = () => setScale(Math.min(el.clientWidth / 342, el.clientHeight / 400));
+    const fit = () => setSize({ w: el.clientWidth / 342, h: el.clientHeight });
     fit();
     const watch = new ResizeObserver(fit);
     watch.observe(el);
     return () => watch.disconnect();
   }, []);
+  const scale = size && (standing ? size.w : Math.min(size.w, size.h / 400));
+  // A line is 40 high, and the tallest hat reaches 5 above it.
+  const lines = standing && size ? Math.max(0, Math.min(10, Math.floor((size.h / size.w - 5) / 40))) : 10;
+  const first = Math.max(0, Math.min(10 - lines, 4 - Math.floor(lines / 2)));
+  const seen = (p: Person) => p.y >= first * 40 && p.y < (first + lines) * 40;
   return (
     <div className="crowd" ref={box} aria-hidden="true">
       <div className={loop ? 'hundred loop' : 'hundred'} style={{ transform: `translateX(-50%) scale(${scale ?? 1})`, visibility: scale ? undefined : 'hidden' }}>
         {people.map((p, i) => (
-          <div key={i} className="p" style={{ zIndex: p.z, color: p.colour, opacity: p.opacity, transform: `translate(${p.x}px, ${p.y}px) scale(${p.scale})` }}>
+          <div key={i} className="p" style={{ zIndex: p.z, color: p.colour, opacity: seen(p) ? p.opacity : 0, transform: `translate(${p.x}px, ${p.y + (10 - lines - first) * 40}px) scale(${p.scale})` }}>
             <div className="z foot" style={{ transform: `scale(${p.size})` }}>
               <div key={scene} className={`${p.move} foot`} style={{ animationDelay: `${p.delay}ms` }}>
                 <svg viewBox="0 0 32 40" width="33" height="41" fill="currentColor">
@@ -101,19 +106,6 @@ export function Hero({ figure, sun, ruler }: { figure: Figure; sun: boolean; rul
           </svg>
         </div>
       </div>
-    </div>
-  );
-}
-
-/** You, wearing your rarest answers. */
-export function RareSelf({ self, className, style, label }: { self: Self; className: string; style?: CSSProperties; label?: string }) {
-  return (
-    <div className={className} style={style} aria-hidden={label ? undefined : true}>
-      <svg viewBox="0 0 32 40" fill="currentColor" className="foot" role={label ? 'img' : undefined} aria-label={label} style={{ transform: `scale(${self.size})` }}>
-        <Props list={self.behind} />
-        <Body hat={0} eyeL={self.eye} eyeR={self.eye} />
-        <Props list={self.front} />
-      </svg>
     </div>
   );
 }

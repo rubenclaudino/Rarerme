@@ -1,0 +1,3612 @@
+{
+ "q001": {
+  "text": "Com que mão você escreve?",
+  "options": {
+   "left": {
+    "label": "Esquerda",
+    "me": "Escreve com a esquerda"
+   },
+   "right": {
+    "label": "Direita",
+    "me": "Escreve com a direita"
+   },
+   "both_equally": {
+    "label": "As duas igualmente",
+    "me": "Escreve com as duas mãos"
+   }
+  },
+  "place": "Vários países, 2020",
+  "note": "Vários países, 2020. Direita inclui quem usa as duas."
+ },
+ "q002": {
+  "text": "Qual é a cor natural do seu cabelo?",
+  "options": {
+   "black": {
+    "label": "Preto",
+    "me": "Cabelo preto"
+   },
+   "dark_brown": {
+    "label": "Castanho-escuro",
+    "me": "Cabelo castanho-escuro"
+   },
+   "light_brown": {
+    "label": "Castanho-claro",
+    "me": "Cabelo castanho-claro"
+   },
+   "blonde": {
+    "label": "Loiro",
+    "me": "Cabelo loiro"
+   },
+   "red": {
+    "label": "Ruivo",
+    "me": "Cabelo ruivo"
+   },
+   "other": {
+    "label": "Outra",
+    "me": "Cabelo de outra cor"
+   }
+  }
+ },
+ "q004": {
+  "text": "Como é o seu cabelo ao natural?",
+  "options": {
+   "straight": {
+    "label": "Liso",
+    "me": "Cabelo liso"
+   },
+   "wavy": {
+    "label": "Ondulado",
+    "me": "Cabelo ondulado"
+   },
+   "curly": {
+    "label": "Cacheado",
+    "me": "Cabelo cacheado"
+   },
+   "coily": {
+    "label": "Crespo",
+    "me": "Cabelo crespo"
+   },
+   "i_have_none": {
+    "label": "Não tenho",
+    "me": "Sem cabelo"
+   }
+  }
+ },
+ "q115": {
+  "text": "Qual é o comprimento do seu cabelo?",
+  "options": {
+   "shaved_or_bald": {
+    "label": "Raspado ou careca",
+    "me": "Cabeça raspada ou careca"
+   },
+   "short": {
+    "label": "Curto",
+    "me": "Cabelo curto"
+   },
+   "to_the_shoulders": {
+    "label": "Até os ombros",
+    "me": "Cabelo até os ombros"
+   },
+   "longer": {
+    "label": "Mais comprido",
+    "me": "Cabelo comprido"
+   }
+  }
+ },
+ "q003": {
+  "text": "De que cor são os seus olhos?",
+  "options": {
+   "brown": {
+    "label": "Castanhos",
+    "me": "Olhos castanhos"
+   },
+   "blue": {
+    "label": "Azuis",
+    "me": "Olhos azuis"
+   },
+   "green": {
+    "label": "Verdes",
+    "me": "Olhos verdes"
+   },
+   "hazel": {
+    "label": "Cor de mel",
+    "me": "Olhos cor de mel"
+   },
+   "grey": {
+    "label": "Cinza",
+    "me": "Olhos cinza"
+   },
+   "two_colours": {
+    "label": "Duas cores",
+    "me": "Um olho de cada cor"
+   },
+   "other": {
+    "label": "Outra",
+    "me": "Olhos de outra cor"
+   }
+  }
+ },
+ "q103": {
+  "text": "Você usa óculos ou lentes de contato?",
+  "options": {
+   "glasses": {
+    "label": "Óculos",
+    "me": "Usa óculos"
+   },
+   "contact_lenses": {
+    "label": "Lentes",
+    "me": "Usa lentes de contato"
+   },
+   "both": {
+    "label": "Os dois",
+    "me": "Usa óculos e lentes"
+   },
+   "neither": {
+    "label": "Nenhum",
+    "me": "Sem óculos nem lentes"
+   }
+  },
+  "place": "Adultos dos EUA, 2025",
+  "note": "Adultos dos EUA, YouGov, 2025."
+ },
+ "q018": {
+  "text": "Qual é a sua altura perto da maioria dos adultos à sua volta?",
+  "options": {
+   "much_shorter": {
+    "label": "Bem menor",
+    "me": "Bem menor que a maioria"
+   },
+   "a_bit_shorter": {
+    "label": "Um pouco menor",
+    "me": "Um pouco menor que a maioria"
+   },
+   "about_the_same": {
+    "label": "Mais ou menos igual",
+    "me": "Altura na média"
+   },
+   "a_bit_taller": {
+    "label": "Um pouco maior",
+    "me": "Um pouco maior que a maioria"
+   },
+   "much_taller": {
+    "label": "Bem maior",
+    "me": "Bem maior que a maioria"
+   }
+  }
+ },
+ "q015": {
+  "text": "Quantas sardas você tem?",
+  "options": {
+   "none": {
+    "label": "Nenhuma",
+    "me": "Sem sardas"
+   },
+   "a_few": {
+    "label": "Algumas",
+    "me": "Algumas sardas"
+   },
+   "a_lot": {
+    "label": "Muitas",
+    "me": "Muitas sardas"
+   }
+  }
+ },
+ "q014": {
+  "text": "Você tem covinhas?",
+  "options": {
+   "both_cheeks": {
+    "label": "Nas duas bochechas",
+    "me": "Covinhas nas duas bochechas"
+   },
+   "one_cheek": {
+    "label": "Em uma bochecha",
+    "me": "Uma covinha só"
+   },
+   "chin_only": {
+    "label": "Só no queixo",
+    "me": "Furinho no queixo"
+   },
+   "none": {
+    "label": "Nenhuma",
+    "me": "Sem covinhas"
+   }
+  }
+ },
+ "q116": {
+  "text": "Você tem marca de nascença?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Tem marca de nascença"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Sem marca de nascença"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Não sabe se tem marca de nascença"
+   }
+  }
+ },
+ "q017": {
+  "text": "Os lóbulos das suas orelhas são presos ou soltos?",
+  "options": {
+   "attached": {
+    "label": "Presos",
+    "me": "Lóbulos presos"
+   },
+   "free": {
+    "label": "Soltos",
+    "me": "Lóbulos soltos"
+   },
+   "one_of_each": {
+    "label": "Um de cada",
+    "me": "Um lóbulo de cada tipo"
+   }
+  }
+ },
+ "q117": {
+  "text": "Você tem as orelhas furadas?",
+  "options": {
+   "both": {
+    "label": "As duas",
+    "me": "As duas orelhas furadas"
+   },
+   "one": {
+    "label": "Uma",
+    "me": "Uma orelha furada"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Sem furo na orelha"
+   },
+   "they_used_to_be": {
+    "label": "Já tive",
+    "me": "Já teve orelha furada"
+   }
+  }
+ },
+ "q024": {
+  "text": "Quantas tatuagens você tem?",
+  "options": {
+   "none": {
+    "label": "Nenhuma",
+    "me": "Sem tatuagens"
+   },
+   "one": {
+    "label": "Uma",
+    "me": "Uma tatuagem"
+   },
+   "more_than_one": {
+    "label": "Mais de uma",
+    "me": "Várias tatuagens"
+   }
+  },
+  "place": "Adultos dos EUA, 2023",
+  "note": "Adultos dos EUA, Pew Research Center, 2023."
+ },
+ "q008": {
+  "text": "Qual olho você consegue piscar sozinho?",
+  "options": {
+   "left_only": {
+    "label": "Só o esquerdo",
+    "me": "Pisca só o olho esquerdo"
+   },
+   "right_only": {
+    "label": "Só o direito",
+    "me": "Pisca só o olho direito"
+   },
+   "either_one": {
+    "label": "Qualquer um",
+    "me": "Pisca qualquer um dos olhos"
+   },
+   "neither": {
+    "label": "Nenhum",
+    "me": "Não sabe piscar um olho só"
+   }
+  }
+ },
+ "q009": {
+  "text": "Você consegue mexer as orelhas?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Mexe as orelhas"
+   },
+   "a_tiny_bit": {
+    "label": "Um pouquinho",
+    "me": "Mexe as orelhas um pouquinho"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não mexe as orelhas"
+   }
+  }
+ },
+ "q005": {
+  "text": "Você consegue enrolar a língua em forma de canudo?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Enrola a língua"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não enrola a língua"
+   }
+  }
+ },
+ "q011": {
+  "text": "Você consegue encostar a língua no nariz?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Encosta a língua no nariz"
+   },
+   "almost": {
+    "label": "Quase",
+    "me": "Quase encosta a língua no nariz"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não encosta a língua no nariz"
+   }
+  }
+ },
+ "q012": {
+  "text": "Como você assobia?",
+  "options": {
+   "with_my_lips": {
+    "label": "Com os lábios",
+    "me": "Assobia com os lábios"
+   },
+   "with_my_fingers": {
+    "label": "Com os dedos",
+    "me": "Assobia com os dedos"
+   },
+   "both_ways": {
+    "label": "Dos dois jeitos",
+    "me": "Assobia dos dois jeitos"
+   },
+   "i_can_t": {
+    "label": "Não sei",
+    "me": "Não sabe assobiar"
+   }
+  }
+ },
+ "q013": {
+  "text": "Você sabe estalar os dedos?",
+  "options": {
+   "both_hands": {
+    "label": "Com as duas mãos",
+    "me": "Estala os dedos das duas mãos"
+   },
+   "one_hand_only": {
+    "label": "Só com uma mão",
+    "me": "Estala os dedos de uma mão"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não sabe estalar os dedos"
+   }
+  }
+ },
+ "q025": {
+  "text": "Sair no sol forte faz você espirrar?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Espirra com o sol"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não espirra com o sol"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Não sabe se espirra"
+   }
+  },
+  "place": "Pessoas na China",
+  "note": "3.417 pessoas na China. A resposta \"Não\" inclui quem não tem certeza."
+ },
+ "q101": {
+  "text": "Você já levou pontos?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Já levou pontos"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Nunca levou pontos"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Não sabe se já levou pontos"
+   }
+  }
+ },
+ "q102": {
+  "text": "Você já quebrou um osso?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Já quebrou um osso"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Nunca quebrou um osso"
+   }
+  },
+  "place": "Pessoas na Inglaterra, 2008",
+  "note": "Pessoas na Inglaterra, 2008."
+ },
+ "q104": {
+  "text": "Você já fez cirurgia nos olhos?",
+  "options": {
+   "yes_laser_for_my_eyesight": {
+    "label": "Sim, a laser para enxergar melhor",
+    "me": "Fez cirurgia a laser nos olhos"
+   },
+   "yes_another_kind": {
+    "label": "Sim, de outro tipo",
+    "me": "Fez cirurgia nos olhos"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Nunca fez cirurgia nos olhos"
+   }
+  }
+ },
+ "q108": {
+  "text": "Você já usou aparelho nos dentes?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Já usou aparelho"
+   },
+   "wearing_them_now": {
+    "label": "Uso agora",
+    "me": "Usa aparelho agora"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Nunca usou aparelho"
+   }
+  }
+ },
+ "q109": {
+  "text": "Você já tirou os dentes do siso?",
+  "options": {
+   "all_of_them": {
+    "label": "Todos",
+    "me": "Tirou todos os sisos"
+   },
+   "some": {
+    "label": "Alguns",
+    "me": "Tirou alguns sisos"
+   },
+   "none": {
+    "label": "Nenhum",
+    "me": "Ainda tem os sisos"
+   },
+   "they_never_came_through": {
+    "label": "Nunca nasceram",
+    "me": "Nunca teve sisos"
+   }
+  }
+ },
+ "q110": {
+  "text": "Você já ficou internado(a) no hospital?",
+  "options": {
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca passou por internação"
+   },
+   "once": {
+    "label": "Uma vez",
+    "me": "Uma internação"
+   },
+   "more_than_once": {
+    "label": "Mais de uma vez",
+    "me": "Várias internações"
+   }
+  }
+ },
+ "q112": {
+  "text": "Você já desmaiou?",
+  "options": {
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca desmaiou"
+   },
+   "once": {
+    "label": "Uma vez",
+    "me": "Desmaiou uma vez"
+   },
+   "more_than_once": {
+    "label": "Mais de uma vez",
+    "me": "Desmaiou mais de uma vez"
+   }
+  }
+ },
+ "q111": {
+  "text": "Você tem alergia a alguma coisa?",
+  "options": {
+   "food": {
+    "label": "Comida",
+    "me": "Alergia a comida"
+   },
+   "pollen_or_dust": {
+    "label": "Pólen ou poeira",
+    "me": "Alergia a pólen ou poeira"
+   },
+   "animals": {
+    "label": "Animais",
+    "me": "Alergia a animais"
+   },
+   "something_else": {
+    "label": "Outra coisa",
+    "me": "Uma alergia incomum"
+   },
+   "more_than_one": {
+    "label": "Mais de uma",
+    "me": "Mais de uma alergia"
+   },
+   "nothing_i_know_of": {
+    "label": "Que eu saiba, não",
+    "me": "Sem alergias conhecidas"
+   }
+  }
+ },
+ "q113": {
+  "text": "Você já doou sangue?",
+  "options": {
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca doou sangue"
+   },
+   "once": {
+    "label": "Uma vez",
+    "me": "Doou sangue uma vez"
+   },
+   "more_than_once": {
+    "label": "Mais de uma vez",
+    "me": "Doa sangue"
+   },
+   "i_m_not_allowed_to": {
+    "label": "Não posso doar",
+    "me": "Não pode doar sangue"
+   }
+  }
+ },
+ "q114": {
+  "text": "Você já viajou de avião?",
+  "options": {
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca viajou de avião"
+   },
+   "once_or_twice": {
+    "label": "Uma ou duas vezes",
+    "me": "Voou uma ou duas vezes"
+   },
+   "many_times": {
+    "label": "Muitas vezes",
+    "me": "Voou muitas vezes"
+   }
+  }
+ },
+ "q019": {
+  "text": "Em que mês você nasceu?",
+  "options": {
+   "january": {
+    "label": "Janeiro",
+    "me": "Nasceu em janeiro"
+   },
+   "february": {
+    "label": "Fevereiro",
+    "me": "Nasceu em fevereiro"
+   },
+   "march": {
+    "label": "Março",
+    "me": "Nasceu em março"
+   },
+   "april": {
+    "label": "Abril",
+    "me": "Nasceu em abril"
+   },
+   "may": {
+    "label": "Maio",
+    "me": "Nasceu em maio"
+   },
+   "june": {
+    "label": "Junho",
+    "me": "Nasceu em junho"
+   },
+   "july": {
+    "label": "Julho",
+    "me": "Nasceu em julho"
+   },
+   "august": {
+    "label": "Agosto",
+    "me": "Nasceu em agosto"
+   },
+   "september": {
+    "label": "Setembro",
+    "me": "Nasceu em setembro"
+   },
+   "october": {
+    "label": "Outubro",
+    "me": "Nasceu em outubro"
+   },
+   "november": {
+    "label": "Novembro",
+    "me": "Nasceu em novembro"
+   },
+   "december": {
+    "label": "Dezembro",
+    "me": "Nasceu em dezembro"
+   }
+  }
+ },
+ "q022": {
+  "text": "Quantas letras tem o seu primeiro nome?",
+  "options": {
+   "1_to_3": {
+    "label": "1 a 3",
+    "me": "Nome de até 3 letras"
+   },
+   "4": {
+    "label": "4",
+    "me": "Nome de quatro letras"
+   },
+   "5": {
+    "label": "5",
+    "me": "Nome de cinco letras"
+   },
+   "6": {
+    "label": "6",
+    "me": "Nome de seis letras"
+   },
+   "7": {
+    "label": "7",
+    "me": "Nome de sete letras"
+   },
+   "8_or_more": {
+    "label": "8 ou mais",
+    "me": "Nome de 8 letras ou mais"
+   }
+  }
+ },
+ "q118": {
+  "text": "Você tem nome do meio?",
+  "options": {
+   "none": {
+    "label": "Não",
+    "me": "Sem nome do meio"
+   },
+   "one": {
+    "label": "Um",
+    "me": "Um nome do meio"
+   },
+   "two_or_more": {
+    "label": "Dois ou mais",
+    "me": "Dois ou mais nomes do meio"
+   }
+  }
+ },
+ "q021": {
+  "text": "Qual é o seu lugar entre os irmãos?",
+  "options": {
+   "only_child": {
+    "label": "Sem irmãos",
+    "me": "Sem irmãos"
+   },
+   "oldest": {
+    "label": "Mais velho(a)",
+    "me": "Nasceu antes dos irmãos"
+   },
+   "in_the_middle": {
+    "label": "Do meio",
+    "me": "Nasceu entre os irmãos"
+   },
+   "youngest": {
+    "label": "Mais novo(a)",
+    "me": "Nasceu depois dos irmãos"
+   },
+   "twin_or_multiple": {
+    "label": "Gêmeo(a) ou mais",
+    "me": "Tem irmão gêmeo ou irmã gêmea"
+   }
+  }
+ },
+ "q119": {
+  "text": "Quantos filhos você tem?",
+  "options": {
+   "none": {
+    "label": "Nenhum",
+    "me": "Sem filhos"
+   },
+   "1": {
+    "label": "1",
+    "me": "Um filho ou filha"
+   },
+   "2": {
+    "label": "2",
+    "me": "Dois filhos"
+   },
+   "3": {
+    "label": "3",
+    "me": "Três filhos"
+   },
+   "4_or_more": {
+    "label": "4 ou mais",
+    "me": "Quatro filhos ou mais"
+   }
+  }
+ },
+ "q120": {
+  "text": "Onde você mora?",
+  "options": {
+   "big_city": {
+    "label": "Cidade grande",
+    "me": "Mora em cidade grande"
+   },
+   "town": {
+    "label": "Cidade pequena",
+    "me": "Mora em cidade pequena"
+   },
+   "suburb": {
+    "label": "Subúrbio",
+    "me": "Mora no subúrbio"
+   },
+   "village": {
+    "label": "Vilarejo",
+    "me": "Mora em um vilarejo"
+   },
+   "middle_of_nowhere": {
+    "label": "No meio do nada",
+    "me": "Mora no meio do nada"
+   }
+  }
+ },
+ "q121": {
+  "text": "Em que tipo de casa você mora?",
+  "options": {
+   "house": {
+    "label": "Casa",
+    "me": "Mora em casa"
+   },
+   "flat": {
+    "label": "Apartamento",
+    "me": "Mora em apartamento"
+   },
+   "shared_place": {
+    "label": "Lugar compartilhado",
+    "me": "Mora em lugar compartilhado"
+   },
+   "something_else": {
+    "label": "Outra coisa",
+    "me": "Mora em um lugar diferente"
+   }
+  }
+ },
+ "q122": {
+  "text": "Você tem animal de estimação?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Tem animal de estimação"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Sem animal de estimação"
+   }
+  },
+  "place": "22 países, 2016",
+  "note": "Pessoas em 22 países, GfK, 2016."
+ },
+ "q123": {
+  "text": "Você sabe dirigir?",
+  "options": {
+   "yes_with_a_licence": {
+    "label": "Sim, com carteira",
+    "me": "Sabe dirigir"
+   },
+   "learning": {
+    "label": "Aprendendo",
+    "me": "Está aprendendo a dirigir"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não sabe dirigir"
+   }
+  }
+ },
+ "q077": {
+  "text": "Em quantas línguas você consegue conversar?",
+  "options": {
+   "1": {
+    "label": "1",
+    "me": "Fala uma língua"
+   },
+   "2": {
+    "label": "2",
+    "me": "Fala duas línguas"
+   },
+   "3": {
+    "label": "3",
+    "me": "Fala três línguas"
+   },
+   "4": {
+    "label": "4",
+    "me": "Fala quatro línguas"
+   },
+   "5_or_more": {
+    "label": "5 ou mais",
+    "me": "Fala cinco línguas ou mais"
+   }
+  }
+ },
+ "q078": {
+  "text": "Quantos países você já visitou, contando o seu?",
+  "options": {
+   "1": {
+    "label": "1",
+    "me": "Conhece um país"
+   },
+   "2_to_5": {
+    "label": "2 a 5",
+    "me": "Conhece de 2 a 5 países"
+   },
+   "6_to_10": {
+    "label": "6 a 10",
+    "me": "Conhece de 6 a 10 países"
+   },
+   "11_to_25": {
+    "label": "11 a 25",
+    "me": "Conhece de 11 a 25 países"
+   },
+   "26_or_more": {
+    "label": "26 ou mais",
+    "me": "Conhece mais de 25 países"
+   }
+  }
+ },
+ "q105": {
+  "text": "Você vai à academia?",
+  "options": {
+   "most_days": {
+    "label": "Quase todo dia",
+    "me": "Na academia quase todo dia"
+   },
+   "weekly": {
+    "label": "Toda semana",
+    "me": "Na academia toda semana"
+   },
+   "now_and_then": {
+    "label": "De vez em quando",
+    "me": "Na academia de vez em quando"
+   },
+   "i_used_to": {
+    "label": "Já fui",
+    "me": "Já foi de academia"
+   },
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca vai à academia"
+   }
+  }
+ },
+ "q124": {
+  "text": "Você pratica algum esporte?",
+  "options": {
+   "in_a_team": {
+    "label": "Em time",
+    "me": "Joga em time"
+   },
+   "on_my_own": {
+    "label": "Por conta própria",
+    "me": "Pratica esporte por conta própria"
+   },
+   "both": {
+    "label": "Os dois",
+    "me": "Pratica esporte em time e por conta própria"
+   },
+   "i_only_watch": {
+    "label": "Só assisto",
+    "me": "Só assiste a esportes"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Nenhum esporte"
+   }
+  }
+ },
+ "q134": {
+  "text": "Você sabe nadar?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Sabe nadar"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não sabe nadar"
+   }
+  },
+  "place": "142 países, 2019",
+  "note": "Pessoas em 142 países, World Risk Poll, 2019."
+ },
+ "q135": {
+  "text": "Você sabe andar de bicicleta?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Sabe andar de bicicleta"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não sabe andar de bicicleta"
+   }
+  },
+  "place": "28 países, 2022",
+  "note": "Pessoas em 28 países, Ipsos, 2022."
+ },
+ "q106": {
+  "text": "Banheira ou chuveiro?",
+  "options": {
+   "bath": {
+    "label": "Banheira",
+    "me": "Toma banho de banheira"
+   },
+   "shower": {
+    "label": "Chuveiro",
+    "me": "Toma banho de chuveiro"
+   },
+   "both_equally": {
+    "label": "Os dois igualmente",
+    "me": "Banheira e chuveiro"
+   },
+   "neither": {
+    "label": "Nenhum dos dois",
+    "me": "Nem banheira nem chuveiro"
+   }
+  }
+ },
+ "q061": {
+  "text": "Quando você costuma tomar banho?",
+  "options": {
+   "morning": {
+    "label": "De manhã",
+    "me": "Toma banho de manhã"
+   },
+   "evening": {
+    "label": "À noite",
+    "me": "Toma banho à noite"
+   },
+   "both": {
+    "label": "Os dois",
+    "me": "Toma banho de manhã e à noite"
+   },
+   "no_fixed_time": {
+    "label": "Sem hora certa",
+    "me": "Toma banho a qualquer hora"
+   },
+   "i_only_take_baths": {
+    "label": "Só uso banheira",
+    "me": "Só toma banho de banheira"
+   }
+  }
+ },
+ "q125": {
+  "text": "Quantas horas você dorme numa noite normal?",
+  "options": {
+   "under_5": {
+    "label": "Menos de 5",
+    "me": "Dorme menos de 5 horas"
+   },
+   "5": {
+    "label": "5",
+    "me": "Dorme 5 horas"
+   },
+   "6": {
+    "label": "6",
+    "me": "Dorme 6 horas"
+   },
+   "7": {
+    "label": "7",
+    "me": "Dorme 7 horas"
+   },
+   "8": {
+    "label": "8",
+    "me": "Dorme 8 horas"
+   },
+   "9_or_more": {
+    "label": "9 ou mais",
+    "me": "Dorme 9 horas ou mais"
+   }
+  }
+ },
+ "q057": {
+  "text": "Como você costuma dormir?",
+  "options": {
+   "on_my_side": {
+    "label": "De lado",
+    "me": "Dorme de lado"
+   },
+   "on_my_stomach": {
+    "label": "De bruços",
+    "me": "Dorme de bruços"
+   },
+   "on_my_back": {
+    "label": "De barriga para cima",
+    "me": "Dorme de barriga para cima"
+   },
+   "i_move_all_night": {
+    "label": "Mexo a noite toda",
+    "me": "Se mexe a noite toda"
+   }
+  },
+  "place": "Adultos dos EUA, 2019",
+  "note": "Adultos dos EUA, YouGov, 2019."
+ },
+ "q056": {
+  "text": "Em que hora você rende mais?",
+  "options": {
+   "early_morning": {
+    "label": "De manhã cedo",
+    "me": "Rende mais de manhã cedo"
+   },
+   "late_morning": {
+    "label": "No fim da manhã",
+    "me": "Rende mais no fim da manhã"
+   },
+   "afternoon": {
+    "label": "À tarde",
+    "me": "Rende mais à tarde"
+   },
+   "evening": {
+    "label": "À noite",
+    "me": "Rende mais à noite"
+   },
+   "after_midnight": {
+    "label": "De madrugada",
+    "me": "Rende mais de madrugada"
+   },
+   "it_varies": {
+    "label": "Depende do dia",
+    "me": "Rende mais em horas variadas"
+   }
+  }
+ },
+ "q059": {
+  "text": "O que você faz primeiro ao acordar?",
+  "options": {
+   "check_my_phone": {
+    "label": "Olho o celular",
+    "me": "Olha o celular primeiro"
+   },
+   "go_to_the_bathroom": {
+    "label": "Vou ao banheiro",
+    "me": "Vai ao banheiro primeiro"
+   },
+   "drink_water": {
+    "label": "Bebo água",
+    "me": "Bebe água primeiro"
+   },
+   "make_coffee_or_tea": {
+    "label": "Faço café ou chá",
+    "me": "Faz café ou chá primeiro"
+   },
+   "stay_in_bed": {
+    "label": "Fico na cama",
+    "me": "Fica na cama primeiro"
+   },
+   "something_else": {
+    "label": "Outra coisa",
+    "me": "Faz outra coisa ao acordar"
+   }
+  }
+ },
+ "q060": {
+  "text": "O que acontece quando o despertador toca?",
+  "options": {
+   "i_get_up": {
+    "label": "Eu levanto",
+    "me": "Levanta com o despertador"
+   },
+   "i_snooze_once": {
+    "label": "Adio uma vez",
+    "me": "Adia o despertador uma vez"
+   },
+   "i_snooze_many_times": {
+    "label": "Adio várias vezes",
+    "me": "Adia o despertador várias vezes"
+   },
+   "i_wake_before_it": {
+    "label": "Acordo antes",
+    "me": "Acorda antes do despertador"
+   },
+   "i_don_t_use_one": {
+    "label": "Não uso",
+    "me": "Não usa despertador"
+   }
+  }
+ },
+ "q126": {
+  "text": "Você tira cochilos?",
+  "options": {
+   "most_days": {
+    "label": "Quase todo dia",
+    "me": "Cochila quase todo dia"
+   },
+   "at_weekends": {
+    "label": "No fim de semana",
+    "me": "Cochila no fim de semana"
+   },
+   "rarely": {
+    "label": "Raramente",
+    "me": "Raramente cochila"
+   },
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca cochila"
+   }
+  }
+ },
+ "q074": {
+  "text": "Você arruma a cama?",
+  "options": {
+   "every_day": {
+    "label": "Todo dia",
+    "me": "Arruma a cama todo dia"
+   },
+   "some_days": {
+    "label": "Às vezes",
+    "me": "Arruma a cama às vezes"
+   },
+   "only_for_guests": {
+    "label": "Só para visitas",
+    "me": "Arruma a cama só para visitas"
+   },
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca arruma a cama"
+   },
+   "someone_else_makes_it": {
+    "label": "Outra pessoa arruma",
+    "me": "Outra pessoa arruma a cama"
+   }
+  }
+ },
+ "q075": {
+  "text": "Você dorme de meia?",
+  "options": {
+   "always": {
+    "label": "Sempre",
+    "me": "Sempre dorme de meia"
+   },
+   "only_when_it_s_cold": {
+    "label": "Só no frio",
+    "me": "Dorme de meia só no frio"
+   },
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca dorme de meia"
+   }
+  }
+ },
+ "q058": {
+  "text": "Para que lado fica a ponta do seu papel higiênico?",
+  "options": {
+   "over_the_top": {
+    "label": "Por cima",
+    "me": "Papel higiênico por cima"
+   },
+   "underneath": {
+    "label": "Por baixo",
+    "me": "Papel higiênico por baixo"
+   },
+   "i_don_t_care": {
+    "label": "Tanto faz",
+    "me": "Não liga para o lado do papel higiênico"
+   },
+   "there_isnt_one": {
+    "label": "Não tem papel",
+    "me": "Sem papel higiênico no banheiro"
+   }
+  },
+  "place": "Adultos dos EUA, 2022",
+  "note": "Cidadãos adultos dos EUA, YouGov, 2022."
+ },
+ "q064": {
+  "text": "O que vai primeiro na tigela?",
+  "options": {
+   "cereal": {
+    "label": "Cereal",
+    "me": "Cereal primeiro"
+   },
+   "milk": {
+    "label": "Leite",
+    "me": "Leite primeiro"
+   },
+   "i_don_t_eat_cereal": {
+    "label": "Não como cereal",
+    "me": "Não come cereal"
+   }
+  },
+  "place": "Adultos dos EUA, 2025",
+  "note": "Cidadãos adultos dos EUA, YouGov, 2025."
+ },
+ "q131": {
+  "text": "Com que frequência você cozinha?",
+  "options": {
+   "every_day": {
+    "label": "Todo dia",
+    "me": "Cozinha todo dia"
+   },
+   "most_days": {
+    "label": "Quase todo dia",
+    "me": "Cozinha quase todo dia"
+   },
+   "now_and_then": {
+    "label": "De vez em quando",
+    "me": "Cozinha de vez em quando"
+   },
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca cozinha"
+   }
+  }
+ },
+ "q127": {
+  "text": "Você fuma ou usa vape?",
+  "options": {
+   "smoke": {
+    "label": "Fumo",
+    "me": "Fuma"
+   },
+   "vape": {
+    "label": "Uso vape",
+    "me": "Usa vape"
+   },
+   "both": {
+    "label": "Os dois",
+    "me": "Fuma e usa vape"
+   },
+   "i_quit": {
+    "label": "Parei",
+    "me": "Parou de fumar ou usar vape"
+   },
+   "never_did": {
+    "label": "Nunca",
+    "me": "Nunca fumou nem usou vape"
+   }
+  }
+ },
+ "q128": {
+  "text": "Você bebe álcool?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Bebe álcool"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não bebe álcool"
+   }
+  },
+  "place": "Adultos dos EUA, 2026",
+  "note": "Adultos dos EUA, Gallup, 2026."
+ },
+ "q129": {
+  "text": "Você rói as unhas?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Rói as unhas"
+   },
+   "i_used_to": {
+    "label": "Já roí",
+    "me": "Já roeu as unhas"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Nunca rói as unhas"
+   }
+  }
+ },
+ "q130": {
+  "text": "Você usa relógio?",
+  "options": {
+   "smartwatch": {
+    "label": "Smartwatch",
+    "me": "Usa smartwatch"
+   },
+   "classic_watch": {
+    "label": "Relógio clássico",
+    "me": "Usa relógio clássico"
+   },
+   "both": {
+    "label": "Os dois",
+    "me": "Usa os dois tipos de relógio"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não usa relógio"
+   }
+  }
+ },
+ "q132": {
+  "text": "Você joga videogame?",
+  "options": {
+   "every_day": {
+    "label": "Todo dia",
+    "me": "Joga videogame todo dia"
+   },
+   "weekly": {
+    "label": "Toda semana",
+    "me": "Joga videogame toda semana"
+   },
+   "now_and_then": {
+    "label": "De vez em quando",
+    "me": "Joga videogame de vez em quando"
+   },
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca joga videogame"
+   }
+  }
+ },
+ "q133": {
+  "text": "Você toca algum instrumento?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Toca um instrumento"
+   },
+   "i_used_to": {
+    "label": "Já toquei",
+    "me": "Já tocou um instrumento"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não toca nenhum instrumento"
+   }
+  }
+ },
+ "q069": {
+  "text": "Como está o seu celular agora?",
+  "options": {
+   "sound_on": {
+    "label": "Com som",
+    "me": "Celular com som"
+   },
+   "vibrate": {
+    "label": "Vibrando",
+    "me": "Celular no vibrar"
+   },
+   "silent": {
+    "label": "Silencioso",
+    "me": "Celular no silencioso"
+   },
+   "i_dont_have_a_phone": {
+    "label": "Não tenho celular",
+    "me": "Vive sem celular"
+   }
+  }
+ },
+ "q066": {
+  "text": "Quantos e-mails não lidos você tem?",
+  "options": {
+   "none": {
+    "label": "Nenhum",
+    "me": "Nenhum e-mail não lido"
+   },
+   "1_to_99": {
+    "label": "1 a 99",
+    "me": "Menos de 100 e-mails não lidos"
+   },
+   "100_to_999": {
+    "label": "100 a 999",
+    "me": "Centenas de e-mails não lidos"
+   },
+   "1_000_or_more": {
+    "label": "1.000 ou mais",
+    "me": "Mais de 1.000 e-mails não lidos"
+   },
+   "i_don_t_want_to_know": {
+    "label": "Prefiro nem saber",
+    "me": "Prefere nem saber"
+   },
+   "i_dont_use_email": {
+    "label": "Não uso e-mail",
+    "me": "Não usa e-mail"
+   }
+  }
+ },
+ "q080": {
+  "text": "Onde fica a sua lista de tarefas?",
+  "options": {
+   "on_paper": {
+    "label": "No papel",
+    "me": "Lista de tarefas no papel"
+   },
+   "in_an_app": {
+    "label": "Em um app",
+    "me": "Lista de tarefas em um app"
+   },
+   "in_my_head": {
+    "label": "Na cabeça",
+    "me": "Lista de tarefas na cabeça"
+   },
+   "on_sticky_notes": {
+    "label": "Em post-its",
+    "me": "Lista de tarefas em post-its"
+   },
+   "what_to_do_list": {
+    "label": "Que lista?",
+    "me": "Não tem lista de tarefas"
+   }
+  }
+ },
+ "q070": {
+  "text": "Qual é o seu jeito favorito de responder?",
+  "options": {
+   "text": {
+    "label": "Texto",
+    "me": "Responde por texto"
+   },
+   "voice_note": {
+    "label": "Áudio",
+    "me": "Responde por áudio"
+   },
+   "phone_call": {
+    "label": "Ligação",
+    "me": "Responde ligando"
+   },
+   "emoji_only": {
+    "label": "Só emoji",
+    "me": "Responde com emoji"
+   },
+   "i_forget_to_reply": {
+    "label": "Esqueço de responder",
+    "me": "Esquece de responder"
+   }
+  }
+ },
+ "q071": {
+  "text": "Quando você chega?",
+  "options": {
+   "very_early": {
+    "label": "Muito cedo",
+    "me": "Chega muito cedo"
+   },
+   "a_little_early": {
+    "label": "Um pouco cedo",
+    "me": "Chega um pouco cedo"
+   },
+   "exactly_on_time": {
+    "label": "Bem na hora",
+    "me": "Chega bem na hora"
+   },
+   "a_little_late": {
+    "label": "Um pouco tarde",
+    "me": "Chega um pouco tarde"
+   },
+   "very_late": {
+    "label": "Muito tarde",
+    "me": "Chega muito tarde"
+   }
+  }
+ },
+ "q072": {
+  "text": "Você é uma pessoa introvertida ou extrovertida?",
+  "options": {
+   "completely_introverted": {
+    "label": "Totalmente introvertida",
+    "me": "Pessoa totalmente introvertida"
+   },
+   "more_introverted": {
+    "label": "Mais introvertida",
+    "me": "Pessoa mais introvertida"
+   },
+   "equal_mix": {
+    "label": "Meio a meio",
+    "me": "Meio a meio entre introversão e extroversão"
+   },
+   "more_extroverted": {
+    "label": "Mais extrovertida",
+    "me": "Pessoa mais extrovertida"
+   },
+   "completely_extroverted": {
+    "label": "Totalmente extrovertida",
+    "me": "Pessoa totalmente extrovertida"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Não sabe se tende à introversão"
+   }
+  },
+  "place": "Adultos dos EUA, 2023",
+  "note": "Cidadãos adultos dos EUA, YouGov, 2023."
+ },
+ "q073": {
+  "text": "Você conversa em voz alta com você?",
+  "options": {
+   "often": {
+    "label": "Muito",
+    "me": "Conversa muito consigo"
+   },
+   "sometimes": {
+    "label": "Às vezes",
+    "me": "Às vezes conversa consigo"
+   },
+   "only_when_stuck": {
+    "label": "Só quando empaco",
+    "me": "Conversa consigo quando empaca"
+   },
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca conversa consigo"
+   }
+  }
+ },
+ "q079": {
+  "text": "Onde você canta?",
+  "options": {
+   "in_the_shower": {
+    "label": "No chuveiro",
+    "me": "Canta no chuveiro"
+   },
+   "in_the_car": {
+    "label": "No carro",
+    "me": "Canta no carro"
+   },
+   "everywhere": {
+    "label": "Em todo lugar",
+    "me": "Canta em todo lugar"
+   },
+   "only_when_alone": {
+    "label": "Só sem ninguém",
+    "me": "Canta só sem ninguém por perto"
+   },
+   "nowhere": {
+    "label": "Em lugar nenhum",
+    "me": "Não canta em lugar nenhum"
+   },
+   "somewhere_else": {
+    "label": "Em outro lugar",
+    "me": "Canta em outro lugar"
+   }
+  }
+ },
+ "q136": {
+  "text": "O que mais assusta você?",
+  "options": {
+   "heights": {
+    "label": "Altura",
+    "me": "Medo de altura"
+   },
+   "spiders": {
+    "label": "Aranhas",
+    "me": "Medo de aranhas"
+   },
+   "snakes": {
+    "label": "Cobras",
+    "me": "Medo de cobras"
+   },
+   "tight_spaces": {
+    "label": "Lugares apertados",
+    "me": "Medo de lugares apertados"
+   },
+   "public_speaking": {
+    "label": "Falar em público",
+    "me": "Medo de falar em público"
+   },
+   "the_dark": {
+    "label": "O escuro",
+    "me": "Medo do escuro"
+   },
+   "none_of_these": {
+    "label": "Nada disso",
+    "me": "Sem medo de nada disso"
+   },
+   "nothing_scares_me": {
+    "label": "Nada me assusta",
+    "me": "Não tem medo de nada"
+   }
+  }
+ },
+ "q107": {
+  "text": "Doce ou salgado?",
+  "options": {
+   "sugar": {
+    "label": "Doce",
+    "me": "Time do doce"
+   },
+   "salt": {
+    "label": "Salgado",
+    "me": "Time do salgado"
+   },
+   "both_equally": {
+    "label": "Os dois igualmente",
+    "me": "Ama doce e salgado igualmente"
+   },
+   "neither": {
+    "label": "Nenhum dos dois",
+    "me": "Nem doce nem salgado"
+   }
+  }
+ },
+ "q026": {
+  "text": "Qual é o seu carboidrato favorito?",
+  "options": {
+   "rice": {
+    "label": "Arroz",
+    "me": "Prefere arroz"
+   },
+   "pasta": {
+    "label": "Massa",
+    "me": "Prefere massa"
+   },
+   "potatoes": {
+    "label": "Batata",
+    "me": "Prefere batata"
+   },
+   "bread": {
+    "label": "Pão",
+    "me": "Prefere pão"
+   },
+   "noodles": {
+    "label": "Noodles",
+    "me": "Prefere noodles"
+   },
+   "corn_or_tortillas": {
+    "label": "Milho ou tortilhas",
+    "me": "Prefere milho ou tortilhas"
+   },
+   "other": {
+    "label": "Outro",
+    "me": "Prefere outro carboidrato"
+   },
+   "i_dont_eat_carbs": {
+    "label": "Não como carboidratos",
+    "me": "Não come carboidratos"
+   }
+  }
+ },
+ "q027": {
+  "text": "Você prefere roupas claras ou escuras?",
+  "options": {
+   "light": {
+    "label": "Claras",
+    "me": "Prefere roupas claras"
+   },
+   "dark": {
+    "label": "Escuras",
+    "me": "Prefere roupas escuras"
+   },
+   "bright_colours": {
+    "label": "Cores vivas",
+    "me": "Prefere cores vivas"
+   },
+   "depends_on_the_day": {
+    "label": "Depende do dia",
+    "me": "Claras ou escuras, depende do dia"
+   }
+  }
+ },
+ "q028": {
+  "text": "Qual é a sua cor favorita?",
+  "options": {
+   "blue": {
+    "label": "Azul",
+    "me": "Ama azul"
+   },
+   "green": {
+    "label": "Verde",
+    "me": "Ama verde"
+   },
+   "red": {
+    "label": "Vermelho",
+    "me": "Ama vermelho"
+   },
+   "purple": {
+    "label": "Roxo",
+    "me": "Ama roxo"
+   },
+   "pink": {
+    "label": "Rosa",
+    "me": "Ama rosa"
+   },
+   "yellow": {
+    "label": "Amarelo",
+    "me": "Ama amarelo"
+   },
+   "orange": {
+    "label": "Laranja",
+    "me": "Ama laranja"
+   },
+   "black": {
+    "label": "Preto",
+    "me": "Ama preto"
+   },
+   "white": {
+    "label": "Branco",
+    "me": "Ama branco"
+   },
+   "other": {
+    "label": "Outra",
+    "me": "Ama outra cor"
+   },
+   "i_dont_have_one": {
+    "label": "Não tenho",
+    "me": "Sem cor favorita"
+   }
+  },
+  "place": "Pessoas nos EUA, 2014",
+  "note": "Pessoas nos EUA, YouGov, 2014."
+ },
+ "q029": {
+  "text": "Café ou chá?",
+  "options": {
+   "coffee": {
+    "label": "Café",
+    "me": "Time do café"
+   },
+   "tea": {
+    "label": "Chá",
+    "me": "Time do chá"
+   },
+   "both_equally": {
+    "label": "Os dois igualmente",
+    "me": "Ama café e chá igualmente"
+   },
+   "neither": {
+    "label": "Nenhum",
+    "me": "Não bebe café nem chá"
+   }
+  },
+  "place": "Adultos dos EUA, 2014",
+  "note": "Adultos dos EUA, YouGov, 2014."
+ },
+ "q030": {
+  "text": "O que descreve melhor a sua alimentação?",
+  "options": {
+   "i_eat_everything": {
+    "label": "Como de tudo",
+    "me": "Come de tudo"
+   },
+   "mostly_plants_sometimes_meat": {
+    "label": "Mais plantas, às vezes carne",
+    "me": "Come mais plantas"
+   },
+   "fish_but_no_meat": {
+    "label": "Peixe, mas sem carne",
+    "me": "Come peixe, mas não carne"
+   },
+   "vegetarian": {
+    "label": "Vegetariana",
+    "me": "Alimentação vegetariana"
+   },
+   "vegan": {
+    "label": "Vegana",
+    "me": "Alimentação vegana"
+   },
+   "none_of_these": {
+    "label": "Nenhuma dessas",
+    "me": "Come de outro jeito"
+   }
+  },
+  "place": "28 países, 2018",
+  "note": "Pessoas em 28 países, Ipsos, 2018."
+ },
+ "q031": {
+  "text": "Você prefere cachorros ou gatos?",
+  "options": {
+   "dog_person": {
+    "label": "Cachorros",
+    "me": "Prefere cachorros"
+   },
+   "cat_person": {
+    "label": "Gatos",
+    "me": "Prefere gatos"
+   },
+   "both_equally": {
+    "label": "Os dois igualmente",
+    "me": "Ama cachorros e gatos igualmente"
+   },
+   "neither": {
+    "label": "Nenhum",
+    "me": "Nem cachorros nem gatos"
+   }
+  },
+  "place": "Adultos dos EUA, 2025",
+  "note": "Cidadãos adultos dos EUA, YouGov, 2025."
+ },
+ "q032": {
+  "text": "O que você acha de abacaxi na pizza?",
+  "options": {
+   "like_or_love_it": {
+    "label": "Gosto ou amo",
+    "me": "Ama abacaxi na pizza"
+   },
+   "dislike_or_hate_it": {
+    "label": "Não gosto ou odeio",
+    "me": "Odeia abacaxi na pizza"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Ainda não decidiu sobre abacaxi na pizza"
+   }
+  },
+  "place": "Adultos dos EUA, 2025",
+  "note": "Cidadãos adultos dos EUA, YouGov, 2025."
+ },
+ "q033": {
+  "text": "Como é o seu café da manhã ideal?",
+  "options": {
+   "sweet": {
+    "label": "Doce",
+    "me": "Ama café da manhã doce"
+   },
+   "savoury": {
+    "label": "Salgado",
+    "me": "Ama café da manhã salgado"
+   },
+   "just_a_drink": {
+    "label": "Só uma bebida",
+    "me": "Só bebe algo no café da manhã"
+   },
+   "i_skip_it": {
+    "label": "Eu pulo",
+    "me": "Pula o café da manhã"
+   },
+   "a_bit_of_both": {
+    "label": "Um pouco dos dois",
+    "me": "Café da manhã doce e salgado"
+   }
+  }
+ },
+ "q034": {
+  "text": "Quanta pimenta você gosta na comida?",
+  "options": {
+   "not_at_all": {
+    "label": "Nenhuma",
+    "me": "Não gosta de pimenta"
+   },
+   "mild": {
+    "label": "Pouca",
+    "me": "Gosta de pouca pimenta"
+   },
+   "medium": {
+    "label": "Média",
+    "me": "Gosta de pimenta na medida"
+   },
+   "hot": {
+    "label": "Bastante",
+    "me": "Gosta de bastante pimenta"
+   },
+   "as_hot_as_it_gets": {
+    "label": "O máximo possível",
+    "me": "Gosta do máximo de pimenta"
+   }
+  }
+ },
+ "q036": {
+  "text": "Qual chocolate você escolhe?",
+  "options": {
+   "milk": {
+    "label": "Ao leite",
+    "me": "Escolhe chocolate ao leite"
+   },
+   "dark": {
+    "label": "Amargo",
+    "me": "Escolhe chocolate amargo"
+   },
+   "white": {
+    "label": "Branco",
+    "me": "Escolhe chocolate branco"
+   },
+   "none": {
+    "label": "Nenhum",
+    "me": "Não escolhe chocolate"
+   },
+   "any_of_them": {
+    "label": "Qualquer um",
+    "me": "Escolhe qualquer chocolate"
+   }
+  }
+ },
+ "q037": {
+  "text": "Como você gosta dos ovos?",
+  "options": {
+   "fried": {
+    "label": "Fritos",
+    "me": "Gosta de ovo frito"
+   },
+   "scrambled": {
+    "label": "Mexidos",
+    "me": "Gosta de ovo mexido"
+   },
+   "boiled": {
+    "label": "Cozidos",
+    "me": "Gosta de ovo cozido"
+   },
+   "poached": {
+    "label": "Pochê",
+    "me": "Gosta de ovo pochê"
+   },
+   "omelette": {
+    "label": "Omelete",
+    "me": "Gosta de omelete"
+   },
+   "no_eggs_for_me": {
+    "label": "Sem ovos para mim",
+    "me": "Não come ovo"
+   }
+  }
+ },
+ "q040": {
+  "text": "Qual é a sua estação favorita?",
+  "options": {
+   "spring": {
+    "label": "Primavera",
+    "me": "Prefere a primavera"
+   },
+   "summer": {
+    "label": "Verão",
+    "me": "Prefere o verão"
+   },
+   "autumn": {
+    "label": "Outono",
+    "me": "Prefere o outono"
+   },
+   "winter": {
+    "label": "Inverno",
+    "me": "Prefere o inverno"
+   },
+   "we_don_t_really_have_four": {
+    "label": "Aqui não tem bem quatro",
+    "me": "Vive sem as quatro estações"
+   },
+   "no_favourite": {
+    "label": "Nenhuma em especial",
+    "me": "Sem estação favorita"
+   }
+  },
+  "place": "Pessoas nos EUA, 2014",
+  "note": "Pessoas nos EUA, YouGov, 2014."
+ },
+ "q041": {
+  "text": "Onde você passaria uma semana livre?",
+  "options": {
+   "beach": {
+    "label": "Praia",
+    "me": "Passaria uma semana na praia"
+   },
+   "mountains": {
+    "label": "Montanhas",
+    "me": "Passaria uma semana nas montanhas"
+   },
+   "big_city": {
+    "label": "Cidade grande",
+    "me": "Passaria uma semana na cidade grande"
+   },
+   "countryside": {
+    "label": "Campo",
+    "me": "Passaria uma semana no campo"
+   },
+   "at_home": {
+    "label": "Em casa",
+    "me": "Passaria uma semana em casa"
+   },
+   "somewhere_else": {
+    "label": "Em outro lugar",
+    "me": "Passaria a semana em outro lugar"
+   }
+  }
+ },
+ "q042": {
+  "text": "Qual é a temperatura perfeita para você?",
+  "options": {
+   "below_10_c": {
+    "label": "Abaixo de 10°C",
+    "me": "Feliz abaixo de 10°C"
+   },
+   "10_to_17_c": {
+    "label": "10 a 17°C",
+    "me": "Feliz entre 10 e 17°C"
+   },
+   "18_to_24_c": {
+    "label": "18 a 24°C",
+    "me": "Feliz entre 18 e 24°C"
+   },
+   "25_to_30_c": {
+    "label": "25 a 30°C",
+    "me": "Feliz entre 25 e 30°C"
+   },
+   "above_30_c": {
+    "label": "Acima de 30°C",
+    "me": "Feliz acima de 30°C"
+   }
+  }
+ },
+ "q043": {
+  "text": "Nascer ou pôr do sol?",
+  "options": {
+   "sunrise": {
+    "label": "Nascer do sol",
+    "me": "Ama o nascer do sol"
+   },
+   "sunset": {
+    "label": "Pôr do sol",
+    "me": "Ama o pôr do sol"
+   },
+   "neither_i_love_midday": {
+    "label": "Nenhum, amo o meio-dia",
+    "me": "Ama o meio-dia"
+   },
+   "no_preference": {
+    "label": "Tanto faz",
+    "me": "Ama o nascer e o pôr do sol"
+   }
+  }
+ },
+ "q044": {
+  "text": "Qual é o seu número favorito?",
+  "options": {
+   "3": {
+    "label": "3",
+    "me": "Número favorito: 3"
+   },
+   "4": {
+    "label": "4",
+    "me": "Número favorito: 4"
+   },
+   "5": {
+    "label": "5",
+    "me": "Número favorito: 5"
+   },
+   "7": {
+    "label": "7",
+    "me": "Número favorito: 7"
+   },
+   "8": {
+    "label": "8",
+    "me": "Número favorito: 8"
+   },
+   "9": {
+    "label": "9",
+    "me": "Número favorito: 9"
+   },
+   "13": {
+    "label": "13",
+    "me": "Número favorito: 13"
+   },
+   "another_number": {
+    "label": "Outro número",
+    "me": "Tem outro número favorito"
+   },
+   "i_dont_have_one": {
+    "label": "Não tenho",
+    "me": "Sem número favorito"
+   }
+  },
+  "place": "Pessoas on-line, 2014",
+  "note": "30.025 pessoas on-line, Alex Bellos, 2014."
+ },
+ "q045": {
+  "text": "Que música você mais ouve?",
+  "options": {
+   "pop": {
+    "label": "Pop",
+    "me": "Ouve mais pop"
+   },
+   "rock_or_metal": {
+    "label": "Rock ou metal",
+    "me": "Ouve mais rock ou metal"
+   },
+   "hip_hop_or_r_b": {
+    "label": "Hip-hop ou R&B",
+    "me": "Ouve mais hip-hop ou R&B"
+   },
+   "electronic": {
+    "label": "Eletrônica",
+    "me": "Ouve mais eletrônica"
+   },
+   "classical_or_jazz": {
+    "label": "Clássica ou jazz",
+    "me": "Ouve mais clássica ou jazz"
+   },
+   "folk_or_traditional": {
+    "label": "Folk ou tradicional",
+    "me": "Ouve mais folk ou tradicional"
+   },
+   "a_bit_of_everything": {
+    "label": "Um pouco de tudo",
+    "me": "Ouve um pouco de tudo"
+   },
+   "country": {
+    "label": "Sertanejo ou country",
+    "me": "Ouve mais sertanejo ou country"
+   },
+   "latin": {
+    "label": "Música latina",
+    "me": "Ouve mais música latina"
+   },
+   "reggae_or_afrobeats": {
+    "label": "Reggae ou afrobeats",
+    "me": "Ouve mais reggae ou afrobeats"
+   },
+   "something_else": {
+    "label": "Outro estilo",
+    "me": "Ouve mais outro estilo"
+   },
+   "i_dont_listen_to_music": {
+    "label": "Não ouço música",
+    "me": "Não ouve música"
+   }
+  }
+ },
+ "q046": {
+  "text": "O que você nota primeiro em uma música?",
+  "options": {
+   "the_lyrics": {
+    "label": "A letra",
+    "me": "Nota a letra primeiro"
+   },
+   "the_melody": {
+    "label": "A melodia",
+    "me": "Nota a melodia primeiro"
+   },
+   "the_beat": {
+    "label": "A batida",
+    "me": "Nota a batida primeiro"
+   },
+   "the_voice": {
+    "label": "A voz",
+    "me": "Nota a voz primeiro"
+   },
+   "i_dont_listen_to_music": {
+    "label": "Não ouço música",
+    "me": "Não ouve música"
+   }
+  }
+ },
+ "q047": {
+  "text": "Que filme você escolheria hoje à noite?",
+  "options": {
+   "comedy": {
+    "label": "Comédia",
+    "me": "Escolheria uma comédia"
+   },
+   "horror": {
+    "label": "Terror",
+    "me": "Escolheria um filme de terror"
+   },
+   "romance": {
+    "label": "Romance",
+    "me": "Escolheria um romance"
+   },
+   "action": {
+    "label": "Ação",
+    "me": "Escolheria um filme de ação"
+   },
+   "sci_fi_or_fantasy": {
+    "label": "Ficção ou fantasia",
+    "me": "Escolheria ficção científica ou fantasia"
+   },
+   "documentary": {
+    "label": "Documentário",
+    "me": "Escolheria um documentário"
+   },
+   "drama": {
+    "label": "Drama",
+    "me": "Escolheria um drama"
+   },
+   "thriller": {
+    "label": "Suspense",
+    "me": "Escolheria um suspense"
+   },
+   "animation": {
+    "label": "Animação",
+    "me": "Escolheria uma animação"
+   },
+   "musical": {
+    "label": "Musical",
+    "me": "Escolheria um musical"
+   },
+   "something_else": {
+    "label": "Outro tipo",
+    "me": "Escolheria outro tipo de filme"
+   },
+   "i_dont_watch_films": {
+    "label": "Não vejo filmes",
+    "me": "Não vê filmes"
+   }
+  }
+ },
+ "q048": {
+  "text": "Como você prefere ler um livro?",
+  "options": {
+   "on_paper": {
+    "label": "No papel",
+    "me": "Lê no papel"
+   },
+   "on_a_screen": {
+    "label": "Na tela",
+    "me": "Lê na tela"
+   },
+   "listening_to_it": {
+    "label": "Ouvindo",
+    "me": "Ouve livros"
+   },
+   "i_don_t_read_books": {
+    "label": "Não leio livros",
+    "me": "Não lê livros"
+   }
+  }
+ },
+ "q049": {
+  "text": "Que celular você usa?",
+  "options": {
+   "android": {
+    "label": "Android",
+    "me": "Usa Android"
+   },
+   "iphone": {
+    "label": "iPhone",
+    "me": "Usa iPhone"
+   },
+   "something_else": {
+    "label": "Outro",
+    "me": "Usa outro tipo de celular"
+   },
+   "no_smartphone": {
+    "label": "Sem smartphone",
+    "me": "Não tem smartphone"
+   }
+  },
+  "place": "Uso da web no mundo, 2026",
+  "note": "Celulares usados na web no mundo, StatCounter, setembro de 2026."
+ },
+ "q051": {
+  "text": "Que lugar você escolhe no avião?",
+  "options": {
+   "window": {
+    "label": "Janela",
+    "me": "Escolhe a janela"
+   },
+   "middle": {
+    "label": "Meio",
+    "me": "Escolhe o meio"
+   },
+   "aisle": {
+    "label": "Corredor",
+    "me": "Escolhe o corredor"
+   },
+   "i_never_choose": {
+    "label": "Nunca escolho",
+    "me": "Nunca escolhe o lugar"
+   },
+   "i_don_t_fly": {
+    "label": "Não viajo de avião",
+    "me": "Não viaja de avião"
+   }
+  }
+ },
+ "q052": {
+  "text": "O que você calça quase todo dia?",
+  "options": {
+   "trainers": {
+    "label": "Tênis",
+    "me": "Usa tênis quase todo dia"
+   },
+   "boots": {
+    "label": "Botas",
+    "me": "Usa botas quase todo dia"
+   },
+   "sandals": {
+    "label": "Sandálias",
+    "me": "Usa sandálias quase todo dia"
+   },
+   "smart_shoes": {
+    "label": "Sapatos sociais",
+    "me": "Usa sapatos sociais quase todo dia"
+   },
+   "nothing_if_i_can": {
+    "label": "Nada, se eu puder",
+    "me": "Prefere andar sem sapatos"
+   },
+   "something_else": {
+    "label": "Outra coisa",
+    "me": "Calça outra coisa quase todo dia"
+   }
+  }
+ },
+ "q053": {
+  "text": "Ouro ou prata?",
+  "options": {
+   "gold": {
+    "label": "Ouro",
+    "me": "Prefere ouro"
+   },
+   "silver": {
+    "label": "Prata",
+    "me": "Prefere prata"
+   },
+   "mixed": {
+    "label": "Misturo",
+    "me": "Mistura ouro e prata"
+   },
+   "i_wear_neither": {
+    "label": "Não uso nenhum",
+    "me": "Não usa ouro nem prata"
+   }
+  }
+ },
+ "q054": {
+  "text": "Água com ou sem gás?",
+  "options": {
+   "still": {
+    "label": "Sem gás",
+    "me": "Bebe água sem gás"
+   },
+   "sparkling": {
+    "label": "Com gás",
+    "me": "Bebe água com gás"
+   },
+   "either": {
+    "label": "Tanto faz",
+    "me": "Bebe água com ou sem gás"
+   },
+   "neither": {
+    "label": "Nenhuma das duas",
+    "me": "Nem água com gás nem sem gás"
+   }
+  }
+ },
+ "q055": {
+  "text": "Que sorvete você pede?",
+  "options": {
+   "vanilla": {
+    "label": "Baunilha",
+    "me": "Pede sorvete de baunilha"
+   },
+   "chocolate": {
+    "label": "Chocolate",
+    "me": "Pede sorvete de chocolate"
+   },
+   "strawberry": {
+    "label": "Morango",
+    "me": "Pede sorvete de morango"
+   },
+   "nutty": {
+    "label": "Com castanhas",
+    "me": "Pede sorvete com castanhas"
+   },
+   "fruity": {
+    "label": "De frutas",
+    "me": "Pede sorvete de frutas"
+   },
+   "something_odd": {
+    "label": "Algo diferente",
+    "me": "Pede um sabor diferente"
+   },
+   "none": {
+    "label": "Nenhum",
+    "me": "Não pede sorvete"
+   },
+   "another_flavour": {
+    "label": "Outro sabor",
+    "me": "Pede outro sabor"
+   }
+  }
+ },
+ "q006": {
+  "text": "Entrelace os dedos. Os dedos de qual mão ficam por cima?",
+  "options": {
+   "left": {
+    "label": "Esquerda",
+    "me": "Entrelaça com a esquerda por cima"
+   },
+   "right": {
+    "label": "Direita",
+    "me": "Entrelaça com a direita por cima"
+   },
+   "either_feels_the_same": {
+    "label": "Tanto faz",
+    "me": "Entrelaça os dedos dos dois jeitos"
+   }
+  },
+  "place": "Um estudo, 1999",
+  "note": "Um estudo, Reiss, 1999."
+ },
+ "q007": {
+  "text": "Cruze os braços. Qual braço fica por cima?",
+  "options": {
+   "left": {
+    "label": "Esquerdo",
+    "me": "Cruza com o braço esquerdo por cima"
+   },
+   "right": {
+    "label": "Direito",
+    "me": "Cruza com o braço direito por cima"
+   },
+   "either_feels_the_same": {
+    "label": "Tanto faz",
+    "me": "Cruza os braços dos dois jeitos"
+   }
+  }
+ },
+ "q010": {
+  "text": "Qual sobrancelha você consegue levantar sozinha?",
+  "options": {
+   "left_only": {
+    "label": "Só a esquerda",
+    "me": "Levanta só a sobrancelha esquerda"
+   },
+   "right_only": {
+    "label": "Só a direita",
+    "me": "Levanta só a sobrancelha direita"
+   },
+   "either_one": {
+    "label": "Qualquer uma",
+    "me": "Levanta qualquer sobrancelha"
+   },
+   "neither": {
+    "label": "Nenhuma",
+    "me": "Não levanta uma sobrancelha só"
+   }
+  }
+ },
+ "q016": {
+  "text": "Qual é mais comprido, o dedão do pé ou o segundo dedo?",
+  "options": {
+   "big_toe": {
+    "label": "O dedão",
+    "me": "O dedão do pé é o mais comprido"
+   },
+   "second_toe": {
+    "label": "O segundo dedo",
+    "me": "O segundo dedo do pé é o mais comprido"
+   },
+   "the_same": {
+    "label": "Iguais",
+    "me": "Dedão e segundo dedo do mesmo tamanho"
+   },
+   "it_differs_by_foot": {
+    "label": "Depende do pé",
+    "me": "Cada pé tem um dedo mais comprido"
+   }
+  }
+ },
+ "q139": {
+  "text": "Você consegue abrir espacate?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Abre espacate"
+   },
+   "almost": {
+    "label": "Quase",
+    "me": "Quase abre espacate"
+   },
+   "i_used_to": {
+    "label": "Já consegui",
+    "me": "Já abriu espacate um dia"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não abre espacate"
+   }
+  }
+ },
+ "q146": {
+  "text": "Você sabe resolver um cubo mágico?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Resolve cubo mágico"
+   },
+   "only_one_side": {
+    "label": "Só um lado",
+    "me": "Resolve um lado do cubo mágico"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não resolve cubo mágico"
+   },
+   "never_tried": {
+    "label": "Nunca tentei",
+    "me": "Nunca tentou resolver um cubo mágico"
+   }
+  }
+ },
+ "q020": {
+  "text": "Você nasceu em 29 de fevereiro?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Nasceu em 29 de fevereiro"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não nasceu em 29 de fevereiro"
+   }
+  },
+  "place": "Pelo calendário",
+  "note": "Cálculo pelo calendário: um dia em cada 1.461."
+ },
+ "q023": {
+  "text": "Você já conheceu alguém com o mesmo nome e sobrenome que você?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Já conheceu alguém com o mesmo nome"
+   },
+   "no_but_i_know_they_exist": {
+    "label": "Não, mas sei que existe",
+    "me": "Sabe que existe alguém com o mesmo nome"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Nunca conheceu alguém com o mesmo nome"
+   }
+  }
+ },
+ "q145": {
+  "text": "Você tem apelido?",
+  "options": {
+   "yes_and_i_like_it": {
+    "label": "Sim, e gosto",
+    "me": "Tem um apelido e gosta"
+   },
+   "yes_and_i_dont": {
+    "label": "Sim, e não gosto",
+    "me": "Tem um apelido e não gosta"
+   },
+   "i_used_to": {
+    "label": "Já tive",
+    "me": "Já teve apelido"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não tem apelido"
+   }
+  }
+ },
+ "q062": {
+  "text": "Que pé você calça primeiro?",
+  "options": {
+   "left": {
+    "label": "Esquerdo",
+    "me": "Calça primeiro o pé esquerdo"
+   },
+   "right": {
+    "label": "Direito",
+    "me": "Calça primeiro o pé direito"
+   },
+   "i_have_no_idea": {
+    "label": "Não faço ideia",
+    "me": "Não sabe que pé calça primeiro"
+   }
+  }
+ },
+ "q150": {
+  "text": "Como você amarra o cadarço?",
+  "options": {
+   "one_loop": {
+    "label": "Com um laço",
+    "me": "Amarra o cadarço com um laço"
+   },
+   "two_loops": {
+    "label": "Com dois laços",
+    "me": "Amarra o cadarço com dois laços"
+   },
+   "another_way": {
+    "label": "De outro jeito",
+    "me": "Amarra o cadarço de outro jeito"
+   },
+   "i_dont_wear_laces": {
+    "label": "Não uso cadarço",
+    "me": "Não usa cadarço"
+   }
+  }
+ },
+ "q151": {
+  "text": "Como você descasca uma banana?",
+  "options": {
+   "from_the_stem": {
+    "label": "Pelo cabo",
+    "me": "Descasca a banana pelo cabo"
+   },
+   "from_the_other_end": {
+    "label": "Pela outra ponta",
+    "me": "Descasca a banana pela outra ponta"
+   },
+   "i_snap_it_in_half": {
+    "label": "Parto ao meio",
+    "me": "Parte a banana ao meio"
+   },
+   "i_dont_eat_bananas": {
+    "label": "Não como banana",
+    "me": "Não come banana"
+   }
+  }
+ },
+ "q063": {
+  "text": "Onde você aperta a pasta de dente?",
+  "options": {
+   "from_the_end": {
+    "label": "No fim do tubo",
+    "me": "Aperta a pasta no fim do tubo"
+   },
+   "in_the_middle": {
+    "label": "No meio",
+    "me": "Aperta a pasta no meio"
+   },
+   "near_the_cap": {
+    "label": "Perto da tampa",
+    "me": "Aperta a pasta perto da tampa"
+   },
+   "wherever_i_grab_it": {
+    "label": "Onde eu pegar",
+    "me": "Aperta a pasta em qualquer lugar"
+   },
+   "i_use_a_pump_or_tablets": {
+    "label": "Uso com válvula ou em pastilha",
+    "me": "Usa pasta com válvula ou em pastilha"
+   }
+  }
+ },
+ "q065": {
+  "text": "Como você corta um sanduíche?",
+  "options": {
+   "diagonally": {
+    "label": "Na diagonal",
+    "me": "Corta o sanduíche na diagonal"
+   },
+   "straight_across": {
+    "label": "Reto",
+    "me": "Corta o sanduíche reto"
+   },
+   "no_preference": {
+    "label": "Tanto faz",
+    "me": "Corta o sanduíche de qualquer jeito"
+   },
+   "i_dont_cut_it": {
+    "label": "Não corto",
+    "me": "Não corta o sanduíche"
+   },
+   "i_dont_eat_sandwiches": {
+    "label": "Não como sanduíche",
+    "me": "Não come sanduíche"
+   }
+  },
+  "place": "Adultos dos EUA, 2025",
+  "note": "Cidadãos adultos dos EUA, YouGov, 2025."
+ },
+ "q039": {
+  "text": "Como você come a pizza que sobrou?",
+  "options": {
+   "warmed_up": {
+    "label": "Quente",
+    "me": "Esquenta a pizza que sobrou"
+   },
+   "cold": {
+    "label": "Fria",
+    "me": "Come pizza fria"
+   },
+   "what_leftovers": {
+    "label": "Que sobra?",
+    "me": "Nunca deixa sobrar pizza"
+   },
+   "i_dont_eat_pizza": {
+    "label": "Não como pizza",
+    "me": "Não come pizza"
+   }
+  },
+  "place": "Adultos dos EUA, 2025",
+  "note": "Cidadãos adultos dos EUA, YouGov, 2025."
+ },
+ "q084": {
+  "text": "Cachorro-quente é sanduíche?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Acha que cachorro-quente é sanduíche"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Acha que cachorro-quente não é sanduíche"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Não sabe se cachorro-quente é sanduíche"
+   }
+  },
+  "place": "Adultos dos EUA, 2025",
+  "note": "Cidadãos adultos dos EUA, YouGov, 2025."
+ },
+ "q050": {
+  "text": "Modo claro ou modo escuro?",
+  "options": {
+   "light": {
+    "label": "Claro",
+    "me": "Usa o modo claro"
+   },
+   "dark": {
+    "label": "Escuro",
+    "me": "Usa o modo escuro"
+   },
+   "automatic": {
+    "label": "Automático",
+    "me": "Usa o modo automático"
+   },
+   "i_never_changed_it": {
+    "label": "Nunca mudei",
+    "me": "Nunca mudou o modo da tela"
+   }
+  }
+ },
+ "q067": {
+  "text": "Quantas abas do navegador você tem abertas?",
+  "options": {
+   "none": {
+    "label": "Nenhuma",
+    "me": "Nenhuma aba aberta"
+   },
+   "1_to_5": {
+    "label": "1 a 5",
+    "me": "De 1 a 5 abas abertas"
+   },
+   "6_to_20": {
+    "label": "6 a 20",
+    "me": "De 6 a 20 abas abertas"
+   },
+   "21_to_50": {
+    "label": "21 a 50",
+    "me": "De 21 a 50 abas abertas"
+   },
+   "more_than_50": {
+    "label": "Mais de 50",
+    "me": "Mais de 50 abas abertas"
+   },
+   "i_ve_lost_count": {
+    "label": "Perdi a conta",
+    "me": "Perdeu a conta das abas abertas"
+   }
+  }
+ },
+ "q076": {
+  "text": "Com que dedo você começa a contar em uma mão?",
+  "options": {
+   "thumb": {
+    "label": "Polegar",
+    "me": "Começa a contar no polegar"
+   },
+   "index_finger": {
+    "label": "Indicador",
+    "me": "Começa a contar no indicador"
+   },
+   "little_finger": {
+    "label": "Mindinho",
+    "me": "Começa a contar no mindinho"
+   },
+   "another_finger": {
+    "label": "Outro dedo",
+    "me": "Começa a contar em outro dedo"
+   },
+   "i_don_t_use_my_fingers": {
+    "label": "Não uso os dedos",
+    "me": "Não conta nos dedos"
+   }
+  }
+ },
+ "q155": {
+  "text": "Como é a sua letra?",
+  "options": {
+   "beautiful": {
+    "label": "Linda",
+    "me": "Tem a letra linda"
+   },
+   "easy_to_read": {
+    "label": "Fácil de ler",
+    "me": "Tem a letra fácil de ler"
+   },
+   "messy": {
+    "label": "Bagunçada",
+    "me": "Tem a letra bagunçada"
+   },
+   "even_i_cant_read_it": {
+    "label": "Nem eu entendo",
+    "me": "Não entende a própria letra"
+   },
+   "i_never_write_by_hand": {
+    "label": "Nunca escrevo à mão",
+    "me": "Nunca escreve à mão"
+   }
+  }
+ },
+ "q154": {
+  "text": "Onde você fica na foto de grupo?",
+  "options": {
+   "at_the_front": {
+    "label": "Na frente",
+    "me": "Fica na frente na foto de grupo"
+   },
+   "in_the_middle": {
+    "label": "No meio",
+    "me": "Fica no meio na foto de grupo"
+   },
+   "at_the_back": {
+    "label": "Atrás",
+    "me": "Fica atrás na foto de grupo"
+   },
+   "at_the_edge": {
+    "label": "Na ponta",
+    "me": "Fica na ponta na foto de grupo"
+   },
+   "taking_the_photo": {
+    "label": "Tirando a foto",
+    "me": "Tira a foto do grupo"
+   },
+   "hiding": {
+    "label": "Fugindo dela",
+    "me": "Foge da foto de grupo"
+   }
+  }
+ },
+ "q153": {
+  "text": "O que você coleciona?",
+  "options": {
+   "coins_or_stamps": {
+    "label": "Moedas ou selos",
+    "me": "Coleciona moedas ou selos"
+   },
+   "cards": {
+    "label": "Figurinhas ou cartas",
+    "me": "Coleciona figurinhas ou cartas"
+   },
+   "toys_or_figures": {
+    "label": "Brinquedos ou bonecos",
+    "me": "Coleciona brinquedos ou bonecos"
+   },
+   "books_or_records": {
+    "label": "Livros ou discos",
+    "me": "Coleciona livros ou discos"
+   },
+   "clothes_or_shoes": {
+    "label": "Roupas ou sapatos",
+    "me": "Coleciona roupas ou sapatos"
+   },
+   "something_else": {
+    "label": "Outra coisa",
+    "me": "Coleciona outra coisa"
+   },
+   "nothing": {
+    "label": "Nada",
+    "me": "Não coleciona nada"
+   }
+  }
+ },
+ "q137": {
+  "text": "Você já apareceu na TV?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Já apareceu na TV"
+   },
+   "only_in_the_background": {
+    "label": "Só no fundo",
+    "me": "Já apareceu no fundo na TV"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Nunca apareceu na TV"
+   }
+  }
+ },
+ "q138": {
+  "text": "Você já conheceu alguém famoso?",
+  "options": {
+   "yes_we_talked": {
+    "label": "Sim, conversamos",
+    "me": "Já conversou com alguém famoso"
+   },
+   "i_only_saw_them": {
+    "label": "Só vi de longe",
+    "me": "Já viu alguém famoso"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Nunca encontrou alguém famoso"
+   },
+   "im_the_famous_one": {
+    "label": "A fama é minha",
+    "me": "Tem a própria fama"
+   }
+  }
+ },
+ "q140": {
+  "text": "Você já ganhou um troféu ou uma medalha?",
+  "options": {
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca ganhou troféu ou medalha"
+   },
+   "once": {
+    "label": "Uma vez",
+    "me": "Ganhou um troféu ou uma medalha"
+   },
+   "more_than_once": {
+    "label": "Mais de uma vez",
+    "me": "Ganhou vários troféus ou medalhas"
+   }
+  }
+ },
+ "q147": {
+  "text": "Você já montou em um animal?",
+  "options": {
+   "horse_or_pony": {
+    "label": "Cavalo ou pônei",
+    "me": "Já montou em cavalo ou pônei"
+   },
+   "camel": {
+    "label": "Camelo",
+    "me": "Já montou em camelo"
+   },
+   "elephant": {
+    "label": "Elefante",
+    "me": "Já montou em elefante"
+   },
+   "donkey": {
+    "label": "Burro ou jumento",
+    "me": "Já montou em burro ou jumento"
+   },
+   "another_animal": {
+    "label": "Outro animal",
+    "me": "Já montou em outro animal"
+   },
+   "more_than_one_kind": {
+    "label": "Mais de um tipo",
+    "me": "Já montou em mais de um tipo de animal"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Nunca montou em um animal"
+   }
+  }
+ },
+ "q148": {
+  "text": "Você já viu a aurora boreal ou austral?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Já viu a aurora"
+   },
+   "no_but_i_want_to": {
+    "label": "Não, mas quero",
+    "me": "Quer ver a aurora"
+   },
+   "no_and_i_dont_mind": {
+    "label": "Não, e tudo bem",
+    "me": "Não faz questão de ver a aurora"
+   }
+  }
+ },
+ "q149": {
+  "text": "Você já saltou de paraquedas ou de bungee jump?",
+  "options": {
+   "skydive": {
+    "label": "Paraquedas",
+    "me": "Já saltou de paraquedas"
+   },
+   "bungee_jump": {
+    "label": "Bungee jump",
+    "me": "Já saltou de bungee jump"
+   },
+   "both": {
+    "label": "Os dois",
+    "me": "Já saltou de paraquedas e de bungee jump"
+   },
+   "not_yet": {
+    "label": "Ainda não",
+    "me": "Ainda não saltou de paraquedas"
+   },
+   "no_way": {
+    "label": "De jeito nenhum",
+    "me": "Nunca saltaria de paraquedas"
+   }
+  }
+ },
+ "q141": {
+  "text": "Você ronca?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Ronca"
+   },
+   "sometimes": {
+    "label": "Às vezes",
+    "me": "Ronca às vezes"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não ronca"
+   },
+   "i_have_no_idea": {
+    "label": "Não faço ideia",
+    "me": "Não sabe se ronca"
+   }
+  }
+ },
+ "q143": {
+  "text": "Onde você consegue dormir?",
+  "options": {
+   "anywhere": {
+    "label": "Em qualquer lugar",
+    "me": "Dorme em qualquer lugar"
+   },
+   "on_anything_that_moves": {
+    "label": "Em tudo que anda",
+    "me": "Dorme em tudo que anda"
+   },
+   "on_a_sofa": {
+    "label": "No sofá",
+    "me": "Dorme no sofá"
+   },
+   "only_in_a_bed": {
+    "label": "Só na cama",
+    "me": "Só dorme na cama"
+   },
+   "hardly_anywhere": {
+    "label": "Em quase nenhum lugar",
+    "me": "Quase não dorme em lugar nenhum"
+   }
+  }
+ },
+ "q144": {
+  "text": "Você chora com filmes?",
+  "options": {
+   "often": {
+    "label": "Muito",
+    "me": "Chora muito com filmes"
+   },
+   "sometimes": {
+    "label": "Às vezes",
+    "me": "Chora às vezes com filmes"
+   },
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca chora com filmes"
+   },
+   "i_dont_watch_films": {
+    "label": "Não vejo filmes",
+    "me": "Não vê filmes"
+   }
+  }
+ },
+ "q152": {
+  "text": "Quando você dança?",
+  "options": {
+   "any_time": {
+    "label": "A qualquer hora",
+    "me": "Dança a qualquer hora"
+   },
+   "at_parties": {
+    "label": "Em festas",
+    "me": "Dança em festas"
+   },
+   "only_when_alone": {
+    "label": "Só sem ninguém por perto",
+    "me": "Só dança sem ninguém por perto"
+   },
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca dança"
+   }
+  }
+ },
+ "q142": {
+  "text": "Você tem superstições?",
+  "options": {
+   "very": {
+    "label": "Muitas",
+    "me": "Tem muitas superstições"
+   },
+   "a_little": {
+    "label": "Algumas",
+    "me": "Tem algumas superstições"
+   },
+   "not_at_all": {
+    "label": "Nenhuma",
+    "me": "Não tem superstições"
+   }
+  }
+ },
+ "q086": {
+  "text": "De quem é a voz que você ouve quando lê em silêncio?",
+  "options": {
+   "my_own": {
+    "label": "É a minha",
+    "me": "Ouve a própria voz ao ler"
+   },
+   "someone_else_s": {
+    "label": "É de outra pessoa",
+    "me": "Ouve a voz de outra pessoa ao ler"
+   },
+   "it_changes_with_the_text": {
+    "label": "Muda com o texto",
+    "me": "Ouve uma voz que muda com o texto"
+   },
+   "no_voice": {
+    "label": "Não ouço voz",
+    "me": "Não ouve voz ao ler"
+   }
+  }
+ },
+ "q081": {
+  "text": "Feche os olhos e imagine uma maçã. O que você vê?",
+  "options": {
+   "nothing_at_all": {
+    "label": "Nada",
+    "me": "Não vê nada ao imaginar uma maçã"
+   },
+   "a_vague_shape": {
+    "label": "Uma forma vaga",
+    "me": "Imagina uma maçã vaga"
+   },
+   "a_clear_apple": {
+    "label": "Uma maçã nítida",
+    "me": "Imagina uma maçã nítida"
+   },
+   "an_apple_as_real_as_life": {
+    "label": "Uma maçã como se fosse real",
+    "me": "Imagina uma maçã como se fosse real"
+   }
+  }
+ },
+ "q097": {
+  "text": "Que forma tem um ano na sua mente?",
+  "options": {
+   "a_circle": {
+    "label": "Um círculo",
+    "me": "Vê o ano como um círculo"
+   },
+   "a_straight_line": {
+    "label": "Uma linha reta",
+    "me": "Vê o ano como uma linha reta"
+   },
+   "a_grid": {
+    "label": "Uma grade",
+    "me": "Vê o ano como uma grade"
+   },
+   "another_shape": {
+    "label": "Outra forma",
+    "me": "Vê o ano em outra forma"
+   },
+   "no_shape": {
+    "label": "Nenhuma forma",
+    "me": "Não vê forma no ano"
+   }
+  }
+ },
+ "q085": {
+  "text": "De que cor é a terça-feira?",
+  "options": {
+   "red": {
+    "label": "Vermelha",
+    "me": "Vê a terça-feira vermelha"
+   },
+   "blue": {
+    "label": "Azul",
+    "me": "Vê a terça-feira azul"
+   },
+   "yellow": {
+    "label": "Amarela",
+    "me": "Vê a terça-feira amarela"
+   },
+   "green": {
+    "label": "Verde",
+    "me": "Vê a terça-feira verde"
+   },
+   "grey": {
+    "label": "Cinza",
+    "me": "Vê a terça-feira cinza"
+   },
+   "another_colour": {
+    "label": "De outra cor",
+    "me": "Vê a terça-feira de outra cor"
+   },
+   "tuesday_has_no_colour": {
+    "label": "Terça-feira não tem cor",
+    "me": "Vê a terça-feira sem cor"
+   }
+  }
+ },
+ "q098": {
+  "text": "Com que frequência você voa nos sonhos?",
+  "options": {
+   "often": {
+    "label": "Muita",
+    "me": "Voa muito nos sonhos"
+   },
+   "now_and_then": {
+    "label": "De vez em quando",
+    "me": "Voa de vez em quando nos sonhos"
+   },
+   "once_or_twice_ever": {
+    "label": "Uma ou duas vezes na vida",
+    "me": "Voou uma ou duas vezes nos sonhos"
+   },
+   "never": {
+    "label": "Nunca",
+    "me": "Nunca voa nos sonhos"
+   },
+   "i_don_t_remember_dreams": {
+    "label": "Não lembro dos sonhos",
+    "me": "Não lembra dos sonhos"
+   }
+  }
+ },
+ "q094": {
+  "text": "De que cheiro você mais gosta?",
+  "options": {
+   "rain_on_dry_ground": {
+    "label": "Terra molhada",
+    "me": "Ama cheiro de terra molhada"
+   },
+   "fresh_bread": {
+    "label": "Pão quentinho",
+    "me": "Ama cheiro de pão quentinho"
+   },
+   "coffee": {
+    "label": "Café",
+    "me": "Ama cheiro de café"
+   },
+   "old_books": {
+    "label": "Livro antigo",
+    "me": "Ama cheiro de livro antigo"
+   },
+   "petrol": {
+    "label": "Gasolina",
+    "me": "Ama cheiro de gasolina"
+   },
+   "cut_grass": {
+    "label": "Grama cortada",
+    "me": "Ama cheiro de grama cortada"
+   },
+   "the_sea": {
+    "label": "Mar",
+    "me": "Ama cheiro de mar"
+   },
+   "flowers": {
+    "label": "Flores",
+    "me": "Ama cheiro de flores"
+   },
+   "something_else": {
+    "label": "Outro",
+    "me": "Ama outro cheiro"
+   },
+   "i_cant_smell": {
+    "label": "Não sinto cheiros",
+    "me": "Não sente cheiros"
+   }
+  }
+ },
+ "q082": {
+  "text": "Que superpoder você escolheria?",
+  "options": {
+   "time_travel": {
+    "label": "Viajar no tempo",
+    "me": "Escolheria viajar no tempo"
+   },
+   "mind_reading": {
+    "label": "Ler mentes",
+    "me": "Escolheria ler mentes"
+   },
+   "flying": {
+    "label": "Voar",
+    "me": "Escolheria voar"
+   },
+   "teleportation": {
+    "label": "Teletransporte",
+    "me": "Escolheria o teletransporte"
+   },
+   "invisibility": {
+    "label": "Invisibilidade",
+    "me": "Escolheria a invisibilidade"
+   },
+   "something_else": {
+    "label": "Outro",
+    "me": "Escolheria outro superpoder"
+   },
+   "none_thanks": {
+    "label": "Nenhum, valeu",
+    "me": "Não quer superpoder"
+   }
+  },
+  "place": "Pessoas nos EUA, 2018",
+  "note": "Pessoas nos EUA, Marist Poll, 2018. Sem número próprio para outros poderes."
+ },
+ "q083": {
+  "text": "Se pudesse viver em qualquer época, qual seria?",
+  "options": {
+   "50_or_more_years_ago": {
+    "label": "Há 50 anos ou mais",
+    "me": "Viveria há 50 anos ou mais"
+   },
+   "less_than_50_years_ago": {
+    "label": "Há menos de 50 anos",
+    "me": "Viveria há menos de 50 anos"
+   },
+   "now": {
+    "label": "Agora",
+    "me": "Viveria no presente"
+   },
+   "less_than_50_years_ahead": {
+    "label": "Daqui a menos de 50 anos",
+    "me": "Viveria daqui a menos de 50 anos"
+   },
+   "50_or_more_years_ahead": {
+    "label": "Daqui a 50 anos ou mais",
+    "me": "Viveria daqui a 50 anos ou mais"
+   }
+  },
+  "place": "Adultos dos EUA, 2025",
+  "note": "Adultos dos EUA, Pew Research Center, 2025."
+ },
+ "q087": {
+  "text": "Que animal você seria por um dia?",
+  "options": {
+   "bird": {
+    "label": "Pássaro",
+    "me": "Seria um pássaro por um dia"
+   },
+   "dolphin": {
+    "label": "Golfinho",
+    "me": "Seria um golfinho por um dia"
+   },
+   "big_cat": {
+    "label": "Felino selvagem",
+    "me": "Seria um felino selvagem por um dia"
+   },
+   "house_cat": {
+    "label": "Gato",
+    "me": "Seria um gato por um dia"
+   },
+   "elephant": {
+    "label": "Elefante",
+    "me": "Seria um elefante por um dia"
+   },
+   "insect": {
+    "label": "Inseto",
+    "me": "Seria um inseto por um dia"
+   },
+   "something_else": {
+    "label": "Outro",
+    "me": "Seria outro animal por um dia"
+   }
+  }
+ },
+ "q095": {
+  "text": "Qual é o seu papel em um apocalipse zumbi?",
+  "options": {
+   "leader": {
+    "label": "Liderar",
+    "me": "Lideraria no apocalipse zumbi"
+   },
+   "medic": {
+    "label": "Cuidar dos feridos",
+    "me": "Cuidaria dos feridos no apocalipse zumbi"
+   },
+   "cook": {
+    "label": "Cozinhar",
+    "me": "Cozinharia no apocalipse zumbi"
+   },
+   "scout": {
+    "label": "Explorar",
+    "me": "Exploraria no apocalipse zumbi"
+   },
+   "hiding_alone": {
+    "label": "Me esconder",
+    "me": "Se esconderia no apocalipse zumbi"
+   },
+   "first_to_go": {
+    "label": "Virar zumbi primeiro",
+    "me": "Viraria zumbi primeiro"
+   },
+   "something_else": {
+    "label": "Outro",
+    "me": "Teria outro papel no apocalipse zumbi"
+   }
+  }
+ },
+ "q092": {
+  "text": "Todo mundo está a salvo. O que você salva de um incêndio?",
+  "options": {
+   "photos": {
+    "label": "Fotos",
+    "me": "Salvaria as fotos"
+   },
+   "computer_or_phone": {
+    "label": "Computador ou celular",
+    "me": "Salvaria o computador ou o celular"
+   },
+   "documents": {
+    "label": "Documentos",
+    "me": "Salvaria os documentos"
+   },
+   "something_sentimental": {
+    "label": "Algo com valor sentimental",
+    "me": "Salvaria algo com valor sentimental"
+   },
+   "something_valuable": {
+    "label": "Algo valioso",
+    "me": "Salvaria algo valioso"
+   },
+   "something_else": {
+    "label": "Outra coisa",
+    "me": "Salvaria outra coisa"
+   },
+   "nothing": {
+    "label": "Nada",
+    "me": "Não salvaria nada"
+   }
+  }
+ },
+ "q088": {
+  "text": "Uma porta nova aparece na sua casa durante a noite. O que você faz?",
+  "options": {
+   "open_it": {
+    "label": "Abro",
+    "me": "Abriria a porta misteriosa"
+   },
+   "knock": {
+    "label": "Bato",
+    "me": "Bateria na porta misteriosa"
+   },
+   "call_someone_first": {
+    "label": "Ligo para alguém antes",
+    "me": "Ligaria para alguém antes de abrir a porta"
+   },
+   "block_it": {
+    "label": "Bloqueio a porta",
+    "me": "Bloquearia a porta misteriosa"
+   },
+   "ignore_it": {
+    "label": "Ignoro",
+    "me": "Ignoraria a porta misteriosa"
+   },
+   "move_out": {
+    "label": "Me mudo",
+    "me": "Se mudaria por causa da porta"
+   }
+  }
+ },
+ "q089": {
+  "text": "Você encontra um livro com toda a sua vida. Até onde lê?",
+  "options": {
+   "to_the_last_page": {
+    "label": "Até a última página",
+    "me": "Leria a própria vida até o fim"
+   },
+   "up_to_today": {
+    "label": "Até hoje",
+    "me": "Leria a própria vida até hoje"
+   },
+   "only_the_past": {
+    "label": "Só o passado",
+    "me": "Leria só o próprio passado"
+   },
+   "i_leave_it_closed": {
+    "label": "Deixo fechado",
+    "me": "Deixaria o livro da vida fechado"
+   }
+  }
+ },
+ "q156": {
+  "text": "Você ganha uma fortuna. O que faz primeiro?",
+  "options": {
+   "quit_work": {
+    "label": "Largo o trabalho",
+    "me": "Com uma fortuna, largaria o trabalho"
+   },
+   "travel": {
+    "label": "Viajo",
+    "me": "Com uma fortuna, viajaria"
+   },
+   "buy_a_home": {
+    "label": "Compro uma casa",
+    "me": "Com uma fortuna, compraria uma casa"
+   },
+   "help_family": {
+    "label": "Ajudo a família",
+    "me": "Com uma fortuna, ajudaria a família"
+   },
+   "give_some_away": {
+    "label": "Doo uma parte",
+    "me": "Com uma fortuna, doaria uma parte"
+   },
+   "save_it": {
+    "label": "Guardo",
+    "me": "Com uma fortuna, guardaria tudo"
+   },
+   "tell_nobody": {
+    "label": "Não conto para ninguém",
+    "me": "Com uma fortuna, não contaria para ninguém"
+   },
+   "something_else": {
+    "label": "Outra coisa",
+    "me": "Com uma fortuna, faria outra coisa"
+   }
+  }
+ },
+ "q157": {
+  "text": "Você iria para Marte?",
+  "options": {
+   "yes_even_one_way": {
+    "label": "Sim, até só de ida",
+    "me": "Iria para Marte, até só de ida"
+   },
+   "only_with_a_way_back": {
+    "label": "Só com volta",
+    "me": "Iria para Marte só com volta"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não iria para Marte"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Não sabe se iria para Marte"
+   }
+  }
+ },
+ "q090": {
+  "text": "Você acha que extraterrestres existem?",
+  "options": {
+   "definitely_or_probably": {
+    "label": "Com certeza ou provavelmente",
+    "me": "Acha que extraterrestres existem"
+   },
+   "definitely_or_probably_not": {
+    "label": "Provavelmente ou com certeza não",
+    "me": "Acha que extraterrestres não existem"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Não sabe se extraterrestres existem"
+   }
+  },
+  "place": "Adultos dos EUA, 2025",
+  "note": "Cidadãos adultos dos EUA, YouGov, 2025. Sem número próprio para as outras respostas."
+ },
+ "q091": {
+  "text": "Você acredita em fantasmas?",
+  "options": {
+   "yes": {
+    "label": "Sim",
+    "me": "Acredita em fantasmas"
+   },
+   "no": {
+    "label": "Não",
+    "me": "Não acredita em fantasmas"
+   },
+   "not_sure": {
+    "label": "Não sei",
+    "me": "Não sabe se acredita em fantasmas"
+   }
+  },
+  "place": "Adultos dos EUA, 2025",
+  "note": "Cidadãos adultos dos EUA, YouGov, 2025. Sem número próprio para as outras respostas."
+ }
+}

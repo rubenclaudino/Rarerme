@@ -10,7 +10,7 @@ async function connect(): Promise<Db> {
   if (url) {
     const { Pool } = (await import('pg')).default;
     const pool = new Pool({ connectionString: url, max: 5 });
-    pool.on('error', (e) => console.error('Idle database connection failed', e));
+    pool.on('error', (e) => console.error('Idle database connection failed', e.message));
     return { query: async (sql, params) => (await pool.query(sql, params)).rows };
   }
   if (process.env.NODE_ENV === 'production') throw new Error('DATABASE_URL is not set');
