@@ -1,4 +1,4 @@
-import type { Me, Others, Results, Tally } from './types';
+import type { Board, Me, Others, Results, Tally } from './types';
 
 async function call<T>(path: string, method: string, data?: unknown): Promise<T> {
   const r = await fetch(`/api/${path}`, {
@@ -14,6 +14,7 @@ export const api = {
   answer: (question: string, option: string) => call<Tally>('answers', 'POST', { question, option }),
   consent: (ok: boolean) => call('consent', 'POST', { ok }),
   results: () => call<Results | null>('results', 'GET'),
+  board: () => call<Board>('board', 'GET'),
   /** Sends a code to this address. False if too many were sent lately. */
   sendCode: async (email: string, lang: string) => (await call<{ sent: boolean }>('sign-in/email', 'POST', { email, lang })).sent,
   /** False if the code is wrong or too old. */

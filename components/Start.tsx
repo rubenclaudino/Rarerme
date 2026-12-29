@@ -38,6 +38,13 @@ const Podium = () => (
     <Someone colour="#e8590c" hat={2} at="translate(53.5 33.2) scale(.67)" />
   </svg>
 );
+const Pyramid = () => (
+  <svg viewBox="0 0 160 84" aria-hidden="true">
+    {[[64, 4, 3, '#1f43c4'], [0, 44, 4, '#3b1604'], [32, 44, 1, '#e8590c'], [64, 44, 0, '#c81e1e'], [96, 44, 7, '#1f43c4'], [128, 44, 5, '#e8590c']].map(([x, y, hat, colour]) => (
+      <Someone key={x + '-' + y} colour={colour as string} hat={(hat as number) || undefined} at={`translate(${x} ${y})`} />
+    ))}
+  </svg>
+);
 const Pencil = () => (
   <svg viewBox="-4 -6 46 46" aria-hidden="true">
     <Someone colour="#3b1604" hat={4} />
@@ -47,10 +54,10 @@ const Pencil = () => (
 
 type Tiles = {
   lang: Lang; answered: number; total: number; /** What the main tile says while there are questions left. */ play: string; busy: boolean; signedIn: boolean; canSign: boolean;
-  begin: () => void; result: () => void; change: () => void; sign: () => void; leave: () => void;
+  begin: () => void; result: () => void; leaderboard: () => void; change: () => void; sign: () => void; leave: () => void;
 };
 /** What a player can do from the start screen, the most important first and largest. */
-export function StartTiles({ lang, answered, total, play, busy, signedIn, canSign, begin, result, change, sign, leave }: Tiles) {
+export function StartTiles({ lang, answered, total, play, busy, signedIn, canSign, begin, result, leaderboard, change, sign, leave }: Tiles) {
   const t = TEXT[lang], left = total - answered, rounds = Math.ceil(total / SESSION);
   if (!answered) return (
     <section className="tiles">
@@ -75,6 +82,7 @@ export function StartTiles({ lang, answered, total, play, busy, signedIn, canSig
       </button>
       {left > 0 && <button className="tile picture" onClick={result} disabled={busy}>{t.seeResult}<Podium /></button>}
       <button className={left > 0 ? 'tile picture white' : 'tile picture white wide'} onClick={change}>{t.change}<Pencil /></button>
+      <button className="tile picture low wide" onClick={leaderboard} disabled={busy}>{t.leaderboard}<Pyramid /></button>
       {canSign && <button className="tile small" onClick={sign}><Icon name="save" />{t.saveLink}</button>}
       <button className={canSign ? 'tile small' : 'tile small wide'} onClick={leave} disabled={busy}>
         <Icon name={signedIn ? 'leave' : 'add'} />{signedIn ? t.signOut : t.newPlayer}

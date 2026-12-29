@@ -10,6 +10,9 @@ export const MIN_ANSWERS = 10;
  */
 export const MIN_PERSONAL = 20;
 
+/** A place on the leaderboard needs this many answers, so that a few lucky ones do not put someone on top. */
+export const MIN_BOARD = 30;
+
 /** Other players need this many answers to the same questions as you to be compared with you. */
 export const MIN_SHARED = 5;
 

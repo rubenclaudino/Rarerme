@@ -5,7 +5,7 @@ type Section = { title: string; text: string[]; when?: 'email' };
 export const PRIVACY: Record<Lang, { title: string; updated: string; back: string; link: string; sections: Section[] }> = {
   en: {
     title: 'Your privacy',
-    updated: 'Last changed on 28 December 2026.',
+    updated: 'Last changed on 29 December 2026.',
     back: 'Back to RarerMe',
     link: 'Privacy',
     sections: [
@@ -20,6 +20,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; back: strin
         title: 'What we do with it',
         text: [
           'We count how many people gave each answer, to show how rare yours are. Other players only see totals, never who gave an answer. While few people have played, someone who knows you might still guess that an answer is yours. The result that finds players like you never uses the personal questions.',
+          'The leaderboard shows how rare players are over all their answers, and how many players there are. It never shows who they are or what they answered. Personal questions count towards it only once 20 people have answered them.',
           'We do not show adverts, sell your answers or use tracking tools.',
         ],
       },
@@ -61,7 +62,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; back: strin
   },
   pt: {
     title: 'Sua privacidade',
-    updated: 'Última mudança em 28 de dezembro de 2026.',
+    updated: 'Última mudança em 29 de dezembro de 2026.',
     back: 'Voltar ao RarerMe',
     link: 'Privacidade',
     sections: [
@@ -76,6 +77,7 @@ export const PRIVACY: Record<Lang, { title: string; updated: string; back: strin
         title: 'O que fazemos com isso',
         text: [
           'Contamos quantas pessoas deram cada resposta, para mostrar a raridade das suas. As outras pessoas só veem totais, nunca quem respondeu. Enquanto pouca gente tiver jogado, alguém que conhece você ainda pode adivinhar que uma resposta é sua. O resultado que procura pessoas como você nunca usa as perguntas pessoais.',
+          'O ranking mostra a raridade dos jogadores em todas as respostas e quantos jogadores existem. Ele nunca mostra quem são nem o que responderam. As perguntas pessoais só contam depois que 20 pessoas respondem.',
           'Não mostramos anúncios, não vendemos suas respostas e não usamos ferramentas de rastreamento.',
         ],
       },

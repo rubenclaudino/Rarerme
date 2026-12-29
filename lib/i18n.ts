@@ -13,6 +13,11 @@ export function percent(p: number, lang: Lang): string {
   return `${Math.round(p)}%`;
 }
 
+/** How rare a player is, from 0 to 100. Whole numbers while there are few players. */
+export const rareness = (x: number, whole: boolean, lang: Lang) => `${(+x).toFixed(whole ? 0 : 1).replace('.', lang === 'pt' ? ',' : '.')}%`;
+/** 1st, 2nd, 3rd, 11th */
+const ordinal = (x: number) => `${n(x)}${x % 100 > 10 && x % 100 < 14 ? 'th' : (['th', 'st', 'nd', 'rd'][x % 10] ?? 'th')}`;
+
 const n = (x: number) => thousands(x, 'en');
 const s = (x: number) => (x === 1 ? '' : 's');
 const en = {
@@ -102,12 +107,30 @@ const en = {
   rarestAnswer: 'Your rarest answer',
   gaveIt: (x: number, of: number) => (x === 1 ? `Only you gave it, out of ${n(of)} players so far.` : `${n(x)} of ${n(of)} players so far gave it, you included.`),
   outOf: (p: number, same: number) => `Compared with ${n(p)} player${s(p)} who answered at least ${same} of the same questions.`,
+  outOfBoard: (p: number, answers: number) => `Compared with ${n(p)} player${s(p)} who answered at least ${answers} questions.`,
   whoElse: 'Who else is like you?',
   youArePlayer: 'You are player',
   answerMore: (x: number) => `Answer ${x} more question${s(x)} to be ranked.`,
   needOther: 'You are ranked as soon as someone else gets this far.',
   allEqual: 'Everyone so far is exactly as rare as you.',
   seeRarest: 'See your rarest answers',
+  // leaderboard
+  leaderboard: 'Leaderboard',
+  topTitle: 'Who’s at the top?',
+  nth: ordinal,
+  andYou: (place: string) => `${place}, you`,
+  topPlaces: (x: number) => `Top ${x}`,
+  allPlayers: (x: number) => `All ${n(x)}`,
+  isRare: (share: string) => `${share} rare`,
+  orMore: (share: string) => `${share} rare or more`,
+  youRare: (share: string) => `You, ${share} rare`,
+  yourPlace: (x: number, of: number) => `You’re ${ordinal(x)} of ${n(of)}`,
+  placeAfter: (x: number) => `Answer ${x} more to get a place`,
+  nobodyYet: 'Nobody yet',
+  howRare: (x: number) => `If 10% of players give your answer, it is 90% rare. Your figure is the average of all your answers. You need ${x} for a place.`,
+  personalLater: (x: number) => `Personal questions count once ${x} people have answered them.`,
+  invite: 'Invite someone',
+  linkCopied: 'Link copied',
   // matches
   others: (x: number) => `${n(x)} other${s(x)}`,
   and: (me: string) => `and ${lower(me)}`,
@@ -232,12 +255,29 @@ const pt: typeof en = {
   rarestAnswer: 'Sua resposta mais rara',
   gaveIt: (x, of) => (x === 1 ? `Só você respondeu assim, entre ${N(of)} jogadores até agora.` : `${N(x)} de ${N(of)} jogadores até agora responderam assim, contando você.`),
   outOf: (p, same) => `Em comparação com ${N(p)} jogadores que responderam a pelo menos ${same} das mesmas perguntas.`,
+  outOfBoard: (p, answers) => `Em comparação com ${N(p)} jogadores que responderam a pelo menos ${answers} perguntas.`,
   whoElse: 'Quem mais é como você?',
   youArePlayer: 'Você é a pessoa número',
   answerMore: (x) => `Responda a mais ${x} pergunta${s(x)} para entrar no ranking.`,
   needOther: 'Você entra no ranking assim que mais alguém chegar até aqui.',
   allEqual: 'Até agora, todos têm a mesma raridade que você.',
   seeRarest: 'Ver suas respostas mais raras',
+  leaderboard: 'Ranking',
+  topTitle: 'Quem está no topo?',
+  nth: (x) => `${N(x)}º`,
+  andYou: (place) => `${place}, você`,
+  topPlaces: (x) => `Top ${x}`,
+  allPlayers: (x) => `Todos os ${N(x)}`,
+  isRare: (share) => `${share} de raridade`,
+  orMore: (share) => `${share} ou mais`,
+  youRare: (share) => `Você, ${share}`,
+  yourPlace: (x, of) => `Você está em ${N(x)}º de ${N(of)}`,
+  placeAfter: (x) => `Responda a mais ${x} para entrar no ranking`,
+  nobodyYet: 'Ninguém ainda',
+  howRare: (x) => `Se 10% dos jogadores dão a sua resposta, ela tem 90% de raridade. O seu número é a média de todas as suas respostas. É preciso ter ${x} para entrar.`,
+  personalLater: (x) => `As perguntas pessoais contam depois que ${x} pessoas respondem.`,
+  invite: 'Convidar alguém',
+  linkCopied: 'Link copiado',
   others: (x) => (x === 1 ? '1 outro' : `${N(x)} outros`),
   and: (me) => `e ${lower(me)}`,
   justYou: 'só você',

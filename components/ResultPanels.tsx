@@ -1,5 +1,5 @@
 'use client';
-import { MIN_ANSWERS, MIN_SHARED } from '@/lib/compare';
+import { MIN_ANSWERS, MIN_BOARD, MIN_SHARED } from '@/lib/compare';
 import { TEXT, percent, thousands, type Lang } from '@/lib/i18n';
 import { narrow, optionIndex, question, translate } from '@/lib/questions';
 import type { Row, View } from '@/lib/summary';
@@ -49,7 +49,7 @@ export function RankPanel({ lang, results, rarest, play, toCard, next }: { lang:
           <span className="say">{t.ofPlayers}</span>
         </div>
       )}
-      <p className="note">{rarest ? t.gaveIt(rarest.count, rarest.total) : t.outOf(results.compared - 1, MIN_SHARED)}</p>
+      <p className="note">{rarest ? t.gaveIt(rarest.count, rarest.total) : results.board ? t.outOfBoard(results.board, MIN_BOARD) : t.outOf(results.compared - 1, MIN_SHARED)}</p>
       <div className="foot-note push"><Onward lang={lang} play={play} toCard={toCard} more={t.whoElse} next={next} /></div>
     </>
   );

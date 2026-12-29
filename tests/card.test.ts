@@ -8,7 +8,7 @@ import type { Answers, Results } from '@/lib/types';
 const m: Measure = { text: (t, size) => t.length * size * 0.55, box: () => ({ x: 0, y: 0, width: 32, height: 40 }) };
 const answers = (k: number): Answers => Object.fromEntries(QUESTIONS.map((q) => [q.id, q.id === 'q044' ? '<42' : q.options[k % q.options.length].id]));
 const results = (a: Answers, more: Partial<Results> = {}): Results => ({
-  players: 5, compared: 5, number: 5, rank: null, below: 0, above: 0, steps: [], cardSteps: [], ...more,
+  players: 5, compared: 5, number: 5, rank: null, board: null, below: 0, above: 0, steps: [], cardSteps: [], ...more,
   tallies: Object.fromEntries(QUESTIONS.filter((q) => a[q.id]).map((q) => [q.id, { counts: q.id === 'q044' ? [1, 4] : q.options.map(() => 1), total: 5 }])),
 });
 
