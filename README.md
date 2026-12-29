@@ -31,7 +31,7 @@ Everyone plays as a guest. Signing in appears only once it is set up, with these
 | `AUTH_SECRET` | At least 32 random characters. Never change it: every sign-in depends on it |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | A Google "web application" client with the redirect address `<app address>/api/sign-in/google/callback` |
 | `RESEND_API_KEY`, `EMAIL_FROM` | For codes by email. The sender needs a domain that is verified at Resend, such as `RarerMe <hello@example.com>` |
-| `PUBLIC_URL` | The app's address. Not needed on Render, unless it has its own domain |
+| `PUBLIC_URL` | The app's address. Not needed on Render, unless it has its own domain. Set it only once that domain works: from then on, Render's own address sends players there with their answers (`lib/move.ts`), and Google must know the redirect address on the new domain |
 
 ## Add questions
 

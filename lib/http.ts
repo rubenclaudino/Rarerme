@@ -4,19 +4,20 @@ import { BadRequest } from './players';
 const COOKIE = 'rarerme_player';
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
+export const toId = (v: unknown) => (typeof v === 'string' && UUID.test(v) ? v : null);
+
 /** The random id in the player's cookie. It is the only link between a browser and its answers. */
 export async function playerId(): Promise<string | null> {
-  const v = (await cookies()).get(COOKIE)?.value;
-  return v && UUID.test(v) ? v : null;
+  return toId((await cookies()).get(COOKIE)?.value);
 }
 
-export async function rememberPlayer(id: string) {
+export async function rememberPlayer(id: string, seconds = 60 * 60 * 24 * 365) {
   (await cookies()).set(COOKIE, id, {
     httpOnly: true,
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
     path: '/',
-    maxAge: 60 * 60 * 24 * 365,
+    maxAge: seconds,
   });
 }
 
