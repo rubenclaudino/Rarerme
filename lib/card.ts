@@ -3,6 +3,7 @@ import { MIN_PLAYERS } from './compare';
 import { TYPED, act, sceneOf } from './crowd';
 import { PEOPLE_HATS, escape, figureSvg } from './drawing';
 import { TEXT, thousands, type Lang } from './i18n';
+import { LOGO, logoSvg } from './logo';
 import { isOpen } from './questions';
 import type { Row } from './summary';
 import type { Results } from './types';
@@ -164,7 +165,7 @@ export function cardSvg(p: { lang: Lang; rows: Row[]; results: Results }, m: Mea
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CARD.width} ${CARD.height}" font-family="'Baloo 2', 'Trebuchet MS', sans-serif">` +
     `<defs>${defs.join('')}<clipPath id="card-shape"><rect width="${CARD.width}" height="${CARD.height}" rx="34"/></clipPath></defs>` +
     `<g clip-path="url(#card-shape)"><rect width="${CARD.width}" height="${CARD.height}" fill="${YELLOW}"/>` +
-    band(0, 0, 56 + first, YELLOW, text('RarerMe', LEFT, 43, 22, 800, INK) + text(badge, RIGHT, 42, 18, 800, INK, true) + caption(56, results.players, t.playersCount(results.players), '', INK) + crowd.join('')) +
+    band(0, 0, 56 + first, YELLOW, `<svg x="${LEFT}" y="17" width="37" height="30" viewBox="0 0 ${LOGO.width} ${LOGO.height}" color="${INK}">${logoSvg('card-logo')}</svg>` + text('RarerMe', LEFT + 44, 43, 22, 800, INK) + text(badge, RIGHT, 42, 18, 800, INK, true) + caption(56, results.players, t.playersCount(results.players), '', INK) + crowd.join('')) +
     `${rest.join('')}${band(middle.length + 1, y, foot, CREAM, me)}</g></svg>`
   );
 }
